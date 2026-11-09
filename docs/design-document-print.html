@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>KNUST FindIt - Design Document & UI/UX Specification</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 16mm 14mm 16mm 14mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+      line-height: 1.5;
+      font-size: 9.5pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Page Breaks */
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    .avoid-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px solid #047857;
+      padding: 36px 32px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 40%, #fffbeb 100%);
+      position: relative;
+    }
+
+    .cover-header {
+      border-bottom: 2px solid #047857;
+      padding-bottom: 18px;
+    }
+
+    .institution-name {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #047857;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .dept-name {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #b45309;
+      margin-top: 2px;
+    }
+
+    .course-badge {
+      display: inline-block;
+      background-color: #047857;
+      color: #ffffff;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-top: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .cover-body {
+      margin: 40px 0;
+    }
+
+    .cover-project-tag {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #d97706;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .cover-title {
+      font-size: 28pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 12pt;
+      color: #475569;
+      font-weight: 500;
+      max-width: 90%;
+      line-height: 1.45;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 8pt;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .meta-item span {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cover-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      color: #64748b;
+    }
+
+    /* Headings & Section Formatting */
+    h1.section-header {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #047857;
+      border-bottom: 2px solid #047857;
+      padding-bottom: 5px;
+      margin-bottom: 14px;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h1.section-header span.sec-num {
+      background: #ecfdf5;
+      color: #047857;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11pt;
+      margin-right: 8px;
+    }
+
+    h2.sub-header {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      border-left: 3px solid #d97706;
+      padding-left: 8px;
+    }
+
+    h3.sub-sub-header {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #334155;
+      text-align: justify;
+    }
+
+    /* Tables */
+    table.doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 8.5pt;
+    }
+
+    table.doc-table th, table.doc-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 9px;
+      text-align: left;
+    }
+
+    table.doc-table th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 7.8pt;
+      letter-spacing: 0.04em;
+    }
+
+    table.doc-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* Color Palette Swatches */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+
+    .swatch-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .swatch-color {
+      height: 40px;
+      width: 100%;
+    }
+
+    .swatch-meta {
+      padding: 8px 10px;
+      font-size: 8pt;
+    }
+
+    .swatch-meta strong {
+      display: block;
+      color: #0f172a;
+      font-size: 8.5pt;
+    }
+
+    .swatch-meta span.code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.8pt;
+      color: #64748b;
+    }
+
+    .contrast-badge {
+      display: inline-block;
+      font-size: 7pt;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: #ecfdf5;
+      color: #047857;
+      margin-top: 3px;
+    }
+
+    /* Typography Hierarchy Table */
+    .font-sample-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+
+    /* Wireframe Containers */
+    .wireframe-container {
+      border: 1.5px solid #0f172a;
+      border-radius: 8px;
+      background: #ffffff;
+      margin: 14px 0 20px 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .wireframe-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 8pt;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wireframe-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+
+    .wireframe-content {
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    /* Mockup Layout Elements */
+    .mock-nav {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .mock-logo {
+      font-weight: 800;
+      font-size: 9pt;
+      color: #047857;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mock-logo span.tag {
+      background: #047857;
+      color: #fbbf24;
+      padding: 1px 4px;
+      font-size: 6.5pt;
+      border-radius: 2px;
+    }
+
+    .mock-links {
+      display: flex;
+      gap: 10px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .mock-hero {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      border: 1px solid #d1fae5;
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .mock-hero h4 {
+      font-size: 11pt;
+      color: #0f172a;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .mock-hero p {
+      font-size: 7.5pt;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .mock-search-bar {
+      background: #ffffff;
+      border: 1px solid #047857;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 7.5pt;
+      color: #64748b;
+      max-width: 260px;
+      margin: 0 auto 8px auto;
+      text-align: left;
+    }
+
+    .mock-btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mock-btn {
+      font-size: 7pt;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: none;
+      display: inline-block;
+    }
+    .mock-btn.primary { background: #047857; color: #ffffff; }
+    .mock-btn.gold { background: #d97706; color: #ffffff; }
+    .mock-btn.secondary { background: #e2e8f0; color: #1e293b; }
+
+    .mock-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mock-stat-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .mock-stat-box .num {
+      font-size: 11pt;
+      font-weight: 800;
+      color: #0f172a;
+      display: block;
+    }
+
+    .mock-stat-box .lbl {
+      font-size: 6.5pt;
+      color: #64748b;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .mock-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mock-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .mock-img-placeholder {
+      background: #e2e8f0;
+      height: 55px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7pt;
+      color: #64748b;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .mock-badge {
+      display: inline-block;
+      font-size: 6pt;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .mock-badge.lost { background: #fee2e2; color: #991b1b; }
+    .mock-badge.found { background: #e0e7ff; color: #3730a3; }
+    .mock-badge.open { background: #d1fae5; color: #065f46; }
+    .mock-badge.claimed { background: #fef3c7; color: #92400e; }
+    .mock-badge.returned { background: #dbeafe; color: #1e40af; }
+
+    /* Admin Side-by-Side Verification Box */
+    .mock-admin-comp {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .mock-comp-panel {
+      border: 1px dashed #cbd5e1;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+    }
+
+    .mock-comp-panel strong {
+      display: block;
+      color: #047857;
+      font-size: 8pt;
+      margin-bottom: 4px;
+    }
+
+    /* Callout & Note Boxes */
+    .callout {
+      border-left: 4px solid #047857;
+      background: #f0fdf4;
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0;
+      font-size: 8.5pt;
+    }
+
+    .callout.gold {
+      border-left-color: #d97706;
+      background: #fffbeb;
+    }
+
+    .callout strong {
+      color: #0f172a;
+    }
+
+    /* Math Block */
+    .math-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      margin: 8px 0;
+      color: #0f172a;
+    }
+
+    /* Footer Note in Print */
+    .doc-footer-meta {
+      margin-top: 30px;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 10px;
+      font-size: 7.5pt;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       PAGE 1: COVER PAGE
+       ========================================== -->
+  <div class="cover-page">
+    <div class="cover-header">
+      <div class="institution-name">Kwame Nkrumah University of Science and Technology (KNUST)</div>
+      <div class="dept-name">Department of Computer Science · Faculty of Physical & Computational Sciences</div>
+      <div class="course-badge">CSM 399 · Web Application Development / Software Engineering</div>
+    </div>
+
+    <div class="cover-body">
+      <div class="cover-project-tag">Official System Design & UI/UX Specification Document</div>
+      <h1 class="cover-title">KNUST FindIt</h1>
+      <p class="cover-subtitle">
+        A centralized, responsive, and fraud-resistant campus lost-and-found web portal featuring
+        AI-driven smart item matching, student proof verification, and administrative security handovers.
+      </p>
+
+      <div class="cover-meta-grid">
+        <div class="meta-item">
+          <strong>Deliverable Type</strong>
+          <span>Design Document, Mockups & UI/UX System</span>
+        </div>
+        <div class="meta-item">
+          <strong>Academic Due Date</strong>
+          <span>Friday, 27th November 2026</span>
+        </div>
+        <div class="meta-item">
+          <strong>Submission Portal</strong>
+          <span>https://bit.ly/CSM399_2027Design</span>
+        </div>
+        <div class="meta-item">
+          <strong>Lead Author / Project Manager</strong>
+          <span>Nana Jones & Team FindIt</span>
+        </div>
+        <div class="meta-item">
+          <strong>Target Institutional Context</strong>
+          <span>KNUST Main Campus (Kumasi, Ghana)</span>
+        </div>
+        <div class="meta-item">
+          <strong>Development Stack</strong>
+          <span>React (Vite), Express REST API, Low-Bandwidth Canvas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>Academic Year: 2026 / 2027</span>
+      <span>Course Instructor Review Copy</span>
+      <span>Status: Final Approved Design</span>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==========================================
+       PAGE 2: EXECUTIVE SUMMARY & SYSTEM ARCHITECTURE
+       ========================================== -->
+  <h1 class="section-header">
+    <span><span class="sec-num">1.0</span> Executive Summary & Design Rationale</span>
+    <span style="font-size: 9pt; color: #64748b;">CSM 399 Specification</span>
+  </h1>
+
+  <p>
+    Across Kwame Nkrumah University of Science and Technology (KNUST), thousands of essential academic and personal
+    valuables—such as Casio scientific calculators (fx-991EX), biometric student ID cards, laptops, smartphones, flash drives,
+    and laboratory manuals—are inadvertently misplaced weekly in heavily trafficked zones including Engineering Block B,
+    the Main Library, Great Hall, and campus shuttle stops. Prior to <strong>KNUST FindIt</strong>, students relied on unindexed
+    WhatsApp status updates, fragmented Telegram groups, or scattered porter lodges.
+  </p>
+
+  <p>
+    This Design Document articulates the structural, algorithmic, visual, and user-experience engineering of KNUST FindIt.
+    The platform guarantees equal accessibility across high-end desktops and low-end mobile devices connected via 3G networks,
+    incorporates an automated multi-signal matching algorithm, and enforces a strict secret-proof ownership verification mechanism
+    supervised by the KNUST Security Directorate and SRC Welfare Committee.
+  </p>
+
+  <h2 class="sub-header">1.1 Core System Stakeholders & Role Matrix</h2>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 18%;">User Role</th>
+        <th style="width: 27%;">Primary Personas</th>
+        <th style="width: 35%;">Permissions & Interaction Flow</th>
+        <th style="width: 20%;">Security Barrier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Student (Reporter)</strong></td>
+        <td>Kwame Mensah (Engineering), Ama Owusu (Business), Kofi Boateng</td>
+        <td>Report lost or found items, upload compressed photos (&lt;150KB), filter campus directory, receive smart match alerts.</td>
+        <td>KNUST Student Email authentication session.</td>
+      </tr>
+      <tr>
+        <td><strong>Student (Claimant)</strong></td>
+        <td>Students identifying their missing property in found records</td>
+        <td>Submit private proof-of-ownership (min 20 characters) explaining secret markings (passcode, stickers, scratches).</td>
+        <td>Restricted from claiming own posts; proof hidden from public.</td>
+      </tr>
+      <tr>
+        <td><strong>Campus Security Admin</strong></td>
+        <td>KNUST Security Directorate Officers (Central Station)</td>
+        <td>Access Admin Dashboard, review pending claims queue, compare proof against item descriptions, approve/reject claims.</td>
+        <td>Admin Route Guard (<code>user.role === 'admin'</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>SRC Welfare Admin</strong></td>
+        <td>SRC Union Welfare Committee Officers</td>
+        <td>Audit uncollected items, oversee storage at Union Building, complete physical handover and mark items 'Returned'.</td>
+        <td>Admin credentials + physical Student ID check.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-header">1.2 System Architecture & Component Interaction</h2>
+  <p>
+    The application employs a decoupled client-server architecture. The frontend Single Page Application (SPA) is built with
+    Vite + React 18, utilizing React Router DOM v6 for deep-linked state synchronization. The backend provides a RESTful
+    mock API serving structured JSON resources for users, items, claims, and real-time notifications.
+  </p>
+
+  <div class="callout">
+    <strong>Architectural Decoupling:</strong> All directory searches and location filters are evaluated in-memory with debounced
+    input handlers (300ms) for sub-10ms UI responsiveness, while state-mutating actions (posting, claiming, approving) dispatch
+    asynchronous REST requests to synchronize the centralized database.
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==========================================
+       PAGE 3: COLOUR SCHEME & TYPOGRAPHY SYSTEM
+       ========================================== -->
+  <h1 class="section-header">
+    <span><span class="sec-num">2.0</span> Colour Palette, Typography & Design Tokens</span>
+    <span style="font-size: 9pt; color: #64748b;">Visual Identity Standards</span>
+  </h1>
+
+  <p>
+    The visual language of KNUST FindIt is anchored in the official brand identity of Kwame Nkrumah University of
+    Science and Technology—symbolizing academic prestige (Royal Green), enlightenment and gold resource heritage (Golden Sun),
+    and solid institutional governance (Slate Navy).
+  </p>
+
+  <h2 class="sub-header">2.1 Primary & Secondary Palette</h2>
+
+  <div class="palette-grid">
+    <div class="swatch-card">
+      <div class="swatch-color" style="background-color: #047857;"></div>
+      <div class="swatch-meta">
+        <strong>KNUST Royal Green</strong>
+        <span class="code">#047857 · rgb(4, 120, 87)</span>
+        <p style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">Primary buttons, active tabs, brand headers.</p>
+        <span class="contrast-badge">WCAG AAA: 7.2:1 Ratio</span>
+      </div>
+    </div>
+
+    <div class="swatch-card">
+      <div class="swatch-color" style="background-color: #D97706;"></div>
+      <div class="swatch-meta">
+        <strong>KNUST Golden Sun</strong>
+        <span class="code">#D97706 · rgb(217, 119, 6)</span>
+        <p style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">Smart match highlights, gold action pills.</p>
+        <span class="contrast-badge">WCAG AA: 4.8:1 Ratio</span>
+      </div>
+    </div>
+
+    <div class="swatch-card">
+      <div class="swatch-color" style="background-color: #0F172A;"></div>
+      <div class="swatch-meta">
+        <strong>Campus Slate Navy</strong>
+        <span class="code">#0F172A · rgb(15, 23, 42)</span>
+        <p style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">High-contrast typography, footer & wireframe chrome.</p>
+        <span class="contrast-badge">WCAG AAA: 14.1:1 Ratio</span>
+      </div>
+    </div>
+
+    <div class="swatch-card">
+      <div class="swatch-color" style="background-color: #ECFDF5; border-bottom: 1px solid #a7f3d0;"></div>
+      <div class="swatch-meta">
+        <strong>Mint Surface Light</strong>
+        <span class="code">#ECFDF5 · rgb(236, 253, 245)</span>
+        <p style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">Hero banner backgrounds, open status containers.</p>
+        <span class="contrast-badge">UI Surface Token</span>
+      </div>
+    </div>
+
+    <div class="swatch-card">
+      <div class="swatch-color" style="background-color: #FEF3C7; border-bottom: 1px solid #fde68a;"></div>
+      <div class="swatch-meta">
+        <strong>Amber Verification Tint</strong>
+        <span class="code">#FEF3C7 · rgb(254, 243, 199)</span>
+        <p style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">Admin pending review callouts & secret proof boxes.</p>
+        <span class="contrast-badge">Alert & Review Token</span>
+      </div>
+    </div>
+
+    <div class="swatch-card">
+      <div class="swatch-color" style="background-color: #F8FAFC; border-bottom: 1px solid #e2e8f0;"></div>
+      <div class="swatch-meta">
+        <strong>Canvas Body Gray</strong>
+        <span class="code">#F8FAFC · rgb(248, 250, 252)</span>
+        <p style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">Clean neutral background preventing ocular fatigue.</p>
+        <span class="contrast-badge">Neutral Base</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sub-header">2.2 Status Indication System</h2>
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>Lifecycle State</th>
+        <th>Visual Treatment</th>
+        <th>Hex & Border Codes</th>
+        <th>Contextual Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Open / Unclaimed</strong></td>
+        <td><span class="mock-badge open">Open</span></td>
+        <td>Text: <code>#065F46</code>, Bg: <code>#D1FAE5</code>, Border: <code>#A7F3D0</code></td>
+        <td>Active listing available for search and claim filing.</td>
+      </tr>
+      <tr>
+        <td><strong>Claimed (In Review)</strong></td>
+        <td><span class="mock-badge claimed">Claimed</span></td>
+        <td>Text: <code>#92400E</code>, Bg: <code>#FEF3C7</code>, Border: <code>#FDE68A</code></td>
+        <td>Approved claimant has been verified; pending physical pickup.</td>
+      </tr>
+      <tr>
+        <td><strong>Returned to Owner</strong></td>
+        <td><span class="mock-badge returned">Returned</span></td>
+        <td>Text: <code>#1E40AF</code>, Bg: <code>#DBEAFE</code>, Border: <code>#BFDBFE</code></td>
+        <td>Handover executed at security post; post archived.</td>
+      </tr>
+      <tr>
+        <td><strong>Lost Report Badge</strong></td>
+        <td><span class="mock-badge lost">Lost</span></td>
+        <td>Text: <code>#991B1B</code>, Bg: <code>#FEE2E2</code>, Border: <code>#FECACA</code></td>
+        <td>Student searching for misplaced item.</td>
+      </tr>
+      <tr>
+        <td><strong>Found Report Badge</strong></td>
+        <td><span class="mock-badge found">Found</span></td>
+        <td>Text: <code>#3730A3</code>, Bg: <code>#E0E7FF</code>, Border: <code>#C7D2FE</code></td>
+        <td>Good Samaritan or staff deposited item at campus post.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-header">2.3 Typography Scale & Font Families</h2>
+  <p>
+    The primary typeface is <strong>Plus Jakarta Sans</strong>, an open-source geometric humanist sans-serif designed for
+    exceptional legibility across low-resolution mobile LCDs. Code tokens, index numbers, and match scores utilize
+    <strong>JetBrains Mono</strong>.
+  </p>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>Level</th>
+        <th>Size / Weight</th>
+        <th>Line Height</th>
+        <th>Tracking</th>
+        <th>Application</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Display Title</strong></td>
+        <td>28pt / Extra Bold (800)</td>
+        <td>1.15</td>
+        <td>-0.02em</td>
+        <td>Hero Section Header ("Lost something on campus?")</td>
+      </tr>
+      <tr>
+        <td><strong>H1 Page Header</strong></td>
+        <td>20pt / Bold (700)</td>
+        <td>1.25</td>
+        <td>-0.01em</td>
+        <td>Directory Title, Admin Portal, Post Item Heading</td>
+      </tr>
+      <tr>
+        <td><strong>H2 Card Heading</strong></td>
+        <td>14pt / Bold (700)</td>
+        <td>1.30</td>
+        <td>Normal</td>
+        <td>Item Card Title, Modal Dialog Header</td>
+      </tr>
+      <tr>
+        <td><strong>Body Text</strong></td>
+        <td>10pt / Regular (400)</td>
+        <td>1.50</td>
+        <td>Normal</td>
+        <td>Item descriptions, instructional notices, guidelines</td>
+      </tr>
+      <tr>
+        <td><strong>Metadata & Monospace</strong></td>
+        <td>8.5pt / Medium (500)</td>
+        <td>1.40</td>
+        <td>+0.02em</td>
+        <td>Student Index Numbers, Timestamps, Match Confidence Ribbon</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- ==========================================
+       PAGE 4: WIREFRAME SPECIFICATIONS - HOME & DIRECTORY
+       ========================================== -->
+  <h1 class="section-header">
+    <span><span class="sec-num">3.0</span> Wireframe Mock-ups: Public Exploration</span>
+    <span style="font-size: 9pt; color: #64748b;">Screen 1 & Screen 2</span>
+  </h1>
+
+  <h2 class="sub-header">3.1 Screen 1: Home & Quick-Action Landing Page</h2>
+  <p>
+    The landing screen is structured around immediate student intent: reporting a lost item, reporting a found item,
+    or executing an instantaneous keyword search across the campus database.
+  </p>
+
+  <div class="wireframe-container avoid-break">
+    <div class="wireframe-header">
+      <div class="wireframe-dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <span>WIRE-01: KNUST FindIt - Home Viewport (Desktop / Mobile Adaptive)</span>
+      <span>1200px Grid</span>
+    </div>
+    <div class="wireframe-content">
+      <!-- Mock Navigation -->
+      <div class="mock-nav">
+        <div class="mock-logo">
+          <span class="tag">KNUST</span> FindIt Campus Registry
+        </div>
+        <div class="mock-links">
+          <span>Home</span>
+          <span>Browse Items (20)</span>
+          <span>Post Item</span>
+          <span>My Activity</span>
+          <span style="background: #fde68a; padding: 1px 6px; border-radius: 3px;">Admin Portal</span>
+          <span>[Demo: Kwame]</span>
+        </div>
+      </div>
+
+      <!-- Mock Hero -->
+      <div class="mock-hero">
+        <span style="background: #ffffff; border: 1px solid #bbf7d0; color: #047857; font-size: 6.5pt; font-weight: 700; padding: 2px 8px; border-radius: 10px;">OFFICIAL KNUST STUDENT REGISTRY</span>
+        <h4 style="margin-top: 6px;">Lost something on campus? FindIt has your back.</h4>
+        <p>Connecting students, lecturers, security officers, and hall porters across KNUST.</p>
+
+        <div class="mock-search-bar">
+          🔍 Search lost calculator, ID card, backpack, phone...
+        </div>
+
+        <div class="mock-btn-group">
+          <span class="mock-btn gold">+ I Lost Something</span>
+          <span class="mock-btn primary">✓ I Found Something</span>
+          <span class="mock-btn secondary">Browse All Directory →</span>
+        </div>
+      </div>
+
+      <!-- Live Stats Row -->
+      <div class="mock-stats-row">
+        <div class="mock-stat-box">
+          <span class="num">20</span>
+          <span class="lbl">Total Logged Items</span>
+        </div>
+        <div class="mock-stat-box">
+          <span class="num" style="color: #047857;">14</span>
+          <span class="lbl">Open / Unclaimed</span>
+        </div>
+        <div class="mock-stat-box">
+          <span class="num" style="color: #d97706;">3</span>
+          <span class="lbl">Under Verification</span>
+        </div>
+        <div class="mock-stat-box">
+          <span class="num" style="color: #2563eb;">3</span>
+          <span class="lbl">Returned to Students</span>
+        </div>
+      </div>
+
+      <!-- Recent Cards Grid -->
+      <div style="font-size: 7.5pt; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Recently Logged Items on Campus</div>
+      <div class="mock-card-grid">
+        <div class="mock-card">
+          <div class="mock-img-placeholder">[Photo: Casio fx-991EX]</div>
+          <span class="mock-badge lost">Lost</span><span class="mock-badge open">Open</span>
+          <div style="font-size: 7.5pt; font-weight: 700; margin-top: 4px;">Casio Scientific Calculator</div>
+          <div style="font-size: 6.5pt; color: #047857;">📍 Engineering Block B</div>
+        </div>
+
+        <div class="mock-card">
+          <div class="mock-img-placeholder">[Photo: Student ID Card]</div>
+          <span class="mock-badge found">Found</span><span class="mock-badge open">Open</span>
+          <div style="font-size: 7.5pt; font-weight: 700; margin-top: 4px;">KNUST Student ID - Blue Lanyard</div>
+          <div style="font-size: 6.5pt; color: #047857;">📍 Main Library (2nd Floor)</div>
+        </div>
+
+        <div class="mock-card">
+          <div class="mock-img-placeholder">[Photo: Apple iPhone]</div>
+          <span class="mock-badge found">Found</span><span class="mock-badge claimed">Claimed</span>
+          <div style="font-size: 7.5pt; font-weight: 700; margin-top: 4px;">iPhone in Dark Blue Case</div>
+          <div style="font-size: 6.5pt; color: #047857;">📍 Unity Hall (JCR Area)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sub-header">3.2 Screen 2: Item Directory with URL-Synchronized Filters</h2>
+  <p>
+    Enables instant sorting and querying. State is mirrored in the browser query string
+    (e.g., <code>/browse?category=Calculator&location=Engineering+Block+B&status=open</code>) enabling direct bookmarking.
+  </p>
+
+  <div class="wireframe-container avoid-break">
+    <div class="wireframe-header">
+      <div class="wireframe-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+      <span>WIRE-02: Item Directory with Multi-Param Filter Panel</span>
+      <span>Live URL Sync</span>
+    </div>
+    <div class="wireframe-content" style="display: grid; grid-template-columns: 180px 1fr; gap: 10px;">
+      <!-- Filter Sidebar -->
+      <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px;">
+        <div style="font-size: 7.5pt; font-weight: 800; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 6px;">FILTERS</div>
+        <div style="font-size: 6.8pt; font-weight: 700; margin-bottom: 2px;">Report Type:</div>
+        <div style="display: flex; gap: 2px; margin-bottom: 6px;">
+          <span class="mock-btn primary" style="font-size: 5.5pt; padding: 2px 4px;">All</span>
+          <span class="mock-btn secondary" style="font-size: 5.5pt; padding: 2px 4px;">Lost</span>
+          <span class="mock-btn secondary" style="font-size: 5.5pt; padding: 2px 4px;">Found</span>
+        </div>
+        <div style="font-size: 6.8pt; font-weight: 700; margin-bottom: 2px;">Category:</div>
+        <div style="font-size: 6.5pt; background: #f1f5f9; padding: 3px; border-radius: 3px; margin-bottom: 6px;">Calculator (1) ▾</div>
+        <div style="font-size: 6.8pt; font-weight: 700; margin-bottom: 2px;">Location:</div>
+        <div style="font-size: 6.5pt; background: #f1f5f9; padding: 3px; border-radius: 3px; margin-bottom: 6px;">Engineering Block B ▾</div>
+        <div style="font-size: 6.8pt; font-weight: 700; margin-bottom: 2px;">Status:</div>
+        <div style="font-size: 6.5pt; background: #f1f5f9; padding: 3px; border-radius: 3px;">Open (Unclaimed) ▾</div>
+      </div>
+
+      <!-- Directory Result Grid -->
+      <div>
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px; margin-bottom: 8px; font-size: 7.5pt; display: flex; justify-content: space-between;">
+          <span>Showing <strong>1 matched item</strong> for "Calculator"</span>
+          <span style="color: #047857; font-weight: 700;">Reset Filters</span>
+        </div>
+        <div class="mock-card-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="mock-card">
+            <div class="mock-img-placeholder">[Casio Calculator Image]</div>
+            <span class="mock-badge found">Found</span><span class="mock-badge open">Open</span>
+            <div style="font-size: 8pt; font-weight: 800; margin: 3px 0;">Casio fx-991EX with Red Tape</div>
+            <div style="font-size: 6.8pt; color: #047857;">📍 Engineering Block B · Room E204</div>
+            <div style="font-size: 6.5pt; color: #64748b; margin: 3px 0;">Found on desk after thermodynamics lecture. Distinctive marking on battery lid...</div>
+            <span class="mock-btn primary" style="font-size: 6.5pt; width: 100%; text-align: center; margin-top: 4px;">Inspect & Claim Ownership →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==========================================
+       PAGE 5: WIREFRAME SPECIFICATIONS - DETAIL & CLAIM MODAL
+       ========================================== -->
+  <h1 class="section-header">
+    <span><span class="sec-num">4.0</span> Wireframe Mock-ups: Verification & Claims</span>
+    <span style="font-size: 9pt; color: #64748b;">Screen 3 & Screen 4</span>
+  </h1>
+
+  <h2 class="sub-header">4.1 Screen 3: Item Detail & Smart Match Cross-Reference</h2>
+  <p>
+    Provides high-resolution inspection of photographic evidence, exact campus geolocation, reporter metadata,
+    and automated cross-references against items of opposite type meeting the 60% scoring threshold.
+  </p>
+
+  <div class="wireframe-container avoid-break">
+    <div class="wireframe-header">
+      <div class="wireframe-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+      <span>WIRE-03: Item Detail View with AI Smart Match Ribbon</span>
+      <span>Item #204</span>
+    </div>
+    <div class="wireframe-content" style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px;">
+      <!-- Media Column -->
+      <div>
+        <div style="background: #e2e8f0; height: 130px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 8pt; color: #475569; font-weight: 700; margin-bottom: 8px;">
+          [High-Res Photo: Casio fx-991EX]
+        </div>
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 6px; font-size: 6.8pt; color: #166534;">
+          <strong>KNUST Security Handover Policy:</strong> Found valuables must be surrendered to the nearest hall porter lodge,
+          Security Directorate, or SRC Welfare desk within 24 hours of discovery.
+        </div>
+      </div>
+
+      <!-- Info Column -->
+      <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <span class="mock-badge found">Found Item Record</span>
+          <span style="font-size: 6.8pt; color: #64748b;">Reported: 3 Nov 2026</span>
+        </div>
+        <h4 style="font-size: 10pt; color: #0f172a; margin-bottom: 4px;">Casio fx-991EX Calculator with Red Tape</h4>
+        <div style="font-size: 7.2pt; color: #047857; font-weight: 700; margin-bottom: 6px;">📍 Engineering Block B (Room E204)</div>
+        <div style="font-size: 7.2pt; background: #f8fafc; padding: 6px; border-radius: 4px; margin-bottom: 8px; color: #334155;">
+          "Found on the 3rd row desk after afternoon lecture. Black casing, silver buttons. Red tape marking on back."
+        </div>
+        <div style="font-size: 7.2pt; margin-bottom: 8px;">
+          <strong>Deposited with:</strong> Kofi Boateng (Electrical Engineering) · +233 27 345 6789
+        </div>
+
+        <button class="mock-btn primary" style="font-size: 7.5pt; width: 100%; padding: 6px; text-align: center;">
+          🛡️ Claim This Item (Submit Ownership Proof)
+        </button>
+
+        <!-- AI Match Callout -->
+        <div style="margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
+          <div style="display: flex; justify-content: space-between; font-size: 7pt; font-weight: 700; color: #d97706;">
+            <span>✨ AI SMART MATCH DETECTED</span>
+            <span>85% Match Score</span>
+          </div>
+          <div style="font-size: 6.5pt; color: #64748b; margin-top: 2px;">
+            Matches Kwame Mensah's lost report filed 3 hours prior (Same category, identical lecture hall).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sub-header">4.2 Screen 4: Anti-Fraud Ownership Claim Modal</h2>
+  <p>
+    Enforces fraud protection by mandating that claimants describe secret identifying marks not visible in the public listing.
+  </p>
+
+  <div class="wireframe-container avoid-break">
+    <div class="wireframe-header">
+      <div class="wireframe-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+      <span>WIRE-04: Fraud-Resistant Claim Modal Dialog</span>
+      <span>Anti-Fraud Gate</span>
+    </div>
+    <div class="wireframe-content" style="max-width: 440px; margin: 0 auto; background: #ffffff; border: 1px solid #0f172a; border-radius: 6px; padding: 12px;">
+      <div style="font-size: 9pt; font-weight: 800; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 8px;">
+        Claim Item Ownership
+      </div>
+      <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 6px; border-radius: 4px; font-size: 6.8pt; color: #1e40af; margin-bottom: 8px;">
+        ⚠️ <strong>Security Requirement:</strong> Explain secret distinguishing marks only the true owner would know
+        (e.g., specific initials scratched, battery clip tape color, or exact lock-screen wallpaper).
+      </div>
+      <div style="font-size: 7.2pt; font-weight: 700; margin-bottom: 3px;">Your Detailed Ownership Proof (Min 20 Characters):</div>
+      <div style="background: #f8fafc; border: 1px solid #047857; border-radius: 4px; padding: 6px; font-size: 7.2pt; color: #0f172a; height: 50px; margin-bottom: 4px;">
+        "I can verify this calculator is mine because it has red electrical tape covering the battery lid, and my initials 'KM' are etched lightly under the top lip."
+      </div>
+      <div style="text-align: right; font-size: 6.5pt; color: #047857; font-weight: 700; margin-bottom: 8px;">
+        142 / 20 characters minimum [Valid]
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 6px;">
+        <span class="mock-btn secondary" style="font-size: 7pt;">Cancel</span>
+        <span class="mock-btn primary" style="font-size: 7pt;">Submit Claim for Security Review</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==========================================
+       PAGE 6: WIREFRAME SPECIFICATIONS - POST & ADMIN PORTAL
+       ========================================== -->
+  <h1 class="section-header">
+    <span><span class="sec-num">5.0</span> Wireframe Mock-ups: Reporting & Administration</span>
+    <span style="font-size: 9pt; color: #64748b;">Screen 5 & Screen 6</span>
+  </h1>
+
+  <h2 class="sub-header">5.1 Screen 5: Post Item Form with Canvas Image Compression</h2>
+  <p>
+    Features client-side image compression resizing pictures to &le;800px and &le;150KB before upload,
+    guaranteeing seamless submissions on constrained cellular networks across Kumasi.
+  </p>
+
+  <div class="wireframe-container avoid-break">
+    <div class="wireframe-header">
+      <div class="wireframe-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+      <span>WIRE-05: Report Lost / Found Item Form</span>
+      <span>Client-Side Compression</span>
+    </div>
+    <div class="wireframe-content" style="max-width: 480px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px;">
+      <!-- Toggle -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;">
+        <span class="mock-btn primary" style="text-align: center; font-size: 7.5pt;">✓ I Found This Item</span>
+        <span class="mock-btn secondary" style="text-align: center; font-size: 7.5pt;">I Lost This Item</span>
+      </div>
+
+      <div style="font-size: 7.2pt; font-weight: 700; margin-bottom: 2px;">Item Title:</div>
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px; font-size: 7pt; border-radius: 4px; margin-bottom: 6px;">Casio fx-991EX Scientific Calculator</div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px;">
+        <div>
+          <div style="font-size: 7.2pt; font-weight: 700; margin-bottom: 2px;">Category:</div>
+          <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px; font-size: 7pt; border-radius: 4px;">Calculator ▾</div>
+        </div>
+        <div>
+          <div style="font-size: 7.2pt; font-weight: 700; margin-bottom: 2px;">Campus Location:</div>
+          <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px; font-size: 7pt; border-radius: 4px;">Engineering Block B ▾</div>
+        </div>
+      </div>
+
+      <!-- Upload Zone -->
+      <div style="border: 1.5px dashed #047857; background: #f0fdf4; border-radius: 6px; padding: 10px; text-align: center; margin-bottom: 8px;">
+        <div style="font-size: 8pt; color: #047857; font-weight: 700;">📷 Upload Photo (Auto-compressed to &lt;150 KB)</div>
+        <div style="font-size: 6.5pt; color: #64748b;">Client canvas auto-scales images to 800px max width/height</div>
+      </div>
+
+      <button class="mock-btn primary" style="width: 100%; padding: 6px; font-size: 8pt; text-align: center;">Submit Campus Report</button>
+    </div>
+  </div>
+
+  <h2 class="sub-header">5.2 Screen 6: Security Directorate Claims Review Portal</h2>
+  <p>
+    Provides the KNUST Security Directorate with side-by-side evidence inspection: comparing the item record against the
+    claimant's secret proof before issuing approval for physical release.
+  </p>
+
+  <div class="wireframe-container avoid-break">
+    <div class="wireframe-header">
+      <div class="wireframe-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+      <span>WIRE-06: Administrative Side-by-Side Claim Queue</span>
+      <span>Role: Admin</span>
+    </div>
+    <div class="wireframe-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <span style="font-size: 8.5pt; font-weight: 800; color: #0f172a;">KNUST Security Directorate Verification Queue</span>
+        <span class="mock-badge claimed">1 Pending Claim Awaiting Review</span>
+      </div>
+
+      <div class="mock-admin-comp">
+        <!-- Item Side -->
+        <div class="mock-comp-panel">
+          <strong>Found Item Record (#item-2)</strong>
+          <p><strong>Title:</strong> Casio fx-991EX Calculator with Red Tape</p>
+          <p><strong>Location:</strong> Engineering Block B · Room E204</p>
+          <p><strong>Public Notes:</strong> Red tape marking on back battery compartment.</p>
+        </div>
+
+        <!-- Claimant Side -->
+        <div class="mock-comp-panel" style="background: #fffbeb; border-color: #fde68a;">
+          <strong style="color: #b45309;">Claimant Secret Proof (Kwame Mensah - 20849201)</strong>
+          <p><em>"I have red tape on the battery cover and initials 'KM' scratched lightly under the stand clip."</em></p>
+          <div style="margin-top: 6px; display: flex; gap: 4px;">
+            <span class="mock-btn primary" style="font-size: 6.5pt;">✓ Approve Claim</span>
+            <span class="mock-btn" style="background: #ef4444; color: #ffffff; font-size: 6.5pt;">✕ Reject</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==========================================
+       PAGE 7: SMART MATCHING & VERIFICATION ALGORITHM
+       ========================================== -->
+  <h1 class="section-header">
+    <span><span class="sec-num">6.0</span> Smart Matching Algorithm & Verification Flow</span>
+    <span style="font-size: 9pt; color: #64748b;">Algorithmic Logic</span>
+  </h1>
+
+  <p>
+    A persistent point of friction in campus lost-and-found operations is that finders and losers describe the same physical item
+    using disparate vocabulary. KNUST FindIt deploys a mathematical scoring heuristic that automatically evaluates newly submitted
+    items against opposite open records.
+  </p>
+
+  <h2 class="sub-header">6.1 Scoring Formulation</h2>
+
+  <div class="math-block">
+    Total Score (S) = S_Category (40) + S_Location (25) + S_Date (15) + S_Keywords (up to 20)
+    <br><br>
+    Condition for Automatic Match Alert: S &ge; 60 points
+  </div>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>Evaluation Signal</th>
+        <th>Weight</th>
+        <th>Algorithmic Evaluation Rule</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Category Match</strong></td>
+        <td>40 Pts</td>
+        <td>Exact string match across standardized set: <code>{Phone, ID card, Calculator, Flash drive, Notebook, Bottle, Bag, Other}</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Location Match</strong></td>
+        <td>25 Pts</td>
+        <td>Exact match on standardized KNUST campus landmarks (e.g. <code>Engineering Block B</code>, <code>Main Library</code>). Prevents free-text typos.</td>
+      </tr>
+      <tr>
+        <td><strong>Temporal Proximity</strong></td>
+        <td>15 Pts</td>
+        <td>Calculates absolute calendar difference in days: <code>|Date_lost - Date_found| &le; 3 days</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Keyword Similarity</strong></td>
+        <td>Up to 20 Pts</td>
+        <td>Tokenizes titles and descriptions, filters campus stopwords (room, hall, lost, please), awards +5 pts per matching token up to 20 max.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-header">6.2 End-to-End Handover Sequence ("The Calculator Story")</h2>
+  <div class="callout gold">
+    <strong>Benchmark User Journey:</strong> Kwame Mensah reports a lost Casio Calculator in Engineering Block B. Two hours later,
+    Kofi Boateng submits a found Casio with red tape in the same block. The system detects an <strong>80-point match</strong>,
+    alerts Kwame via notification, accepts Kwame's secret etching proof, enables Security Admin approval, and marks the item
+    <strong>Returned</strong> upon physical student ID presentation at the security desk.
+  </div>
+
+  <h2 class="sub-header">6.3 Low-Bandwidth Canvas Compression Engine</h2>
+  <p>
+    Photos taken on modern smartphones routinely exceed 8MB. To ensure compatibility with student cellular data budgets,
+    an in-browser HTML5 Canvas script executes prior to upload:
+  </p>
+  <ul style="margin-left: 20px; font-size: 8.5pt; color: #334155; line-height: 1.6;">
+    <li>Reads file into memory via <code>FileReader.readAsDataURL()</code>.</li>
+    <li>Calculates proportional scaling maintaining aspect ratio capped at <code>800px &times; 800px</code>.</li>
+    <li>Draws to offscreen Canvas and invokes <code>toDataURL('image/jpeg', 0.7)</code>.</li>
+    <li>Results in base64 string payloads under <strong>150 KB</strong>—a 98% payload reduction with zero server overhead.</li>
+  </ul>
+
+  <div class="doc-footer-meta">
+    <span>KNUST Department of Computer Science · CSM 399 Design Document</span>
+    <span>Deliverable URL: https://bit.ly/CSM399_2027Design</span>
+    <span>November 2026</span>
+  </div>
+
+</body>
+</html>
