@@ -21,44 +21,66 @@
   --color-border: #e2e8f0;
   --color-border-hover: #cbd5e1;
 
-  /* Status Tokens */
+  /* Liquid Glass System Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.58);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-border-subtle: rgba(226, 232, 240, 0.7);
+  --glass-border-hover: rgba(4, 120, 87, 0.4);
+  
+  --glass-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-shadow-hover: 0 20px 35px -8px rgba(4, 120, 87, 0.14), 0 8px 12px -3px rgba(15, 23, 42, 0.05), inset 0 1px 2px 0 rgba(255, 255, 255, 1);
+  --glass-shadow-active: 0 6px 16px -3px rgba(4, 120, 87, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8);
+  
+  --glass-blur: blur(16px);
+  --glass-blur-sm: blur(10px);
+  --glass-blur-lg: blur(24px);
+
+  /* Liquid Luminous Ambient Glows */
+  --glow-green: rgba(4, 120, 87, 0.18);
+  --glow-gold: rgba(245, 158, 11, 0.22);
+  --glow-emerald: rgba(16, 185, 129, 0.15);
+
+  /* Status Tokens (Liquid Glass Tinted) */
   --status-open-text: #065f46;
-  --status-open-bg: #d1fae5;
-  --status-open-border: #a7f3d0;
+  --status-open-bg: rgba(209, 250, 229, 0.75);
+  --status-open-border: rgba(167, 243, 208, 0.9);
 
   --status-claimed-text: #92400e;
-  --status-claimed-bg: #fef3c7;
-  --status-claimed-border: #fde68a;
+  --status-claimed-bg: rgba(254, 243, 199, 0.75);
+  --status-claimed-border: rgba(253, 230, 138, 0.9);
 
   --status-returned-text: #1e40af;
-  --status-returned-bg: #dbeafe;
-  --status-returned-border: #bfdbfe;
+  --status-returned-bg: rgba(219, 234, 254, 0.75);
+  --status-returned-border: rgba(191, 219, 254, 0.9);
 
   --status-pending-text: #854d0e;
-  --status-pending-bg: #fef9c3;
-  --status-pending-border: #fef08a;
+  --status-pending-bg: rgba(254, 249, 195, 0.75);
+  --status-pending-border: rgba(254, 240, 138, 0.9);
 
   --status-rejected-text: #991b1b;
-  --status-rejected-bg: #fee2e2;
-  --status-rejected-border: #fecaca;
+  --status-rejected-bg: rgba(254, 226, 226, 0.75);
+  --status-rejected-border: rgba(254, 202, 202, 0.9);
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Radii & Shadows */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 12px -2px rgba(15, 23, 42, 0.06), 0 3px 6px -3px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 14px 24px -4px rgba(15, 23, 42, 0.08), 0 6px 10px -5px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 24px 38px -6px rgba(15, 23, 42, 0.12), 0 10px 16px -6px rgba(15, 23, 42, 0.08);
 
-  /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Fluid Motion Transitions */
+  --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-spring: 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-
