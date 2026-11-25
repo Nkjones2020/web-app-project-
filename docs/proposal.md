@@ -20,7 +20,7 @@ Every academic semester at KNUST, thousands of high-value items—including scie
 - **Low-Bandwidth Optimization:** Client-side image compression ensuring smooth usage on mobile devices and 3G networks across campus.
 
 ## 3. Team Roles & Responsibilities
-- **Project Manager (PM):** Nana Jones - Milestone scheduling, documentation, weekly reports, and final submission.
+- **Project Manager (PM):** Milestone scheduling, documentation, weekly reports, and final submission.
 - **Front-End Lead (FE):** Responsive UI components, state management, client routing, and image compression.
 - **Back-End Developer (BE):** REST API schema, seed database generation, and matching algorithms.
 - **UI/UX Designer (UX):** KNUST brand system (Green & Gold), wireframes, accessibility audit, and user journeys.

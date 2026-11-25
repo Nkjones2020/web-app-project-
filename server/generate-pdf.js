@@ -42,3 +42,4 @@ generatePdf().catch((err) => {
   console.error('PDF Generation failed:', err);
   process.exit(1);
 });
+

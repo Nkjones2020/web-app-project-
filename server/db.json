@@ -87,6 +87,51 @@
   ],
   "items": [
     {
+      "type": "found",
+      "title": "pop smokes stupidly large chain ",
+      "category": "Other",
+      "location": "Great Hall",
+      "date": "2026-11-10",
+      "description": "",
+      "contactName": "Kwame Mensah",
+      "contactPhone": "",
+      "imageUrl": "",
+      "userId": "u-1",
+      "status": "claimed",
+      "createdAt": "2026-11-10T20:10:40.003Z",
+      "id": "ite-1794341440034-725"
+    },
+    {
+      "type": "lost",
+      "title": "casio fx 6746849",
+      "category": "Calculator",
+      "location": "Independence Hall",
+      "date": "2026-11-10",
+      "description": "",
+      "contactName": "Nana Jones ",
+      "contactPhone": "0559919704",
+      "imageUrl": "data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/2Q==",
+      "userId": "use-1793896114206-409",
+      "status": "open",
+      "createdAt": "2026-11-10T20:09:25.529Z",
+      "id": "ite-1794341365803-991"
+    },
+    {
+      "type": "found",
+      "title": "A bag ",
+      "category": "Bag",
+      "location": "Casely Hayford Building",
+      "date": "2026-11-05",
+      "description": "",
+      "contactName": "Security Admin",
+      "contactPhone": "0267424424",
+      "imageUrl": "",
+      "userId": "u-admin-1",
+      "status": "open",
+      "createdAt": "2026-11-05T22:20:11.150Z",
+      "id": "ite-1793917211181-363"
+    },
+    {
       "type": "lost",
       "title": "A book ",
       "category": "Notebook",
@@ -123,7 +168,7 @@
       "category": "Calculator",
       "location": "Engineering Block B",
       "date": "2026-11-03",
-      "status": "open",
+      "status": "claimed",
       "description": "Found on the third-row desk in Lecture Room E204. Black with silver faceplate and a distinctive red tape marking on back. Currently kept at Faculty office.",
       "imageUrl": "https://images.unsplash.com/photo-1611125832047-1d7ad1e8e48f?auto=format&fit=crop&w=600&q=80",
       "userId": "u-3",
@@ -183,7 +228,7 @@
       "category": "Phone",
       "location": "Unity Hall",
       "date": "2026-11-01",
-      "status": "open",
+      "status": "claimed",
       "description": "Found near the JCR snack shop seating area around 8 PM. Phone is currently switched on and awaiting owner verification.",
       "imageUrl": "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=600&q=80",
       "userId": "u-3",
@@ -404,22 +449,34 @@
   ],
   "claims": [
     {
+      "itemId": "ite-1794341440034-725",
+      "claimantId": "use-1793896114206-409",
+      "proofText": "sdfghjklkjhgfdfghjkl",
+      "status": "approved",
+      "createdAt": "2026-11-10T20:12:04.303Z",
+      "id": "cla-1794341524322-885",
+      "resolvedAt": "2026-11-10T20:12:32.610Z",
+      "adminNotes": "Verified with student portal registration. Ready for collection."
+    },
+    {
       "id": "claim-1",
       "itemId": "item-2",
       "claimantId": "u-1",
       "proofText": "I can verify this calculator is mine because it has a red tape on the back cover and my initials 'KM' scratched lightly under the stand clip.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-11-03T15:00:00.000Z",
-      "adminNotes": null
+      "adminNotes": "Verified with student portal registration. Ready for collection.",
+      "resolvedAt": "2026-11-05T22:17:16.784Z"
     },
     {
       "id": "claim-2",
       "itemId": "item-6",
       "claimantId": "u-1",
       "proofText": "The phone lockscreen has a picture of a golden retriever puppy. The passcode ends with 9201 and the protective case has a tiny chip on the top right corner.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-11-02T08:30:00.000Z",
-      "adminNotes": null
+      "adminNotes": "Verified with student portal registration. Ready for collection.",
+      "resolvedAt": "2026-11-05T22:22:44.617Z"
     },
     {
       "id": "claim-3",
@@ -494,6 +551,46 @@
   "notifications": [
     {
       "userId": "use-1793896114206-409",
+      "type": "claim",
+      "title": "Ownership Claim Approved!",
+      "message": "Your claim for \"pop smokes stupidly large chain \" has been verified. Present your student ID for pickup.",
+      "itemId": "ite-1794341440034-725",
+      "read": true,
+      "createdAt": "2026-11-10T20:12:32.665Z",
+      "id": "not-1794341552689-880"
+    },
+    {
+      "userId": "u-admin-1",
+      "type": "claim",
+      "title": "New Ownership Claim Submitted",
+      "message": "Nana Jones  submitted a claim on found item \"pop smokes stupidly large chain \".",
+      "itemId": "ite-1794341440034-725",
+      "read": true,
+      "createdAt": "2026-11-10T20:12:04.346Z",
+      "id": "not-1794341524358-44"
+    },
+    {
+      "userId": "u-1",
+      "type": "claim",
+      "title": "Ownership Claim Approved!",
+      "message": "Your claim for \"Apple iPhone in Dark Blue Protective Case\" has been verified. Present your student ID for pickup.",
+      "itemId": "item-6",
+      "read": false,
+      "createdAt": "2026-11-05T22:22:44.641Z",
+      "id": "not-1793917364650-798"
+    },
+    {
+      "userId": "u-1",
+      "type": "claim",
+      "title": "Ownership Claim Approved!",
+      "message": "Your claim for \"Casio fx-991EX Calculator with Red Tape\" has been verified. Present your student ID for pickup.",
+      "itemId": "item-2",
+      "read": false,
+      "createdAt": "2026-11-05T22:17:16.834Z",
+      "id": "not-1793917036843-296"
+    },
+    {
+      "userId": "use-1793896114206-409",
       "type": "match",
       "title": "Potential Smart Match Found!",
       "message": "A found item \"Pharmacy / Science Laboratory Manual Notebook\" closely matches your report (Match Score: 65%).",
@@ -549,7 +646,7 @@
       "title": "New Pending Claim Submitted",
       "message": "Kwame Mensah submitted a claim on found item 'Apple iPhone in Dark Blue Protective Case'.",
       "itemId": "item-6",
-      "read": false,
+      "read": true,
       "createdAt": "2026-11-02T08:31:00.000Z"
     }
   ]
