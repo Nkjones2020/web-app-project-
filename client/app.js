@@ -15,7 +15,21 @@
   function getStore() {
     try {
       const saved = localStorage.getItem(DB_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        // Auto-heal broken Unsplash URLs from old cache
+        if (parsed && parsed.items) {
+          let healed = false;
+          parsed.items.forEach(i => {
+            if (!i.imageUrl || i.imageUrl.includes('1607344645866')) {
+              i.imageUrl = 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80';
+              healed = true;
+            }
+          });
+          if (healed) saveStore(parsed);
+        }
+        return parsed;
+      }
     } catch (e) {
       console.warn('Failed to read from localStorage:', e);
     }
@@ -881,6 +895,10 @@
     const isOwner = item.userId === user.id;
     const smartMatches = findSmartMatches(item, store.items || []);
 
+    const safeImageUrl = item.imageUrl && !item.imageUrl.includes('1607344645866')
+      ? item.imageUrl
+      : 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80';
+
     main.innerHTML = `
       <div class="container animate-fade-in">
         <div style="margin:2rem 0 1.5rem;display:flex;align-items:center;gap:0.75rem;font-size:0.92rem;">
@@ -889,107 +907,120 @@
           <span style="font-weight:700;color:var(--dark);">${escapeHtml(item.title)}</span>
         </div>
 
-        <div class="item-detail-layout">
-          <div class="item-detail-left">
-            <div class="card detail-image-box">
-              <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?auto=format&fit=crop&w=800&q=80'}" alt="${escapeHtml(item.title)}" class="detail-main-image" />
-              <div class="detail-badge-overlay">
+        <div class="item-detail-grid">
+          <!-- Left Column: Photo & Reporter -->
+          <div>
+            <div class="detail-media-card">
+              <img src="${safeImageUrl}" alt="${escapeHtml(item.title)}" class="detail-main-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80'" />
+              <div class="detail-badges-overlay">
                 <span class="badge ${isLost ? 'badge-lost' : 'badge-found'}">${isLost ? 'LOST ITEM' : 'FOUND ITEM'}</span>
                 <span class="badge badge-${item.status}">${item.status.toUpperCase()}</span>
               </div>
             </div>
 
-            <div class="card reporter-card">
-              <h4 style="font-size:0.85rem;text-transform:uppercase;color:var(--text-muted);font-weight:800;margin-bottom:0.75rem;">Reported By</h4>
-              <div class="reporter-info-row">
-                <div class="reporter-avatar-box">${getIcon('user')}</div>
+            <!-- Reporter Details -->
+            <div class="card detail-reporter-card">
+              <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.05em;margin-bottom:0.85rem;">
+                Reported By
+              </div>
+              <div style="display:flex;align-items:center;gap:0.85rem;">
+                <div class="reporter-avatar-circle">${getIcon('user')}</div>
                 <div>
-                  <div style="font-weight:800;font-size:1.05rem;color:var(--dark);">${escapeHtml(item.contactName || 'KNUST Member')}</div>
-                  <div style="font-size:0.8rem;color:var(--text-muted);">Campus Community</div>
+                  <div style="font-weight:800;font-size:1.1rem;color:var(--dark);">${escapeHtml(item.contactName || 'KNUST Member')}</div>
+                  <div style="font-size:0.82rem;color:var(--text-muted);">Campus Community</div>
                 </div>
               </div>
-              <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.85rem;color:var(--text-muted);margin-top:0.75rem;">
+              <div style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.86rem;color:var(--text-muted);margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);">
                 ${item.contactPhone ? `<div style="display:flex;align-items:center;gap:0.5rem;">${getIcon('phone')} <span>${escapeHtml(item.contactPhone)}</span></div>` : ''}
                 <div style="display:flex;align-items:center;gap:0.5rem;">${getIcon('calendar')} <span>Reported: ${formatDate(item.createdAt || item.date)}</span></div>
               </div>
             </div>
 
-            <div class="safety-box">
-              <div class="safety-title">${getIcon('shield')} Official KNUST Handover Safety</div>
-              <p class="safety-text">
-                Always meet in broad daylight at the <strong>KNUST Security Directorate</strong> or <strong>Prempeh II Library Desk</strong>. Never conduct off-campus or late-night handovers.
+            <!-- Handover Safety Rules -->
+            <div class="detail-safety-card">
+              <div style="display:flex;align-items:center;gap:0.45rem;font-weight:800;font-size:0.92rem;margin-bottom:0.45rem;">
+                ${getIcon('shield')} Official KNUST Handover Safety
+              </div>
+              <p style="font-size:0.84rem;line-height:1.55;margin:0;">
+                Always meet in broad daylight at the <strong>KNUST Security Directorate</strong> or <strong>Prempeh II Library Desk</strong>. Never conduct unverified or off-campus handovers.
               </p>
             </div>
           </div>
 
-          <div class="item-detail-right">
-            <div class="card detail-info-card">
-              <div style="font-size:0.8rem;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:0.4rem;">
+          <!-- Right Column: Specs, Description, Action & Smart Matches -->
+          <div>
+            <div class="card detail-content-card">
+              <div style="font-size:0.8rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem;">
                 ${escapeHtml(item.category || 'General Item')}
               </div>
               <h1 style="font-size:2.2rem;font-weight:800;color:var(--dark);line-height:1.2;margin-bottom:1rem;">
                 ${escapeHtml(item.title)}
               </h1>
 
-              <div class="detail-quick-specs">
-                <div class="spec-chip">
-                  <span class="spec-label">Location:</span>
-                  <span class="spec-val">${getIcon('mapPin')} ${escapeHtml(item.location || 'KNUST')}</span>
+              <div class="detail-specs-bar">
+                <div class="spec-pill">
+                  <span class="spec-pill-label">Location:</span>
+                  <span class="spec-pill-val">${getIcon('mapPin')} ${escapeHtml(item.location || 'KNUST')}</span>
                 </div>
-                <div class="spec-chip">
-                  <span class="spec-label">Date:</span>
-                  <span class="spec-val">${getIcon('calendar')} ${formatDate(item.date)}</span>
+                <div class="spec-pill">
+                  <span class="spec-pill-label">Date:</span>
+                  <span class="spec-pill-val">${getIcon('calendar')} ${formatDate(item.date)}</span>
                 </div>
               </div>
 
               <div style="margin:1.75rem 0;">
                 <h3 style="font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:0.5rem;">Physical Description</h3>
-                <p class="detail-description-text">${escapeHtml(item.description || 'No additional details logged.')}</p>
+                <div class="detail-desc-box">${escapeHtml(item.description || 'No additional details logged.')}</div>
               </div>
 
-              <div class="detail-actions-bar">
+              <!-- Main CTA Action -->
+              <div>
                 ${item.status === 'open' && !isOwner ? `
-                  <button class="btn btn-primary btn-lg" id="claim-item-btn" style="width:100%;">
+                  <button class="btn btn-primary btn-lg" id="claim-item-btn" style="width:100%;font-size:1.1rem;padding:1rem;">
                     ${getIcon('lock')} Claim This ${isLost ? 'Found Item' : 'Belonging'}
                   </button>
                 ` : ''}
 
                 ${isOwner && item.status === 'open' ? `
-                  <button class="btn btn-primary btn-lg" id="resolve-item-btn" style="width:100%;">
+                  <button class="btn btn-primary btn-lg" id="resolve-item-btn" style="width:100%;font-size:1.1rem;padding:1rem;">
                     ${getIcon('check')} Mark as Returned / Resolved
                   </button>
                 ` : ''}
 
                 ${item.status !== 'open' ? `
-                  <div style="padding:1rem;background:rgba(209,250,229,0.7);border-radius:var(--radius-md);color:#065f46;font-weight:700;display:flex;align-items:center;gap:0.5rem;">
+                  <div style="padding:1.15rem;background:rgba(209,250,229,0.85);border-radius:var(--radius-md);color:#065f46;font-weight:700;display:flex;align-items:center;gap:0.5rem;border:1px solid #a7f3d0;">
                     ${getIcon('check')} This item has been successfully resolved (${item.status.toUpperCase()}).
                   </div>
                 ` : ''}
               </div>
             </div>
 
-            <!-- AI Matches -->
-            <div class="card smart-matches-card">
-              <div class="smart-card-header">
-                ${getIcon('sparkles')}
+            <!-- AI Smart Match Card -->
+            <div class="card detail-smart-card">
+              <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.35rem;">
+                <span style="color:var(--gold);">${getIcon('sparkles')}</span>
                 <h3 style="font-size:1.15rem;font-weight:800;color:var(--dark);margin:0;">AI Smart Match Recommendations</h3>
               </div>
-              <p class="smart-card-desc">Automatic correlation against active campus records:</p>
+              <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:1.15rem;">
+                Automatic cross-matching with other active campus reports:
+              </p>
 
               ${smartMatches.length === 0 ? `
-                <div style="font-size:0.88rem;color:var(--text-muted);padding:1rem;background:rgba(248,250,252,0.6);border-radius:var(--radius-md);">
+                <div style="font-size:0.88rem;color:var(--text-muted);padding:1rem;background:rgba(248,250,252,0.7);border-radius:var(--radius-md);border:1px solid var(--border);">
                   No reciprocal match recorded yet. We will automatically alert you when a corresponding item is logged.
                 </div>
               ` : `
-                <div class="smart-matches-list">
+                <div style="display:flex;flex-direction:column;gap:0.75rem;">
                   ${smartMatches.map(m => `
-                    <div class="smart-match-row card" onclick="window.location.hash='#item/${m.item.id}'">
-                      <img src="${m.item.imageUrl}" class="smart-thumb" alt="${escapeHtml(m.item.title)}" />
-                      <div class="smart-info">
-                        <div class="smart-title">${escapeHtml(m.item.title)}</div>
-                        <div class="smart-loc">${getIcon('mapPin')} ${escapeHtml(m.item.location)} • ${formatDate(m.item.date)}</div>
+                    <div class="card" onclick="window.location.hash='#item/${m.item.id}'" style="display:flex;align-items:center;gap:1rem;padding:0.85rem;cursor:pointer;transition:transform 0.2s ease;">
+                      <img src="${m.item.imageUrl}" class="smart-thumb" alt="${escapeHtml(m.item.title)}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80'" style="width:54px;height:54px;border-radius:var(--radius-sm);object-fit:cover;" />
+                      <div style="flex:1;">
+                        <div style="font-weight:700;font-size:0.92rem;color:var(--dark);">${escapeHtml(m.item.title)}</div>
+                        <div style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:0.35rem;margin-top:0.25rem;">
+                          ${getIcon('mapPin')} ${escapeHtml(m.item.location)} • ${formatDate(m.item.date)}
+                        </div>
                       </div>
-                      <div class="smart-score-pill ${m.score >= 80 ? 'score-high' : 'score-med'}">
+                      <div class="badge ${m.score >= 80 ? 'badge-open' : 'badge-claimed'}" style="font-weight:800;font-size:0.82rem;padding:0.4rem 0.85rem;">
                         ${m.score}% Match
                       </div>
                     </div>

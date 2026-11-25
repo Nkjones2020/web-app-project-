@@ -1220,3 +1220,151 @@ img.user-avatar-sm,
   font-weight: 600 !important;
   white-space: nowrap !important;
 }
+
+
+/* ==========================================================================
+   ITEM DETAIL VIEW SPECIFIC LIQUID GLASS STYLES
+   ========================================================================== */
+
+.item-detail-grid {
+  display: grid !important;
+  grid-template-columns: 460px 1fr !important;
+  gap: 2.25rem !important;
+  align-items: start !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 3.5rem !important;
+}
+
+@media (max-width: 960px) {
+  .item-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Detail Image Container */
+.detail-media-card {
+  position: relative !important;
+  width: 100% !important;
+  height: 380px !important;
+  border-radius: var(--radius-xl) !important;
+  overflow: hidden !important;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+  box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.2) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+.detail-main-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.detail-badges-overlay {
+  position: absolute !important;
+  top: 16px !important;
+  left: 16px !important;
+  right: 16px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+
+/* Reporter Card */
+.detail-reporter-card {
+  margin-top: 1.5rem !important;
+  padding: 1.5rem !important;
+  border-radius: var(--radius-lg) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+.reporter-avatar-circle {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-subtle)) !important;
+  color: var(--primary) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.25rem !important;
+  flex-shrink: 0 !important;
+}
+
+/* Safety Card */
+.detail-safety-card {
+  margin-top: 1.25rem !important;
+  padding: 1.35rem !important;
+  border-radius: var(--radius-lg) !important;
+  background: rgba(254, 243, 199, 0.85) !important;
+  border: 1.5px solid #fde68a !important;
+  color: #78350f !important;
+}
+
+/* Right Content Box */
+.detail-content-card {
+  padding: 2.25rem !important;
+  border-radius: var(--radius-xl) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: var(--glass-blur-lg) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.detail-specs-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  margin: 1.25rem 0 1.75rem !important;
+}
+
+.spec-pill {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-full) !important;
+  background: rgba(241, 245, 249, 0.85) !important;
+  font-size: 0.88rem !important;
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+}
+
+.spec-pill-label {
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+}
+
+.spec-pill-val {
+  font-weight: 700 !important;
+  color: var(--dark) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+}
+
+.detail-desc-box {
+  background: rgba(248, 250, 252, 0.85) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 1.35rem !important;
+  font-size: 0.95rem !important;
+  line-height: 1.65 !important;
+  color: var(--text-main) !important;
+  margin-bottom: 2rem !important;
+}
+
+/* Smart Matches Widget on Detail */
+.detail-smart-card {
+  margin-top: 1.75rem !important;
+  padding: 1.75rem !important;
+  border-radius: var(--radius-xl) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid var(--glass-border) !important;
+}
