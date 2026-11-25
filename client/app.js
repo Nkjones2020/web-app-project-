@@ -1,16 +1,6 @@
 /**
  * KNUST FindIt - Pure Vanilla HTML, CSS & JavaScript Client
  * Campus Lost & Found Platform for Kwame Nkrumah University of Science and Technology
- * 
- * Features:
- * - Liquid Glassmorphism UI & KNUST Brand Identity
- * - Zero-build architecture (works directly via file:/// or any web server)
- * - Full offline persistence via localStorage + seed data
- * - Hash-based client-side router (#home, #browse, #item/:id, #post, #activity, #admin, #login)
- * - Anti-Fraud Claim Verification with 20-character secret proof validation
- * - AI Smart Match Simulator & real-time matching scoring engine
- * - Client-side Canvas photo compression (<150KB)
- * - Multi-persona demo switcher (Kwame Mensah, Ama Owusu, Security Admin, SRC Welfare)
  */
 
 (function () {
@@ -76,11 +66,9 @@
     shield: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
     check: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
     x: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
-    filter: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>',
     mapPin: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
     calendar: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
     user: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
-    logOut: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>',
     sparkles: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>',
     arrowLeft: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>',
     upload: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>',
@@ -89,9 +77,7 @@
     info: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>',
     lock: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>',
     refresh: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>',
-    chevronRight: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>',
-    tag: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>',
-    clock: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>'
+    chevronRight: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>'
   };
 
   function getIcon(name) {
@@ -135,7 +121,7 @@
   // -------------------------------------------------------------
   function calculateMatchScore(itemA, itemB) {
     if (!itemA || !itemB) return 0;
-    if (itemA.type === itemB.type) return 0; // Only match lost with found
+    if (itemA.type === itemB.type) return 0;
 
     let score = 0;
 
@@ -169,7 +155,7 @@
       else if (diffDays <= 10) score += 5;
     }
 
-    // 4. Text & Physical Keywords Overlap (20 pts)
+    // 4. Keywords & Identifying Marks (20 pts)
     const textA = (itemA.title + ' ' + (itemA.description || '')).toLowerCase();
     const textB = (itemB.title + ' ' + (itemB.description || '')).toLowerCase();
     
@@ -235,7 +221,6 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
 
-          // Compress to JPEG with 0.75 quality (typically 40KB - 90KB)
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
           resolve(compressedDataUrl);
         };
@@ -283,58 +268,71 @@
     const unreadCount = (store.notifications || []).filter(n => !n.read && n.userId === user.id).length;
 
     container.innerHTML = `
-      <nav class="navbar glass-card">
-        <div class="nav-container">
-          <a href="#home" class="nav-brand">
-            <div class="brand-crest">
-              ${getIcon('shield')}
-            </div>
-            <div class="brand-text">
-              <span class="brand-name">KNUST <span class="brand-accent">FindIt</span></span>
-              <span class="brand-tagline">Campus Lost & Found</span>
-            </div>
-          </a>
-
-          <div class="nav-links">
-            <a href="#home" class="nav-link ${currentHash === '#home' || currentHash === '' ? 'active' : ''}">Home</a>
-            <a href="#browse" class="nav-link ${currentHash === '#browse' ? 'active' : ''}">Browse Items</a>
-            <a href="#post" class="nav-link ${currentHash === '#post' ? 'active' : ''}">+ Report Item</a>
-            <a href="#activity" class="nav-link ${currentHash === '#activity' ? 'active' : ''}">My Activity</a>
-            <a href="#admin" class="nav-link nav-link-admin ${currentHash === '#admin' ? 'active' : ''}">
-              ${getIcon('shield')} Admin Panel
-            </a>
-          </div>
-
-          <div class="nav-actions">
-            <!-- Persona Switcher Dropdown -->
-            <div class="persona-dropdown">
-              <button class="persona-btn btn-glass" id="persona-toggle-btn" title="Switch Demo Persona">
-                <img src="${user.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}" class="user-avatar-sm" alt="${user.name}" />
-                <span class="persona-name">${user.name.split(' ')[0]}</span>
-                <span class="badge ${user.role === 'admin' ? 'badge-gold' : 'badge-green'}">${user.role === 'admin' ? 'Admin' : 'Student'}</span>
-              </button>
-              <div class="persona-menu glass-card" id="persona-menu">
-                <div class="persona-menu-header">Quick Demo Personas:</div>
-                ${store.users.map(u => `
-                  <button class="persona-item ${u.id === user.id ? 'active' : ''}" data-user-id="${u.id}">
-                    <img src="${u.avatar}" class="user-avatar-xs" alt="${u.name}" />
-                    <div class="persona-item-info">
-                      <div class="persona-item-name">${escapeHtml(u.name)}</div>
-                      <div class="persona-item-sub">${escapeHtml(u.department || u.role)} • <span class="text-gold">${u.role}</span></div>
-                    </div>
-                  </button>
-                `).join('')}
+      <div class="navbar-wrapper">
+        <div class="container">
+          <div class="nav-container">
+            <!-- Brand Logo -->
+            <a href="#home" class="brand-logo">
+              <div class="brand-crest">
+                <span class="crest-knust">KNUST</span>
+                <span class="crest-sub">FindIt</span>
               </div>
-            </div>
+              <div class="brand-text">
+                <div class="brand-title">KNUST FindIt</div>
+                <div class="brand-sub">Campus Lost & Found</div>
+              </div>
+            </a>
 
-            <!-- Notifications Bell -->
-            <button class="btn-icon btn-glass notif-btn" id="notif-toggle-btn" title="Notifications">
-              ${getIcon('bell')}
-              ${unreadCount > 0 ? `<span class="notif-badge">${unreadCount}</span>` : ''}
-            </button>
+            <!-- Nav Links -->
+            <nav class="nav-links">
+              <a href="#home" class="nav-link ${currentHash === '#home' || currentHash === '' ? 'active' : ''}">Home</a>
+              <a href="#browse" class="nav-link ${currentHash === '#browse' ? 'active' : ''}">Browse Items</a>
+              <a href="#post" class="nav-link ${currentHash === '#post' ? 'active' : ''}">+ Report Item</a>
+              <a href="#activity" class="nav-link ${currentHash === '#activity' ? 'active' : ''}">My Activity</a>
+              <a href="#admin" class="nav-link admin-pill ${currentHash === '#admin' ? 'active' : ''}">
+                ${getIcon('shield')} Admin Desk
+              </a>
+            </nav>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+              <!-- Persona Switcher -->
+              <div class="dropdown-wrapper">
+                <button class="btn btn-secondary btn-sm" id="persona-toggle-btn" title="Switch Demo Persona" style="display:flex;align-items:center;gap:0.45rem;border-radius:9999px;">
+                  <img src="${user.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}" class="user-avatar-xs" alt="${escapeHtml(user.name)}" />
+                  <span style="font-weight:700;font-size:0.85rem;">${user.name.split(' ')[0]}</span>
+                  <span class="badge ${user.role === 'admin' ? 'badge-claimed' : 'badge-open'}" style="font-size:0.68rem;padding:0.18rem 0.45rem;">${user.role}</span>
+                </button>
+
+                <div class="dropdown-panel switcher-panel" id="persona-menu" style="display:none;">
+                  <div class="dropdown-header">
+                    <span>Quick Demo Persona</span>
+                  </div>
+                  <div class="switcher-list">
+                    ${store.users.map(u => `
+                      <button class="switcher-item ${u.id === user.id ? 'active' : ''}" data-user-id="${u.id}">
+                        <div style="display:flex;align-items:center;gap:0.75rem;">
+                          <img src="${u.avatar}" class="user-avatar-xs" alt="${escapeHtml(u.name)}" />
+                          <div>
+                            <strong>${escapeHtml(u.name)}</strong>
+                            <span>${escapeHtml(u.department || u.role)} • <span style="color:var(--gold);font-weight:700;">${u.role}</span></span>
+                          </div>
+                        </div>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notifications Bell -->
+              <button class="btn-icon" id="notif-toggle-btn" title="Notifications">
+                ${getIcon('bell')}
+                ${unreadCount > 0 ? `<span class="notification-badge">${unreadCount}</span>` : ''}
+              </button>
+            </div>
           </div>
         </div>
-      </nav>
+      </div>
     `;
 
     // Dropdown toggles
@@ -343,17 +341,23 @@
     if (personaBtn && personaMenu) {
       personaBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        personaMenu.classList.toggle('show');
+        const isOpen = personaMenu.style.display === 'block';
+        personaMenu.style.display = isOpen ? 'none' : 'block';
+        personaMenu.classList.toggle('open', !isOpen);
       });
     }
 
-    document.querySelectorAll('.persona-item').forEach(btn => {
+    document.querySelectorAll('.switcher-item').forEach(btn => {
       btn.addEventListener('click', () => {
         const uid = btn.getAttribute('data-user-id');
         const targetUser = store.users.find(u => u.id === uid);
         if (targetUser) {
           setCurrentUser(targetUser);
           showToast(`Switched persona to ${targetUser.name} (${targetUser.role})`, 'success');
+          if (personaMenu) {
+            personaMenu.style.display = 'none';
+            personaMenu.classList.remove('open');
+          }
           renderNavbar();
           router();
         }
@@ -373,8 +377,11 @@
       });
     }
 
-    document.addEventListener('click', () => {
-      if (personaMenu) personaMenu.classList.remove('show');
+    document.addEventListener('click', (e) => {
+      if (personaMenu && !personaMenu.contains(e.target) && e.target !== personaBtn) {
+        personaMenu.style.display = 'none';
+        personaMenu.classList.remove('open');
+      }
     });
   }
 
@@ -385,39 +392,44 @@
     const container = document.getElementById('footer-container');
     if (!container) return;
     container.innerHTML = `
-      <footer class="footer glass-card">
-        <div class="footer-container">
-          <div class="footer-col">
-            <div class="footer-brand">
-              <span class="brand-crest-sm">${getIcon('shield')}</span>
-              <strong>KNUST FindIt</strong>
+      <footer class="footer-wrapper">
+        <div class="container">
+          <div class="footer-container">
+            <div>
+              <div class="footer-brand" style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.85rem;">
+                ${getIcon('shield')}
+                <span>KNUST FindIt</span>
+              </div>
+              <p style="font-size:0.88rem;line-height:1.6;color:#94a3b8;max-width:320px;">
+                The official centralized lost-and-found platform designed specifically for students, staff, and faculty of Kwame Nkrumah University of Science & Technology, Kumasi.
+              </p>
+              <div style="margin-top:1rem;font-size:0.8rem;color:#f59e0b;font-weight:700;">CSM 399 Course Project • 2026/2027</div>
             </div>
-            <p class="footer-desc">
-              The official centralized lost-and-found platform designed specifically for students, staff, and faculty of Kwame Nkrumah University of Science & Technology, Kumasi.
-            </p>
-            <div class="footer-badge">Course Project: CSM 399 • 2026/2027</div>
+
+            <div>
+              <h4 style="color:#ffffff;margin-bottom:1rem;font-size:0.95rem;">Quick Links</h4>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.6rem;font-size:0.88rem;">
+                <li><a href="#home" style="color:#94a3b8;text-decoration:none;">Home</a></li>
+                <li><a href="#browse" style="color:#94a3b8;text-decoration:none;">Browse Lost & Found</a></li>
+                <li><a href="#post" style="color:#94a3b8;text-decoration:none;">Report New Item</a></li>
+                <li><a href="#activity" style="color:#94a3b8;text-decoration:none;">My Claims & Activity</a></li>
+                <li><a href="#admin" style="color:#94a3b8;text-decoration:none;">Admin Verification Desk</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 style="color:#ffffff;margin-bottom:1rem;font-size:0.95rem;">KNUST Safety Network</h4>
+              <p style="font-size:0.86rem;color:#94a3b8;margin-bottom:0.5rem;"><strong>Security Directorate:</strong> +233 32 206 0000</p>
+              <p style="font-size:0.86rem;color:#94a3b8;margin-bottom:0.5rem;"><strong>Central Security Desk:</strong> Administration Block Ground Floor</p>
+              <p style="font-size:0.86rem;color:#94a3b8;margin-bottom:0.5rem;"><strong>Prempeh II Library:</strong> Main Circulation Desk</p>
+              <p style="font-size:0.86rem;color:#94a3b8;"><strong>SRC Secretariat:</strong> Union Building 1st Floor</p>
+            </div>
           </div>
-          <div class="footer-col">
-            <h4>Quick Navigation</h4>
-            <ul class="footer-links">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#browse">Browse Found & Lost Directory</a></li>
-              <li><a href="#post">Submit New Item</a></li>
-              <li><a href="#activity">My Verification History</a></li>
-              <li><a href="#admin">Admin Claims Desk</a></li>
-            </ul>
+
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;font-size:0.82rem;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>© 2026 KNUST FindIt. Developed for Kwame Nkrumah University of Science and Technology.</div>
+            <div>Built with Liquid Glass UI • Safe Student-Verified Handover</div>
           </div>
-          <div class="footer-col">
-            <h4>KNUST Safety Contacts</h4>
-            <p class="footer-contact"><strong>Security Directorate:</strong> +233 32 206 0000</p>
-            <p class="footer-contact"><strong>Main Post:</strong> Administration Block Ground Floor</p>
-            <p class="footer-contact"><strong>Library Desk:</strong> Prempeh II Library Circulation</p>
-            <p class="footer-contact"><strong>SRC Welfare:</strong> SRC Union Building</p>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <div>© 2026 KNUST FindIt Platform. Built with Liquid Glass UI for KNUST Students.</div>
-          <div>All rights reserved. Secure student-verified property handover.</div>
         </div>
       </footer>
     `;
@@ -436,28 +448,29 @@
     const recentItems = [...items].reverse().slice(0, 6);
 
     main.innerHTML = `
-      <div class="page-container animate-fade-in">
+      <div class="container animate-fade-in">
         <!-- Hero Section -->
-        <section class="hero-section glass-card-elevated">
+        <section class="hero-section">
           <div class="hero-badge">
             ${getIcon('sparkles')}
             <span>Official KNUST Campus Lost & Found System</span>
           </div>
           <h1 class="hero-title">
-            Never Lose What Matters on <span class="gradient-text">KNUST Campus</span>
+            Never Lose What Matters on <span class="text-gradient">KNUST Campus</span>
           </h1>
           <p class="hero-subtitle">
             A fast, student-first platform connecting lost property with their rightful owners across all colleges, halls of residence, and lecture theatres.
           </p>
 
-          <!-- Quick Search Bar -->
-          <div class="hero-search-box glass-card">
-            <span class="search-icon">${getIcon('search')}</span>
-            <input type="text" id="hero-search-input" placeholder="Search by item name (e.g. Casio calculator, Ghana Card, Unity Hall keys...)" />
+          <!-- Search Form -->
+          <div class="hero-search-form">
+            <span style="color:var(--text-muted);display:flex;align-items:center;margin-right:0.6rem;">${getIcon('search')}</span>
+            <input type="text" id="hero-search-input" class="hero-search-input" placeholder="Search by item name (e.g. Casio calculator, Ghana Card, Unity Hall keys...)" />
             <button class="btn btn-primary" id="hero-search-btn">Find Item</button>
           </div>
 
-          <div class="hero-cta-buttons">
+          <!-- Hero CTA Buttons -->
+          <div class="hero-cta-group">
             <a href="#post" class="btn btn-primary btn-lg">
               ${getIcon('plus')} Report Lost or Found Item
             </a>
@@ -469,125 +482,112 @@
 
         <!-- Stats Bar -->
         <div class="stats-grid">
-          <div class="stat-card glass-card">
-            <div class="stat-num text-primary">${items.length}</div>
+          <div class="card stat-card">
+            <span class="stat-number stat-open">${items.length}</span>
             <div class="stat-label">Total Items Cataloged</div>
           </div>
-          <div class="stat-card glass-card">
-            <div class="stat-num text-gold">${claimedCount}</div>
+          <div class="card stat-card">
+            <span class="stat-number stat-claimed">${claimedCount}</span>
             <div class="stat-label">Belongings Reunited</div>
           </div>
-          <div class="stat-card glass-card">
-            <div class="stat-num text-emerald">${claimsCount}</div>
+          <div class="card stat-card">
+            <span class="stat-number stat-returned">${claimsCount}</span>
             <div class="stat-label">Verified Claims Handled</div>
           </div>
-          <div class="stat-card glass-card">
-            <div class="stat-num text-cyan">100%</div>
+          <div class="card stat-card">
+            <span class="stat-number" style="color:#0ea5e9;">100%</span>
             <div class="stat-label">KNUST Campus Coverage</div>
           </div>
         </div>
 
         <!-- Interactive Smart Match Simulator -->
-        <section class="smart-simulator-section glass-card">
-          <div class="section-header">
+        <section class="card interactive-simulator-card" style="margin:2.5rem 0;">
+          <div class="simulator-header">
             <div>
-              <div class="badge badge-gold">${getIcon('sparkles')} AI Match Simulator</div>
-              <h2 class="section-title">Interactive Smart Match Scoring Engine</h2>
-              <p class="section-subtitle">Experience how our multi-factor algorithm predicts whether a found item matches a student's lost report.</p>
+              <div class="badge badge-claimed" style="margin-bottom:0.5rem;">${getIcon('sparkles')} AI Match Simulator</div>
+              <h2 style="font-size:1.6rem;font-weight:800;color:var(--dark);">Interactive Smart Match Scoring Engine</h2>
+              <p style="color:var(--text-muted);font-size:0.95rem;margin-top:0.25rem;">Adjust parameters below to see how our multi-factor algorithm predicts lost-to-found ownership matches in real time.</p>
+            </div>
+            <div class="live-score-badge" id="sim-score-badge">
+              ${getIcon('sparkles')} <span id="sim-score-display">100%</span> Match
             </div>
           </div>
 
-          <div class="simulator-box">
-            <div class="simulator-controls">
-              <div class="form-group">
-                <label>1. Category Match (Weight: 40 pts)</label>
-                <select id="sim-cat" class="form-control">
-                  <option value="40" selected>Exact Match (Both 'Calculator' or 'ID Card') [+40 pts]</option>
-                  <option value="0">Different Category [+0 pts]</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>2. KNUST Location Proximity (Weight: 25 pts)</label>
-                <select id="sim-loc" class="form-control">
-                  <option value="25" selected>Exact Location (e.g. Both Engineering Block B) [+25 pts]</option>
-                  <option value="15">Same Campus Zone (e.g. Both in College of Science) [+15 pts]</option>
-                  <option value="0">Opposite End of Campus [+0 pts]</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>3. Date Window Proximity (Weight: 15 pts)</label>
-                <select id="sim-date" class="form-control">
-                  <option value="15" selected>Within 48 Hours [+15 pts]</option>
-                  <option value="10">Within 5 Days [+10 pts]</option>
-                  <option value="0">More than 2 Weeks Apart [+0 pts]</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label>4. Identifying Keyword & Secret Marks (Weight: 20 pts)</label>
-                <select id="sim-key" class="form-control">
-                  <option value="20" selected>Multiple Distinct Matching Tokens (e.g. 'Red Tape', 'Carved Initials') [+20 pts]</option>
-                  <option value="10">Single Matching Token [+10 pts]</option>
-                  <option value="0">No Matching Tokens [+0 pts]</option>
-                </select>
-              </div>
+          <div class="simulator-controls-grid">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">1. Category Match (Weight: 40 pts)</label>
+              <select id="sim-cat" class="form-control">
+                <option value="40" selected>Exact Category Match (Both 'Calculator' or 'ID') [+40]</option>
+                <option value="0">Different Categories [+0]</option>
+              </select>
             </div>
 
-            <div class="simulator-output glass-card-elevated">
-              <div class="sim-score-circle" id="sim-score-display">100%</div>
-              <div class="sim-verdict" id="sim-verdict-display">High Confidence Match!</div>
-              <p class="sim-explanation" id="sim-expl-display">
-                Strong biological match across category, location, and physical identifiers. High likelihood of genuine owner.
-              </p>
-              <div class="sim-badge" id="sim-badge-display">Auto-Alert Triggered to Student</div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">2. Location Proximity (Weight: 25 pts)</label>
+              <select id="sim-loc" class="form-control">
+                <option value="25" selected>Same Campus Building (e.g. Engineering Block B) [+25]</option>
+                <option value="15">Same Campus Zone (e.g. College of Science) [+15]</option>
+                <option value="0">Opposite End of Campus [+0]</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">3. Date Window (Weight: 15 pts)</label>
+              <select id="sim-date" class="form-control">
+                <option value="15" selected>Within 48 Hours [+15]</option>
+                <option value="10">Within 5 Days [+10]</option>
+                <option value="0">More than 2 Weeks Apart [+0]</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:1.25rem;">
+            <label class="form-label">4. Physical Characteristics & Secret Markings (Weight: 20 pts)</label>
+            <select id="sim-key" class="form-control">
+              <option value="20" selected>Multiple Distinct Matching Tokens (e.g. 'Red Tape', 'Carved Initials') [+20]</option>
+              <option value="10">Single Matching Keyword [+10]</option>
+              <option value="0">No Matching Tokens [+0]</option>
+            </select>
+          </div>
+
+          <div class="simulator-score-breakdown" style="margin-top:1.5rem;">
+            <div class="score-chip">
+              <span class="score-chip-val" id="chip-cat" style="color:var(--primary);">40 / 40</span>
+              <span class="score-chip-label">Category</span>
+            </div>
+            <div class="score-chip">
+              <span class="score-chip-val" id="chip-loc" style="color:var(--primary);">25 / 25</span>
+              <span class="score-chip-label">Location</span>
+            </div>
+            <div class="score-chip">
+              <span class="score-chip-val" id="chip-date" style="color:var(--primary);">15 / 15</span>
+              <span class="score-chip-label">Date Window</span>
+            </div>
+            <div class="score-chip">
+              <span class="score-chip-val" id="chip-key" style="color:var(--primary);">20 / 20</span>
+              <span class="score-chip-label">Identifying Marks</span>
             </div>
           </div>
         </section>
 
         <!-- Recent Items Section -->
-        <section class="recent-section">
-          <div class="section-header-split">
+        <section style="margin:3.5rem 0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.75rem;">
             <div>
-              <h2 class="section-title">Recently Reported Items</h2>
-              <p class="section-subtitle">Real-time reports across Kwame Nkrumah University campus</p>
+              <h2 style="font-size:1.75rem;font-weight:800;color:var(--dark);">Recently Reported Items</h2>
+              <p style="color:var(--text-muted);font-size:0.95rem;">Live campus lost and found listings across KNUST</p>
             </div>
-            <a href="#browse" class="btn btn-glass">View All Items ${getIcon('chevronRight')}</a>
+            <a href="#browse" class="btn btn-secondary btn-sm">View Full Directory ${getIcon('chevronRight')}</a>
           </div>
 
           <div class="items-grid">
             ${recentItems.map(item => renderItemCard(item)).join('')}
           </div>
         </section>
-
-        <!-- How It Works Section -->
-        <section class="workflow-section glass-card">
-          <h2 class="section-title text-center">How KNUST FindIt Protects Your Belongings</h2>
-          <p class="section-subtitle text-center">Engineered with anti-fraud verification and official campus security coordination</p>
-          
-          <div class="workflow-grid">
-            <div class="workflow-card">
-              <div class="step-num">01</div>
-              <h3>Report with Canvas Compression</h3>
-              <p>Snap a photo right from your phone. Our client-side canvas compressor securely stores crystal-clear images under 150KB.</p>
-            </div>
-            <div class="workflow-card">
-              <div class="step-num">02</div>
-              <h3>Smart Matching</h3>
-              <p>Our algorithm compares location, category, date windows, and keywords to proactively alert owners when an item is turned in.</p>
-            </div>
-            <div class="workflow-card">
-              <div class="step-num">03</div>
-              <h3>Anti-Fraud Verification</h3>
-              <p>Claimants must supply undisclosed secret proof (scratch marks, wallpaper, serial numbers). Admin verifies before handover.</p>
-            </div>
-          </div>
-        </section>
       </div>
     `;
 
-    // Search input handler
+    // Search handlers
     const searchInput = document.getElementById('hero-search-input');
     const searchBtn = document.getElementById('hero-search-btn');
     const doSearch = () => {
@@ -601,7 +601,7 @@
       });
     }
 
-    // Simulator interactive calculation
+    // Simulator calculation
     const updateSim = () => {
       const c = parseInt(document.getElementById('sim-cat').value, 10);
       const l = parseInt(document.getElementById('sim-loc').value, 10);
@@ -610,35 +610,16 @@
       const total = c + l + d + k;
 
       const scoreEl = document.getElementById('sim-score-display');
-      const verdEl = document.getElementById('sim-verdict-display');
-      const explEl = document.getElementById('sim-expl-display');
-      const badgeEl = document.getElementById('sim-badge-display');
+      if (scoreEl) scoreEl.textContent = `${total}%`;
 
-      if (!scoreEl) return;
-      scoreEl.textContent = `${total}%`;
-
-      if (total >= 80) {
-        scoreEl.style.borderColor = 'var(--primary)';
-        scoreEl.style.color = 'var(--primary)';
-        verdEl.textContent = 'High Confidence Match!';
-        explEl.textContent = 'Strong correlation across category, location proximity, and physical marks. Automatic high-priority claim recommendation.';
-        badgeEl.textContent = 'Auto-Alert Triggered to Student';
-        badgeEl.className = 'sim-badge badge-green';
-      } else if (total >= 50) {
-        scoreEl.style.borderColor = 'var(--gold)';
-        scoreEl.style.color = 'var(--gold)';
-        verdEl.textContent = 'Moderate Match (Needs Review)';
-        explEl.textContent = 'Shared attributes detected. Student notified to inspect photos and verify distinct characteristics.';
-        badgeEl.textContent = 'Possible Match Notification';
-        badgeEl.className = 'sim-badge badge-gold';
-      } else {
-        scoreEl.style.borderColor = 'var(--text-muted)';
-        scoreEl.style.color = 'var(--text-muted)';
-        verdEl.textContent = 'Low Similarity';
-        explEl.textContent = 'Minimal shared attributes between these two items. Unlikely to be the same physical object.';
-        badgeEl.textContent = 'No Action Recommended';
-        badgeEl.className = 'sim-badge';
-      }
+      const chipCat = document.getElementById('chip-cat');
+      const chipLoc = document.getElementById('chip-loc');
+      const chipDate = document.getElementById('chip-date');
+      const chipKey = document.getElementById('chip-key');
+      if (chipCat) chipCat.textContent = `${c} / 40`;
+      if (chipLoc) chipLoc.textContent = `${l} / 25`;
+      if (chipDate) chipDate.textContent = `${d} / 15`;
+      if (chipKey) chipKey.textContent = `${k} / 20`;
     };
 
     ['sim-cat', 'sim-loc', 'sim-date', 'sim-key'].forEach(id => {
@@ -654,28 +635,34 @@
   function renderItemCard(item) {
     const isLost = item.type === 'lost';
     return `
-      <div class="item-card glass-card" onclick="window.location.hash='#item/${item.id}'">
-        <div class="item-card-image-wrap">
-          <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?auto=format&fit=crop&w=600&q=80'}" alt="${escapeHtml(item.title)}" class="item-card-image" loading="lazy" />
-          <div class="item-type-badge ${isLost ? 'badge-lost' : 'badge-found'}">
-            ${isLost ? 'LOST' : 'FOUND'}
+      <div class="card item-card" onclick="window.location.hash='#item/${item.id}'" style="cursor:pointer;">
+        <div class="item-card-media">
+          <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?auto=format&fit=crop&w=600&q=80'}" alt="${escapeHtml(item.title)}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+          <div style="position:absolute;top:12px;left:12px;">
+            <span class="badge ${isLost ? 'badge-lost' : 'badge-found'}">${isLost ? 'LOST' : 'FOUND'}</span>
           </div>
-          <div class="item-status-badge status-${item.status}">
-            ${item.status.toUpperCase()}
-          </div>
-        </div>
-        <div class="item-card-body">
-          <div class="item-card-category">${escapeHtml(item.category || 'General')}</div>
-          <h3 class="item-card-title">${escapeHtml(item.title)}</h3>
-          <p class="item-card-desc">${escapeHtml(item.description ? item.description.slice(0, 85) + '...' : '')}</p>
-          <div class="item-card-meta">
-            <span class="meta-item">${getIcon('mapPin')} ${escapeHtml(item.location || 'KNUST Campus')}</span>
-            <span class="meta-item">${getIcon('calendar')} ${formatDate(item.date)}</span>
+          <div style="position:absolute;top:12px;right:12px;">
+            <span class="badge badge-${item.status}">${item.status.toUpperCase()}</span>
           </div>
         </div>
-        <div class="item-card-footer">
-          <span class="reporter-chip">By ${escapeHtml((item.contactName || 'Student').split(' ')[0])}</span>
-          <span class="view-details-link">Details ${getIcon('chevronRight')}</span>
+        <div style="padding:1.35rem;display:flex;flex-direction:column;flex:1;">
+          <div style="font-size:0.75rem;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:0.35rem;">
+            ${escapeHtml(item.category || 'General')}
+          </div>
+          <h3 style="font-size:1.1rem;font-weight:800;color:var(--dark);margin-bottom:0.45rem;line-height:1.3;">
+            ${escapeHtml(item.title)}
+          </h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.5;margin-bottom:0.85rem;flex:1;">
+            ${escapeHtml(item.description ? item.description.slice(0, 80) + '...' : '')}
+          </p>
+          <div style="display:flex;flex-direction:column;gap:0.3rem;font-size:0.8rem;color:var(--text-muted);">
+            <div style="display:flex;align-items:center;gap:0.4rem;">${getIcon('mapPin')} ${escapeHtml(item.location || 'KNUST Campus')}</div>
+            <div style="display:flex;align-items:center;gap:0.4rem;">${getIcon('calendar')} ${formatDate(item.date)}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1.35rem;border-top:1px solid var(--border);background:rgba(248,250,252,0.6);font-size:0.84rem;">
+          <span style="color:var(--text-muted);">By ${escapeHtml((item.contactName || 'Student').split(' ')[0])}</span>
+          <span style="font-weight:700;color:var(--primary);display:flex;align-items:center;gap:0.25rem;">Details ${getIcon('chevronRight')}</span>
         </div>
       </div>
     `;
@@ -689,7 +676,6 @@
     const store = getStore();
     const items = store.items || [];
 
-    // Parse URL query params
     const hash = window.location.hash;
     const queryString = hash.includes('?') ? hash.split('?')[1] : '';
     const params = new URLSearchParams(queryString);
@@ -716,14 +702,14 @@
     ];
 
     main.innerHTML = `
-      <div class="page-container animate-fade-in">
-        <div class="page-header">
-          <h1 class="page-title">Campus Lost & Found Directory</h1>
-          <p class="page-subtitle">Search, filter, and discover reported lost and found valuables across KNUST.</p>
+      <div class="container animate-fade-in">
+        <div style="margin:2.5rem 0 1.5rem;">
+          <h1 style="font-size:2.2rem;font-weight:800;color:var(--dark);">Campus Lost & Found Directory</h1>
+          <p style="color:var(--text-muted);font-size:1.05rem;">Search, filter, and discover reported valuables across KNUST.</p>
         </div>
 
         <!-- Filter Controls -->
-        <div class="browse-controls glass-card">
+        <div class="card" style="padding:1.5rem;margin-bottom:2rem;">
           <div class="search-input-wrap">
             <span class="search-icon">${getIcon('search')}</span>
             <input type="text" id="browse-search-input" class="form-control" placeholder="Search keywords, items, or distinct marks..." value="${escapeHtml(initialQuery)}" />
@@ -731,14 +717,12 @@
           </div>
 
           <div class="filter-row">
-            <!-- Type Selector -->
             <div class="type-filter-group">
               <button class="type-btn ${initialType === 'all' ? 'active' : ''}" data-type="all">All</button>
               <button class="type-btn ${initialType === 'lost' ? 'active' : ''}" data-type="lost">Lost Only</button>
               <button class="type-btn ${initialType === 'found' ? 'active' : ''}" data-type="found">Found Only</button>
             </div>
 
-            <!-- Location Dropdown -->
             <div class="dropdown-filter">
               <select id="browse-location-select" class="form-control select-control">
                 <option value="all">All KNUST Locations</option>
@@ -746,18 +730,16 @@
               </select>
             </div>
 
-            <!-- Status Dropdown -->
             <div class="dropdown-filter">
               <select id="browse-status-select" class="form-control select-control">
                 <option value="all">All Statuses</option>
                 <option value="open">Open (Unclaimed)</option>
                 <option value="claimed">Claimed</option>
-                <option value="returned">Returned to Owner</option>
+                <option value="returned">Returned</option>
               </select>
             </div>
           </div>
 
-          <!-- Category Chips -->
           <div class="category-chips-row">
             ${categories.map(cat => `
               <button class="cat-chip ${initialCategory.toLowerCase() === cat.toLowerCase() ? 'active' : ''}" data-category="${cat}">
@@ -767,9 +749,8 @@
           </div>
         </div>
 
-        <!-- Results Counter & Grid -->
-        <div class="results-header">
-          <div id="results-count-text" class="results-count">Showing items...</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
+          <div id="results-count-text" style="font-size:0.95rem;color:var(--text-muted);">Showing items...</div>
           <a href="#post" class="btn btn-primary btn-sm">${getIcon('plus')} Post New Item</a>
         </div>
 
@@ -777,7 +758,6 @@
       </div>
     `;
 
-    // Filter Logic
     let currentFilters = {
       query: initialQuery.toLowerCase(),
       type: initialType,
@@ -788,24 +768,17 @@
 
     function applyFilters() {
       let filtered = items.filter(item => {
-        // Query match
         if (currentFilters.query) {
           const haystack = (item.title + ' ' + (item.description || '') + ' ' + (item.category || '') + ' ' + (item.location || '')).toLowerCase();
           if (!haystack.includes(currentFilters.query)) return false;
         }
-        // Type match
         if (currentFilters.type !== 'all' && item.type !== currentFilters.type) return false;
-        // Category match
         if (currentFilters.category !== 'all' && (item.category || '').toLowerCase() !== currentFilters.category) return false;
-        // Location match
         if (currentFilters.location !== 'all' && (item.location || '').toLowerCase() !== currentFilters.location.toLowerCase()) return false;
-        // Status match
         if (currentFilters.status !== 'all' && item.status !== currentFilters.status) return false;
-
         return true;
       });
 
-      // Update grid
       const grid = document.getElementById('browse-items-grid');
       const countText = document.getElementById('results-count-text');
 
@@ -816,31 +789,17 @@
       if (!grid) return;
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="empty-state glass-card col-span-full">
+          <div class="card empty-state col-span-full" style="padding:3rem;text-align:center;">
             <div class="empty-icon">${getIcon('search')}</div>
-            <h3>No matching items found</h3>
-            <p>Try adjusting your search terms or relaxing category and location filters.</p>
-            <button class="btn btn-secondary mt-3" id="reset-filters-btn">Reset All Filters</button>
+            <h3 style="font-size:1.3rem;font-weight:800;color:var(--dark);margin-bottom:0.5rem;">No matching items found</h3>
+            <p style="color:var(--text-muted);font-size:0.95rem;">Try adjusting your search terms or relaxing category and location filters.</p>
           </div>
         `;
-        const resetBtn = document.getElementById('reset-filters-btn');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
-            currentFilters = { query: '', type: 'all', category: 'all', location: 'all', status: 'all' };
-            document.getElementById('browse-search-input').value = '';
-            document.querySelectorAll('.type-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-type') === 'all'));
-            document.querySelectorAll('.cat-chip').forEach(b => b.classList.toggle('active', b.getAttribute('data-category') === 'all'));
-            document.getElementById('browse-location-select').value = 'all';
-            document.getElementById('browse-status-select').value = 'all';
-            applyFilters();
-          });
-        }
       } else {
         grid.innerHTML = filtered.map(item => renderItemCard(item)).join('');
       }
     }
 
-    // Bind event listeners
     const searchInput = document.getElementById('browse-search-input');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
@@ -907,8 +866,8 @@
 
     if (!item) {
       main.innerHTML = `
-        <div class="page-container">
-          <div class="empty-state glass-card">
+        <div class="container">
+          <div class="card empty-state" style="padding:3rem;text-align:center;margin:3rem 0;">
             <h3>Item Not Found</h3>
             <p>The requested campus item does not exist or may have been removed.</p>
             <a href="#browse" class="btn btn-primary mt-3">${getIcon('arrowLeft')} Back to Directory</a>
@@ -923,114 +882,108 @@
     const smartMatches = findSmartMatches(item, store.items || []);
 
     main.innerHTML = `
-      <div class="page-container animate-fade-in">
-        <!-- Breadcrumb -->
-        <div class="breadcrumb-bar">
-          <a href="#browse" class="breadcrumb-link">${getIcon('arrowLeft')} Back to Directory</a>
-          <span class="breadcrumb-sep">/</span>
-          <span class="breadcrumb-current">${escapeHtml(item.title)}</span>
+      <div class="container animate-fade-in">
+        <div style="margin:2rem 0 1.5rem;display:flex;align-items:center;gap:0.75rem;font-size:0.92rem;">
+          <a href="#browse" class="btn btn-secondary btn-sm">${getIcon('arrowLeft')} Back to Directory</a>
+          <span style="color:var(--text-muted);">/</span>
+          <span style="font-weight:700;color:var(--dark);">${escapeHtml(item.title)}</span>
         </div>
 
         <div class="item-detail-layout">
-          <!-- Left Column: Media & Primary Actions -->
           <div class="item-detail-left">
-            <div class="detail-image-box glass-card">
+            <div class="card detail-image-box">
               <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?auto=format&fit=crop&w=800&q=80'}" alt="${escapeHtml(item.title)}" class="detail-main-image" />
               <div class="detail-badge-overlay">
-                <span class="item-type-badge ${isLost ? 'badge-lost' : 'badge-found'}">${isLost ? 'LOST ITEM' : 'FOUND ITEM'}</span>
-                <span class="item-status-badge status-${item.status}">${item.status.toUpperCase()}</span>
+                <span class="badge ${isLost ? 'badge-lost' : 'badge-found'}">${isLost ? 'LOST ITEM' : 'FOUND ITEM'}</span>
+                <span class="badge badge-${item.status}">${item.status.toUpperCase()}</span>
               </div>
             </div>
 
-            <!-- Reporter Card -->
-            <div class="reporter-card glass-card">
-              <h4>Reported By</h4>
+            <div class="card reporter-card">
+              <h4 style="font-size:0.85rem;text-transform:uppercase;color:var(--text-muted);font-weight:800;margin-bottom:0.75rem;">Reported By</h4>
               <div class="reporter-info-row">
-                <div class="reporter-avatar-box">
-                  ${getIcon('user')}
-                </div>
+                <div class="reporter-avatar-box">${getIcon('user')}</div>
                 <div>
-                  <div class="reporter-name">${escapeHtml(item.contactName || 'KNUST Student')}</div>
-                  <div class="reporter-sub">Campus Member</div>
+                  <div style="font-weight:800;font-size:1.05rem;color:var(--dark);">${escapeHtml(item.contactName || 'KNUST Member')}</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Campus Community</div>
                 </div>
               </div>
-              <div class="reporter-contacts">
-                ${item.contactPhone ? `<div class="contact-line">${getIcon('phone')} <span>${escapeHtml(item.contactPhone)}</span></div>` : ''}
-                <div class="contact-line">${getIcon('calendar')} <span>Reported on ${formatDate(item.createdAt || item.date)}</span></div>
+              <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.85rem;color:var(--text-muted);margin-top:0.75rem;">
+                ${item.contactPhone ? `<div style="display:flex;align-items:center;gap:0.5rem;">${getIcon('phone')} <span>${escapeHtml(item.contactPhone)}</span></div>` : ''}
+                <div style="display:flex;align-items:center;gap:0.5rem;">${getIcon('calendar')} <span>Reported: ${formatDate(item.createdAt || item.date)}</span></div>
               </div>
             </div>
 
-            <!-- Safety Advice Box -->
-            <div class="safety-box glass-card">
-              <div class="safety-title">${getIcon('shield')} KNUST Safe Handover Rules</div>
+            <div class="safety-box">
+              <div class="safety-title">${getIcon('shield')} Official KNUST Handover Safety</div>
               <p class="safety-text">
-                For your safety, meet in well-lit public campus hubs such as the <strong>KNUST Security Directorate</strong> or <strong>Prempeh II Library entrance</strong>. Never meet alone at night.
+                Always meet in broad daylight at the <strong>KNUST Security Directorate</strong> or <strong>Prempeh II Library Desk</strong>. Never conduct off-campus or late-night handovers.
               </p>
             </div>
           </div>
 
-          <!-- Right Column: Details & Claim CTA -->
           <div class="item-detail-right">
-            <div class="detail-info-card glass-card">
-              <div class="detail-category-tag">${escapeHtml(item.category || 'General Item')}</div>
-              <h1 class="detail-title">${escapeHtml(item.title)}</h1>
+            <div class="card detail-info-card">
+              <div style="font-size:0.8rem;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:0.4rem;">
+                ${escapeHtml(item.category || 'General Item')}
+              </div>
+              <h1 style="font-size:2.2rem;font-weight:800;color:var(--dark);line-height:1.2;margin-bottom:1rem;">
+                ${escapeHtml(item.title)}
+              </h1>
 
               <div class="detail-quick-specs">
                 <div class="spec-chip">
-                  <span class="spec-label">Campus Location:</span>
+                  <span class="spec-label">Location:</span>
                   <span class="spec-val">${getIcon('mapPin')} ${escapeHtml(item.location || 'KNUST')}</span>
                 </div>
                 <div class="spec-chip">
-                  <span class="spec-label">Date Noted:</span>
+                  <span class="spec-label">Date:</span>
                   <span class="spec-val">${getIcon('calendar')} ${formatDate(item.date)}</span>
                 </div>
               </div>
 
-              <div class="detail-section">
-                <h3>Detailed Physical Description</h3>
-                <p class="detail-description-text">${escapeHtml(item.description || 'No additional description provided.')}</p>
+              <div style="margin:1.75rem 0;">
+                <h3 style="font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:0.5rem;">Physical Description</h3>
+                <p class="detail-description-text">${escapeHtml(item.description || 'No additional details logged.')}</p>
               </div>
 
-              <!-- Action Bar -->
               <div class="detail-actions-bar">
                 ${item.status === 'open' && !isOwner ? `
-                  <button class="btn btn-primary btn-lg btn-block" id="claim-item-btn">
+                  <button class="btn btn-primary btn-lg" id="claim-item-btn" style="width:100%;">
                     ${getIcon('lock')} Claim This ${isLost ? 'Found Item' : 'Belonging'}
                   </button>
                 ` : ''}
 
                 ${isOwner && item.status === 'open' ? `
-                  <button class="btn btn-success btn-lg btn-block" id="resolve-item-btn">
+                  <button class="btn btn-primary btn-lg" id="resolve-item-btn" style="width:100%;">
                     ${getIcon('check')} Mark as Returned / Resolved
                   </button>
                 ` : ''}
 
                 ${item.status !== 'open' ? `
-                  <div class="resolved-notice-box">
-                    ${getIcon('check')} This item has been marked as <strong>${item.status.toUpperCase()}</strong>.
+                  <div style="padding:1rem;background:rgba(209,250,229,0.7);border-radius:var(--radius-md);color:#065f46;font-weight:700;display:flex;align-items:center;gap:0.5rem;">
+                    ${getIcon('check')} This item has been successfully resolved (${item.status.toUpperCase()}).
                   </div>
                 ` : ''}
               </div>
             </div>
 
-            <!-- AI Smart Match Card -->
-            <div class="smart-matches-card glass-card">
+            <!-- AI Matches -->
+            <div class="card smart-matches-card">
               <div class="smart-card-header">
                 ${getIcon('sparkles')}
-                <h3>AI Smart Match Recommendations</h3>
+                <h3 style="font-size:1.15rem;font-weight:800;color:var(--dark);margin:0;">AI Smart Match Recommendations</h3>
               </div>
-              <p class="smart-card-desc">
-                Our algorithm compared this record with other reports across KNUST:
-              </p>
+              <p class="smart-card-desc">Automatic correlation against active campus records:</p>
 
               ${smartMatches.length === 0 ? `
-                <div class="smart-empty">
-                  No reciprocal match found yet. We will notify you once a student submits a corresponding record.
+                <div style="font-size:0.88rem;color:var(--text-muted);padding:1rem;background:rgba(248,250,252,0.6);border-radius:var(--radius-md);">
+                  No reciprocal match recorded yet. We will automatically alert you when a corresponding item is logged.
                 </div>
               ` : `
                 <div class="smart-matches-list">
                   ${smartMatches.map(m => `
-                    <div class="smart-match-row glass-card" onclick="window.location.hash='#item/${m.item.id}'">
+                    <div class="smart-match-row card" onclick="window.location.hash='#item/${m.item.id}'">
                       <img src="${m.item.imageUrl}" class="smart-thumb" alt="${escapeHtml(m.item.title)}" />
                       <div class="smart-info">
                         <div class="smart-title">${escapeHtml(m.item.title)}</div>
@@ -1049,20 +1002,15 @@
       </div>
     `;
 
-    // Action handlers
     const claimBtn = document.getElementById('claim-item-btn');
-    if (claimBtn) {
-      claimBtn.addEventListener('click', () => {
-        openClaimModal(item);
-      });
-    }
+    if (claimBtn) claimBtn.addEventListener('click', () => openClaimModal(item));
 
     const resolveBtn = document.getElementById('resolve-item-btn');
     if (resolveBtn) {
       resolveBtn.addEventListener('click', () => {
         item.status = 'returned';
         saveStore(store);
-        showToast('Item status updated to Returned!', 'success');
+        showToast('Item marked as Returned!', 'success');
         renderItemDetail(item.id);
       });
     }
@@ -1078,34 +1026,34 @@
 
     container.innerHTML = `
       <div class="modal-backdrop animate-fade-in" id="claim-modal-backdrop">
-        <div class="modal-dialog glass-card-elevated animate-scale-up" onclick="event.stopPropagation()">
+        <div class="modal-dialog card animate-scale-up" onclick="event.stopPropagation()">
           <div class="modal-header">
             <div>
-              <div class="badge badge-gold">${getIcon('shield')} Anti-Fraud Verification</div>
-              <h2 class="modal-title">Claim Item: ${escapeHtml(item.title)}</h2>
+              <div class="badge badge-claimed" style="margin-bottom:0.35rem;">${getIcon('shield')} Ownership Verification</div>
+              <h2 style="font-size:1.35rem;font-weight:800;color:var(--dark);margin:0;">Claim: ${escapeHtml(item.title)}</h2>
             </div>
             <button class="modal-close-btn" id="modal-close-btn">${getIcon('x')}</button>
           </div>
 
           <div class="modal-body">
             <div class="claim-notice">
-              <strong>Notice to Student:</strong> To deter fraudulent claims, you must provide confidential proof of ownership that only the genuine owner would know (e.g., lock screen wallpaper, serial number, internal inscription, scratch locations).
+              <strong>Anti-Fraud Notice:</strong> Please provide confidential proof of ownership that wasn't revealed in the public description (e.g. lock screen wallpaper, specific scratches, unique serial number).
             </div>
 
             <form id="claim-form">
               <div class="form-group">
-                <label>Confidential Proof Description <span class="text-danger">*</span> (Min 20 characters)</label>
-                <textarea id="claim-proof-text" class="form-control" rows="3" placeholder="Describe confidential identifiers (e.g. 'There is a scratch under the battery door and the wallpaper is my dog Rex')..."></textarea>
+                <label class="form-label">Confidential Proof Description <span class="text-danger">*</span> (Min 20 characters)</label>
+                <textarea id="claim-proof-text" class="form-control" rows="3" placeholder="Describe distinct identifying characteristics (e.g. 'Has a cracked volume button and a sticker of Liverpool FC on the back cover')..."></textarea>
                 <div class="char-counter" id="claim-char-count">0 / 20 characters minimum</div>
               </div>
 
               <div class="form-group">
-                <label>Serial Number or Engraved Initials (Optional)</label>
-                <input type="text" id="claim-serial-input" class="form-control" placeholder="e.g. SN: W3094892 or 'KM' carved on edge" />
+                <label class="form-label">Serial Number or Engraved Initials (Optional)</label>
+                <input type="text" id="claim-serial-input" class="form-control" placeholder="e.g. SN: 93849102 or 'KM' carved on bottom" />
               </div>
 
               <div class="form-group">
-                <label>Preferred Official Handover Location</label>
+                <label class="form-label">Preferred Official Handover Location</label>
                 <select id="claim-location-select" class="form-control">
                   <option value="KNUST Security Directorate Main Office">KNUST Security Directorate Main Office</option>
                   <option value="Prempeh II Library Security Desk">Prempeh II Library Security Desk</option>
@@ -1116,15 +1064,13 @@
               </div>
 
               <div class="form-group">
-                <label>Your Contact Phone Number</label>
+                <label class="form-label">Your Phone Number</label>
                 <input type="text" id="claim-phone-input" class="form-control" value="${escapeHtml(user.phone || '+233 24 123 4567')}" />
               </div>
 
-              <div class="modal-footer">
+              <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
                 <button type="button" class="btn btn-secondary" id="claim-cancel-btn">Cancel</button>
-                <button type="submit" class="btn btn-primary" id="claim-submit-btn" disabled>
-                  Submit Verification Claim
-                </button>
+                <button type="submit" class="btn btn-primary" id="claim-submit-btn" disabled>Submit Verification</button>
               </div>
             </form>
           </div>
@@ -1132,9 +1078,7 @@
       </div>
     `;
 
-    const close = () => {
-      container.innerHTML = '';
-    };
+    const close = () => { container.innerHTML = ''; };
 
     document.getElementById('modal-close-btn').addEventListener('click', close);
     document.getElementById('claim-cancel-btn').addEventListener('click', close);
@@ -1185,7 +1129,6 @@
       store.claims = store.claims || [];
       store.claims.push(newClaim);
 
-      // Add notification for admins
       store.notifications = store.notifications || [];
       store.notifications.push({
         id: `notif-${Date.now()}`,
@@ -1211,16 +1154,15 @@
     const user = getCurrentUser();
 
     main.innerHTML = `
-      <div class="page-container animate-fade-in">
-        <div class="post-form-card glass-card-elevated">
-          <div class="post-header text-center">
-            <h1 class="page-title">Report an Item</h1>
-            <p class="page-subtitle">Help reunite lost property by providing accurate details and photos.</p>
+      <div class="container animate-fade-in" style="max-width:820px;margin-top:2.5rem;margin-bottom:3.5rem;">
+        <div class="card" style="padding:2.5rem;">
+          <div style="text-align:center;margin-bottom:2rem;">
+            <h1 style="font-size:2.2rem;font-weight:800;color:var(--dark);margin-bottom:0.5rem;">Report an Item</h1>
+            <p style="color:var(--text-muted);font-size:1.05rem;">Help reunite lost property by providing accurate details and photos.</p>
           </div>
 
-          <!-- Type Selection Toggle -->
-          <div class="post-type-toggle">
-            <button class="post-toggle-btn active" id="post-type-lost" data-type="lost">
+          <div class="post-type-toggle" style="margin-bottom:2rem;">
+            <button class="post-toggle-btn active lost" id="post-type-lost" data-type="lost">
               🔴 I Lost an Item
             </button>
             <button class="post-toggle-btn" id="post-type-found" data-type="found">
@@ -1228,15 +1170,15 @@
             </button>
           </div>
 
-          <form id="post-item-form" class="post-form">
-            <div class="form-row">
-              <div class="form-group flex-1">
-                <label>Item Name / Title <span class="text-danger">*</span></label>
+          <form id="post-item-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+              <div class="form-group">
+                <label class="form-label">Item Name / Title <span class="text-danger">*</span></label>
                 <input type="text" id="post-title" class="form-control" placeholder="e.g. Casio fx-991EX Calculator, Student ID Card..." required />
               </div>
 
-              <div class="form-group flex-1">
-                <label>Category <span class="text-danger">*</span></label>
+              <div class="form-group">
+                <label class="form-label">Category <span class="text-danger">*</span></label>
                 <select id="post-category" class="form-control" required>
                   <option value="">Select Category</option>
                   <option value="Calculator">Calculator</option>
@@ -1251,9 +1193,9 @@
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group flex-1">
-                <label>Campus Location <span class="text-danger">*</span></label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+              <div class="form-group">
+                <label class="form-label">Campus Location <span class="text-danger">*</span></label>
                 <select id="post-location" class="form-control" required>
                   <option value="">Select KNUST Spot</option>
                   <option value="Engineering Block B">Engineering Block B</option>
@@ -1272,50 +1214,49 @@
                 </select>
               </div>
 
-              <div class="form-group flex-1">
-                <label>Date Lost / Found <span class="text-danger">*</span></label>
+              <div class="form-group">
+                <label class="form-label">Date Lost / Found <span class="text-danger">*</span></label>
                 <input type="date" id="post-date" class="form-control" value="${new Date().toISOString().split('T')[0]}" required />
               </div>
             </div>
 
             <div class="form-group">
-              <label>Detailed Description & Identifying Marks <span class="text-danger">*</span></label>
+              <label class="form-label">Detailed Physical Description & Distinct Markings <span class="text-danger">*</span></label>
               <textarea id="post-desc" class="form-control" rows="4" placeholder="Mention color, brand, condition, room number, or distinct features..." required></textarea>
             </div>
 
-            <!-- Canvas Photo Upload Zone -->
             <div class="form-group">
-              <label>Attach Item Photo (Auto-compressed client-side)</label>
+              <label class="form-label">Attach Item Photo (Auto-compressed client-side)</label>
               <div class="drop-zone" id="post-drop-zone">
                 <input type="file" id="post-file-input" accept="image/*" class="file-hidden" />
-                <div class="drop-zone-prompt" id="drop-zone-prompt">
+                <div id="drop-zone-prompt">
                   <div class="drop-icon">${getIcon('upload')}</div>
-                  <div class="drop-text"><strong>Click to upload</strong> or drag & drop a photo</div>
-                  <div class="drop-sub">PNG, JPG, WEBP • Automatically optimized under 150KB</div>
+                  <div style="font-weight:700;color:var(--dark);margin-bottom:0.25rem;">Click to upload or drag & drop photo</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Automatically optimized under 150KB via HTML5 Canvas</div>
                 </div>
                 <div class="image-preview-container hide" id="image-preview-container">
                   <img id="image-preview-el" class="image-preview" src="" alt="Preview" />
-                  <div class="preview-actions">
-                    <span id="preview-size-badge" class="badge badge-green">Optimized</span>
+                  <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;">
+                    <span id="preview-size-badge" class="badge badge-open">Optimized</span>
                     <button type="button" class="btn btn-sm btn-danger" id="remove-image-btn">${getIcon('x')} Remove</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group flex-1">
-                <label>Contact Person</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+              <div class="form-group">
+                <label class="form-label">Contact Person</label>
                 <input type="text" id="post-contact-name" class="form-control" value="${escapeHtml(user.name)}" required />
               </div>
 
-              <div class="form-group flex-1">
-                <label>Contact Phone Number</label>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
                 <input type="text" id="post-contact-phone" class="form-control" value="${escapeHtml(user.phone || '+233 24 123 4567')}" required />
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg btn-block mt-4" id="post-submit-btn">
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:1rem;">
               Publish Campus Report
             </button>
           </form>
@@ -1323,24 +1264,22 @@
       </div>
     `;
 
-    // Type toggle
     let itemType = 'lost';
     const lostBtn = document.getElementById('post-type-lost');
     const foundBtn = document.getElementById('post-type-found');
 
     lostBtn.addEventListener('click', () => {
-      lostBtn.classList.add('active');
-      foundBtn.classList.remove('active');
+      lostBtn.className = 'post-toggle-btn active lost';
+      foundBtn.className = 'post-toggle-btn';
       itemType = 'lost';
     });
 
     foundBtn.addEventListener('click', () => {
-      foundBtn.classList.add('active');
-      lostBtn.classList.remove('active');
+      foundBtn.className = 'post-toggle-btn active found';
+      lostBtn.className = 'post-toggle-btn';
       itemType = 'found';
     });
 
-    // File upload & canvas compression
     let compressedImageUrl = null;
     const dropZone = document.getElementById('post-drop-zone');
     const fileInput = document.getElementById('post-file-input');
@@ -1365,10 +1304,9 @@
         compressedImageUrl = dataUrl;
         previewEl.src = dataUrl;
 
-        // Calculate approximate size in KB
         const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
         sizeBadge.textContent = `Optimized: ${kb} KB`;
-        showToast(`Image compressed to ${kb} KB ready for instant local storage!`, 'success');
+        showToast(`Image compressed to ${kb} KB!`, 'success');
       } catch (err) {
         showToast(err.message, 'error');
         promptEl.classList.remove('hide');
@@ -1384,7 +1322,6 @@
       promptEl.classList.remove('hide');
     });
 
-    // Submit handler
     document.getElementById('post-item-form').addEventListener('submit', (e) => {
       e.preventDefault();
 
@@ -1438,7 +1375,6 @@
     const myItems = (store.items || []).filter(i => i.userId === user.id);
     const myClaims = (store.claims || []).filter(c => c.claimantId === user.id);
     
-    // Smart match alerts for this user's lost items
     const smartAlerts = [];
     myItems.filter(i => i.type === 'lost').forEach(lostItem => {
       const matches = findSmartMatches(lostItem, store.items || []);
@@ -1448,40 +1384,31 @@
     });
 
     main.innerHTML = `
-      <div class="page-container animate-fade-in">
-        <!-- User Profile Card -->
-        <div class="profile-card glass-card-elevated">
+      <div class="container animate-fade-in" style="margin-top:2.5rem;margin-bottom:3.5rem;">
+        <div class="card profile-card">
           <img src="${user.avatar}" class="profile-avatar" alt="${escapeHtml(user.name)}" />
           <div class="profile-info">
             <h1 class="profile-name">${escapeHtml(user.name)}</h1>
-            <div class="profile-sub">${escapeHtml(user.department || 'KNUST')} • <span class="text-gold">${escapeHtml(user.hall || 'Campus')}</span></div>
+            <div class="profile-sub">${escapeHtml(user.department || 'KNUST')} • <span style="color:var(--gold);font-weight:700;">${escapeHtml(user.hall || 'Campus')}</span></div>
             <div class="profile-meta">
               <span>${getIcon('mail')} ${escapeHtml(user.email)}</span>
               <span>${getIcon('phone')} ${escapeHtml(user.phone || '+233 24 000 0000')}</span>
             </div>
           </div>
-          <div class="profile-role-badge">
-            <span class="badge ${user.role === 'admin' ? 'badge-gold' : 'badge-green'}">${user.role.toUpperCase()}</span>
+          <div>
+            <span class="badge ${user.role === 'admin' ? 'badge-claimed' : 'badge-open'}">${user.role.toUpperCase()}</span>
           </div>
         </div>
 
-        <!-- Activity Tabs -->
-        <div class="activity-tabs-bar glass-card">
-          <button class="activity-tab active" data-tab="tab-items">
-            My Reported Items (${myItems.length})
-          </button>
-          <button class="activity-tab" data-tab="tab-claims">
-            My Claims (${myClaims.length})
-          </button>
-          <button class="activity-tab" data-tab="tab-alerts">
-            Smart Matches (${smartAlerts.length})
-          </button>
+        <div class="card" style="padding:0.4rem;display:flex;gap:0.5rem;margin-bottom:2rem;">
+          <button class="activity-tab active" data-tab="tab-items">My Reported Items (${myItems.length})</button>
+          <button class="activity-tab" data-tab="tab-claims">My Claims (${myClaims.length})</button>
+          <button class="activity-tab" data-tab="tab-alerts">Smart Matches (${smartAlerts.length})</button>
         </div>
 
-        <!-- Tab 1: My Reported Items -->
-        <div class="tab-content" id="tab-items">
+        <div id="tab-items">
           ${myItems.length === 0 ? `
-            <div class="empty-state glass-card">
+            <div class="card empty-state" style="padding:3rem;text-align:center;">
               <h3>You have not reported any items yet</h3>
               <p>When you lose or find property on campus, report it here.</p>
               <a href="#post" class="btn btn-primary mt-3">${getIcon('plus')} Report an Item</a>
@@ -1493,10 +1420,9 @@
           `}
         </div>
 
-        <!-- Tab 2: My Claims -->
-        <div class="tab-content hide" id="tab-claims">
+        <div class="hide" id="tab-claims">
           ${myClaims.length === 0 ? `
-            <div class="empty-state glass-card">
+            <div class="card empty-state" style="padding:3rem;text-align:center;">
               <h3>No claims submitted</h3>
               <p>Browse found items and submit ownership verification proof to claim them.</p>
               <a href="#browse" class="btn btn-secondary mt-3">Browse Directory</a>
@@ -1505,23 +1431,19 @@
             <div class="claims-list">
               ${myClaims.map(claim => {
                 const item = (store.items || []).find(i => i.id === claim.itemId);
-                let badgeClass = 'badge-gold';
-                if (claim.status === 'approved') badgeClass = 'badge-green';
-                if (claim.status === 'rejected') badgeClass = 'badge-danger';
-
                 return `
-                  <div class="claim-record-card glass-card">
+                  <div class="card claim-record-card">
                     <div class="claim-record-header">
                       <div>
-                        <h3>Claim for: ${escapeHtml(item ? item.title : 'Item #' + claim.itemId)}</h3>
-                        <div class="claim-date">Filed on ${formatDate(claim.createdAt)}</div>
+                        <h3 style="font-size:1.15rem;font-weight:800;color:var(--dark);">Claim for: ${escapeHtml(item ? item.title : 'Item #' + claim.itemId)}</h3>
+                        <div class="claim-date">Filed: ${formatDate(claim.createdAt)}</div>
                       </div>
-                      <span class="badge ${badgeClass}">${(claim.status || 'pending').toUpperCase()}</span>
+                      <span class="badge badge-${claim.status || 'pending'}">${(claim.status || 'pending').toUpperCase()}</span>
                     </div>
-                    <div class="claim-record-body">
-                      <div class="claim-field"><strong>Your Secret Proof:</strong> ${escapeHtml(claim.proofDetails)}</div>
-                      ${claim.serialNumber ? `<div class="claim-field"><strong>Serial / ID:</strong> ${escapeHtml(claim.serialNumber)}</div>` : ''}
-                      <div class="claim-field"><strong>Handover Location:</strong> ${escapeHtml(claim.meetingLocation || 'Security Directorate')}</div>
+                    <div style="font-size:0.9rem;display:flex;flex-direction:column;gap:0.4rem;">
+                      <div><strong>Your Secret Proof:</strong> "${escapeHtml(claim.proofDetails)}"</div>
+                      ${claim.serialNumber ? `<div><strong>Serial / ID:</strong> <code>${escapeHtml(claim.serialNumber)}</code></div>` : ''}
+                      <div><strong>Handover Spot:</strong> ${escapeHtml(claim.meetingLocation || 'Security Directorate')}</div>
                       ${claim.adminNotes ? `<div class="claim-admin-notes"><strong>Admin Feedback:</strong> ${escapeHtml(claim.adminNotes)}</div>` : ''}
                     </div>
                   </div>
@@ -1531,32 +1453,31 @@
           `}
         </div>
 
-        <!-- Tab 3: Smart Matches -->
-        <div class="tab-content hide" id="tab-alerts">
+        <div class="hide" id="tab-alerts">
           ${smartAlerts.length === 0 ? `
-            <div class="empty-state glass-card">
+            <div class="card empty-state" style="padding:3rem;text-align:center;">
               <h3>No AI Smart Matches found yet</h3>
               <p>As soon as a matching found item is logged anywhere on campus, it will appear here.</p>
             </div>
           ` : `
             <div class="smart-alerts-list">
               ${smartAlerts.map(alert => `
-                <div class="smart-alert-card glass-card">
-                  <div class="smart-alert-header">
-                    <span class="badge badge-gold">${getIcon('sparkles')} ${alert.score}% Probability Match</span>
+                <div class="card smart-alert-card" style="padding:1.5rem;margin-bottom:1rem;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                    <span class="badge badge-claimed">${getIcon('sparkles')} ${alert.score}% Probability Match</span>
                     <a href="#item/${alert.foundItem.id}" class="btn btn-sm btn-primary">View Found Item</a>
                   </div>
                   <div class="smart-alert-comparison">
                     <div class="match-col">
-                      <span class="match-label">Your Lost Report:</span>
-                      <h4>${escapeHtml(alert.lostItem.title)}</h4>
-                      <p>${escapeHtml(alert.lostItem.location)} • ${formatDate(alert.lostItem.date)}</p>
+                      <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Your Lost Report:</span>
+                      <h4 style="font-size:1.05rem;font-weight:800;color:var(--dark);">${escapeHtml(alert.lostItem.title)}</h4>
+                      <p style="font-size:0.82rem;color:var(--text-muted);">${escapeHtml(alert.lostItem.location)} • ${formatDate(alert.lostItem.date)}</p>
                     </div>
-                    <div class="match-arrow">➔</div>
+                    <div style="font-size:1.5rem;color:var(--primary);">➔</div>
                     <div class="match-col">
-                      <span class="match-label">Corresponding Found Item:</span>
-                      <h4>${escapeHtml(alert.foundItem.title)}</h4>
-                      <p>${escapeHtml(alert.foundItem.location)} • ${formatDate(alert.foundItem.date)}</p>
+                      <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Corresponding Found Item:</span>
+                      <h4 style="font-size:1.05rem;font-weight:800;color:var(--dark);">${escapeHtml(alert.foundItem.title)}</h4>
+                      <p style="font-size:0.82rem;color:var(--text-muted);">${escapeHtml(alert.foundItem.location)} • ${formatDate(alert.foundItem.date)}</p>
                     </div>
                   </div>
                 </div>
@@ -1567,14 +1488,15 @@
       </div>
     `;
 
-    // Tab switcher
     document.querySelectorAll('.activity-tab').forEach(tabBtn => {
       tabBtn.addEventListener('click', () => {
         document.querySelectorAll('.activity-tab').forEach(b => b.classList.remove('active'));
         tabBtn.classList.add('active');
 
         const targetId = tabBtn.getAttribute('data-tab');
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hide'));
+        document.getElementById('tab-items').classList.add('hide');
+        document.getElementById('tab-claims').classList.add('hide');
+        document.getElementById('tab-alerts').classList.add('hide');
         const targetContent = document.getElementById(targetId);
         if (targetContent) targetContent.classList.remove('hide');
       });
@@ -1589,7 +1511,6 @@
     const store = getStore();
     const user = getCurrentUser();
 
-    // If user is not admin, show friendly banner + quick switcher
     const isAdmin = user.role === 'admin';
     const items = store.items || [];
     const claims = store.claims || [];
@@ -1597,11 +1518,11 @@
     const approvedClaims = claims.filter(c => c.status === 'approved');
 
     main.innerHTML = `
-      <div class="page-container animate-fade-in">
-        <div class="admin-header-row">
+      <div class="container animate-fade-in" style="margin-top:2.5rem;margin-bottom:3.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
           <div>
-            <div class="badge badge-gold">${getIcon('shield')} KNUST Security & SRC Verification Desk</div>
-            <h1 class="page-title">Admin Management Console</h1>
+            <div class="badge badge-claimed" style="margin-bottom:0.4rem;">${getIcon('shield')} KNUST Security Directorate</div>
+            <h1 style="font-size:2.2rem;font-weight:800;color:var(--dark);">Admin Management Console</h1>
           </div>
           <button class="btn btn-secondary btn-sm" id="reset-db-btn">
             ${getIcon('refresh')} Reset All Demo Data
@@ -1609,46 +1530,45 @@
         </div>
 
         ${!isAdmin ? `
-          <div class="admin-warning-banner glass-card">
+          <div class="card admin-warning-banner">
             <div>
-              <h3>Currently in Student Mode (${escapeHtml(user.name)})</h3>
-              <p>You can browse the admin desk, or switch to an official Security Admin persona with 1 click.</p>
+              <h3 style="font-size:1.1rem;font-weight:800;color:#92400e;margin-bottom:0.25rem;">Currently in Student Mode (${escapeHtml(user.name)})</h3>
+              <p style="font-size:0.88rem;color:#78350f;">You can browse the queue, or switch to the Security Admin persona to approve claims.</p>
             </div>
-            <button class="btn btn-primary" id="switch-admin-persona-btn">Switch to Security Admin</button>
+            <button class="btn btn-primary btn-sm" id="switch-admin-persona-btn">Switch to Security Admin</button>
           </div>
         ` : ''}
 
-        <!-- Admin Stats -->
         <div class="stats-grid">
-          <div class="stat-card glass-card">
-            <div class="stat-num text-primary">${items.length}</div>
+          <div class="card stat-card">
+            <span class="stat-number stat-open">${items.length}</span>
             <div class="stat-label">Total Campus Listings</div>
           </div>
-          <div class="stat-card glass-card">
-            <div class="stat-num text-gold">${pendingClaims.length}</div>
+          <div class="card stat-card">
+            <span class="stat-number stat-claimed">${pendingClaims.length}</span>
             <div class="stat-label">Pending Claim Reviews</div>
           </div>
-          <div class="stat-card glass-card">
-            <div class="stat-num text-emerald">${approvedClaims.length}</div>
-            <div class="stat-label">Verified & Approved</div>
+          <div class="card stat-card">
+            <span class="stat-number stat-returned">${approvedClaims.length}</span>
+            <div class="stat-label">Verified & Handed Over</div>
           </div>
-          <div class="stat-card glass-card">
-            <div class="stat-num text-cyan">98.4%</div>
+          <div class="card stat-card">
+            <span class="stat-number" style="color:#0ea5e9;">98.4%</span>
             <div class="stat-label">Verification Accuracy</div>
           </div>
         </div>
 
-        <!-- Claims Queue Section -->
-        <div class="admin-section glass-card">
-          <div class="admin-section-header">
-            <h2>Claims Verification Queue (${pendingClaims.length} Awaiting Decision)</h2>
-            <p>Compare claimant's confidential proof with original item records before approving handover.</p>
+        <!-- Claims Queue -->
+        <div class="card" style="padding:2rem;margin-bottom:2.5rem;">
+          <div style="margin-bottom:1.5rem;">
+            <h2 style="font-size:1.5rem;font-weight:800;color:var(--dark);">Verification Queue (${pendingClaims.length} Pending)</h2>
+            <p style="color:var(--text-muted);font-size:0.95rem;">Review claimant's confidential proof against item description before release.</p>
           </div>
 
           ${pendingClaims.length === 0 ? `
-            <div class="empty-state">
-              <div class="empty-icon">${getIcon('check')}</div>
-              <h3>Queue is clear!</h3>
+            <div style="text-align:center;padding:2.5rem;color:var(--text-muted);">
+              <div style="font-size:2rem;color:var(--primary);margin-bottom:0.5rem;">${getIcon('check')}</div>
+              <h3 style="font-size:1.2rem;font-weight:800;color:var(--dark);">Queue is clear!</h3>
               <p>All student property claims have been reviewed.</p>
             </div>
           ` : `
@@ -1656,36 +1576,36 @@
               ${pendingClaims.map(claim => {
                 const item = items.find(i => i.id === claim.itemId);
                 return `
-                  <div class="admin-claim-card glass-card-elevated" id="admin-claim-${claim.id}">
-                    <div class="admin-claim-header">
+                  <div class="card admin-claim-card highlight-pending" id="admin-claim-${claim.id}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
                       <div>
-                        <h3>Claim for: ${escapeHtml(item ? item.title : 'Item #' + claim.itemId)}</h3>
-                        <div class="claim-claimant-info">
+                        <h3 style="font-size:1.15rem;font-weight:800;color:var(--dark);">Claim for: ${escapeHtml(item ? item.title : 'Item #' + claim.itemId)}</h3>
+                        <div style="font-size:0.85rem;color:var(--text-muted);">
                           Claimant: <strong>${escapeHtml(claim.claimantName)}</strong> • Phone: <strong>${escapeHtml(claim.claimantPhone)}</strong>
                         </div>
                       </div>
-                      <span class="badge badge-gold">PENDING REVIEW</span>
+                      <span class="badge badge-claimed">PENDING REVIEW</span>
                     </div>
 
-                    <div class="admin-claim-comparison">
-                      <div class="comparison-box">
-                        <span class="comp-label">Item Public Description:</span>
-                        <p>${escapeHtml(item ? item.description : 'N/A')}</p>
+                    <div class="side-by-side-comparison">
+                      <div class="comp-box">
+                        <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:0.35rem;">Public Item Description:</span>
+                        <p style="font-size:0.88rem;color:var(--text-main);">${escapeHtml(item ? item.description : 'N/A')}</p>
                       </div>
-                      <div class="comparison-box comp-proof">
-                        <span class="comp-label">Claimant's Confidential Proof:</span>
-                        <p><strong>"${escapeHtml(claim.proofDetails)}"</strong></p>
-                        ${claim.serialNumber ? `<div class="mt-1">Serial/Initials: <code>${escapeHtml(claim.serialNumber)}</code></div>` : ''}
+                      <div class="comp-box proof-box">
+                        <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:#b45309;display:block;margin-bottom:0.35rem;">Claimant's Secret Proof:</span>
+                        <p style="font-size:0.88rem;font-weight:700;">"${escapeHtml(claim.proofDetails)}"</p>
+                        ${claim.serialNumber ? `<div style="margin-top:0.35rem;font-size:0.8rem;">Serial/Initials: <code>${escapeHtml(claim.serialNumber)}</code></div>` : ''}
                       </div>
                     </div>
 
                     <div class="admin-claim-actions">
-                      <div class="handover-spot">
+                      <div style="font-size:0.86rem;color:var(--text-muted);display:flex;align-items:center;gap:0.4rem;">
                         ${getIcon('mapPin')} Handover Spot: <strong>${escapeHtml(claim.meetingLocation || 'Security Desk')}</strong>
                       </div>
-                      <div class="decision-buttons">
+                      <div style="display:flex;gap:0.5rem;">
                         <button class="btn btn-sm btn-danger reject-claim-btn" data-claim-id="${claim.id}">Reject Claim</button>
-                        <button class="btn btn-sm btn-success approve-claim-btn" data-claim-id="${claim.id}">Approve & Release</button>
+                        <button class="btn btn-sm btn-primary approve-claim-btn" data-claim-id="${claim.id}">Approve & Release</button>
                       </div>
                     </div>
                   </div>
@@ -1695,14 +1615,12 @@
           `}
         </div>
 
-        <!-- Manage Items Table -->
-        <div class="admin-section glass-card mt-5">
-          <div class="admin-section-header">
-            <h2>Campus Postings Directory Management</h2>
-            <p>Direct control to update statuses or delete obsolete records.</p>
-          </div>
+        <!-- Postings Table -->
+        <div class="card" style="padding:2rem;">
+          <h2 style="font-size:1.5rem;font-weight:800;color:var(--dark);margin-bottom:0.5rem;">Campus Directory Management</h2>
+          <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.5rem;">Full administrative records across KNUST.</p>
 
-          <div class="table-responsive">
+          <div style="overflow-x:auto;">
             <table class="admin-table">
               <thead>
                 <tr>
@@ -1712,7 +1630,7 @@
                   <th>Location</th>
                   <th>Date</th>
                   <th>Status</th>
-                  <th>Actions</th>
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -1723,7 +1641,7 @@
                     <td>${escapeHtml(item.category)}</td>
                     <td>${escapeHtml(item.location)}</td>
                     <td>${formatDate(item.date)}</td>
-                    <td><span class="item-status-badge status-${item.status}">${item.status}</span></td>
+                    <td><span class="badge badge-${item.status}">${item.status}</span></td>
                     <td>
                       <button class="btn-icon btn-sm delete-item-btn" data-item-id="${item.id}" title="Delete Item">
                         ${getIcon('x')}
@@ -1738,7 +1656,6 @@
       </div>
     `;
 
-    // Persona switch
     const switchBtn = document.getElementById('switch-admin-persona-btn');
     if (switchBtn) {
       switchBtn.addEventListener('click', () => {
@@ -1752,7 +1669,6 @@
       });
     }
 
-    // Reset DB
     const resetBtn = document.getElementById('reset-db-btn');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
@@ -1765,7 +1681,6 @@
       });
     }
 
-    // Approve claim
     document.querySelectorAll('.approve-claim-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const claimId = btn.getAttribute('data-claim-id');
@@ -1775,7 +1690,6 @@
         claim.status = 'approved';
         claim.adminNotes = 'Verified by KNUST Security Services. Ready for in-person pickup with student ID.';
 
-        // Mark item as claimed
         const item = store.items.find(i => i.id === claim.itemId);
         if (item) item.status = 'claimed';
 
@@ -1785,11 +1699,10 @@
       });
     });
 
-    // Reject claim
     document.querySelectorAll('.reject-claim-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const claimId = btn.getAttribute('data-claim-id');
-        const reason = prompt('Enter rejection reason for student (e.g. Secret proof did not match recorded item):', 'Confidential markings provided did not match physical item.');
+        const reason = prompt('Enter rejection reason for student:', 'Confidential markings provided did not match physical item.');
         if (!reason) return;
 
         const claim = store.claims.find(c => c.id === claimId);
@@ -1804,7 +1717,6 @@
       });
     });
 
-    // Delete item
     document.querySelectorAll('.delete-item-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const itemId = btn.getAttribute('data-item-id');
