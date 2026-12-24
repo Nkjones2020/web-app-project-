@@ -6,7 +6,6 @@ import {
   Search,
   PlusCircle,
   Bell,
-  User,
   Shield,
   LogOut,
   LogIn,
@@ -19,54 +18,16 @@ import {
 } from 'lucide-react';
 
 export default function Navbar() {
-  const { user, isAuthenticated, isAdmin, logout, switchUser } = useAuth();
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [accountSwitcherOpen, setAccountSwitcherOpen] = useState(false);
   const navigate = useNavigate();
-
-  // Preset demo accounts for quick role testing
-  const demoAccounts = [
-    {
-      id: 'u-1',
-      name: 'Kwame Mensah',
-      role: 'student',
-      label: 'Student (Engineering)',
-      email: 'kwame.mensah@st.knust.edu.gh'
-    },
-    {
-      id: 'u-2',
-      name: 'Ama Owusu',
-      role: 'student',
-      label: 'Student (Business Admin)',
-      email: 'ama.owusu@st.knust.edu.gh'
-    },
-    {
-      id: 'u-admin-1',
-      name: 'Security Admin',
-      role: 'admin',
-      label: 'Security Directorate (Admin)',
-      email: 'admin.security@knust.edu.gh'
-    },
-    {
-      id: 'u-admin-2',
-      name: 'SRC Welfare',
-      role: 'admin',
-      label: 'SRC Welfare (Admin)',
-      email: 'src.welfare@knust.edu.gh'
-    }
-  ];
 
   const handleLogout = () => {
     logout();
     navigate('/');
     setMobileMenuOpen(false);
-  };
-
-  const handleAccountSwitch = (acc) => {
-    switchUser(acc);
-    setAccountSwitcherOpen(false);
   };
 
   return (
@@ -115,45 +76,6 @@ export default function Navbar() {
 
         {/* User / Action Right Side */}
         <div className="nav-actions">
-          {/* Quick Demo Switcher */}
-          <div className="demo-switcher-dropdown">
-            <button
-              type="button"
-              className="btn btn-sm btn-secondary demo-switch-btn"
-              onClick={() => setAccountSwitcherOpen(!accountSwitcherOpen)}
-              title="Quickly switch demo personas"
-            >
-              <User size={14} />
-              <span className="desktop-only">Demo: {user ? user.name.split(' ')[0] : 'Guest'}</span>
-            </button>
-
-            {accountSwitcherOpen && (
-              <div className="dropdown-panel switcher-panel">
-                <div className="dropdown-header">Switch Demo Persona</div>
-                <div className="switcher-list">
-                  {demoAccounts.map((acc) => (
-                    <button
-                      key={acc.id}
-                      type="button"
-                      className={`switcher-item ${user?.id === acc.id ? 'active' : ''}`}
-                      onClick={() => handleAccountSwitch(acc)}
-                    >
-                      <div className="switcher-info">
-                        <strong>{acc.name}</strong>
-                        <span>{acc.label}</span>
-                      </div>
-                      {acc.role === 'admin' ? (
-                        <span className="badge badge-claimed">Admin</span>
-                      ) : (
-                        <span className="badge badge-open">Student</span>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
           {/* Notifications Bell */}
           {isAuthenticated && (
             <div className="notifications-dropdown-wrapper">
@@ -213,7 +135,7 @@ export default function Navbar() {
           {/* Auth Actions */}
           {isAuthenticated ? (
             <div className="user-profile-menu desktop-only">
-              <button type="button" className="btn btn-sm btn-secondary" onClick={handleLogout} title="Sign out">
+              <button type="button" className="btn btn-sm btn-secondary" onClick={handleLogout} title={`Signed in as ${user.name}`}>
                 <LogOut size={16} />
                 <span>Logout</span>
               </button>

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useItems } from '../context/ItemsContext';
+import { useNotifications } from '../context/NotificationsContext';
+import { api } from '../services/api';
 import { CATEGORIES, LOCATIONS } from '../utils/constants';
 import { compressImage } from '../utils/imageCompressor';
 import {
@@ -20,7 +21,7 @@ export default function PostItem() {
   const initialType = searchParams.get('type') === 'found' ? 'found' : 'lost';
 
   const { user } = useAuth();
-  const { addItem } = useItems();
+  const { fetchNotifications } = useNotifications();
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -32,7 +33,7 @@ export default function PostItem() {
     description: '',
     contactName: user?.name || '',
     contactPhone: user?.phone || '',
-    imageUrl: ''
+    image: null
   });
 
   const [imagePreview, setImagePreview] = useState('');
@@ -64,7 +65,7 @@ export default function PostItem() {
       // Compress to max 800px & under 150KB
       const compressedDataUrl = await compressImage(file, 800, 800, 0.7);
       setImagePreview(compressedDataUrl);
-      setFormData((prev) => ({ ...prev, imageUrl: compressedDataUrl }));
+      setFormData((prev) => ({ ...prev, image: compressedDataUrl }));
     } catch (err) {
       setErrors((prev) => ({ ...prev, image: 'Failed to process image. Please try another file.' }));
     } finally {
@@ -106,23 +107,17 @@ export default function PostItem() {
 
     setSubmitting(true);
     try {
-      const payload = {
-        ...formData,
-        userId: user?.id || 'u-guest',
-        status: 'open',
-        createdAt: new Date().toISOString()
-      };
-
-      const result = await addItem(payload);
+      const result = await api.createItem(formData);
+      fetchNotifications();
 
       // Check if smart matches were found
-      if (result.matches && result.matches.length > 0) {
+      if (result.matches.length > 0) {
         setMatchAlert(result.matches[0]);
         setTimeout(() => {
-          navigate(`/items/${result.item.id}`);
+          navigate(`/items/${result.data.id}`);
         }, 3000);
       } else {
-        navigate(`/items/${result.item.id}`);
+        navigate(`/items/${result.data.id}`);
       }
     } catch (err) {
       setErrors((prev) => ({ ...prev, submit: err.message || 'Failed to submit post.' }));

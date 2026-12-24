@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { NO_PHOTO } from '../utils/constants';
 import { MapPin, Calendar, Tag, ArrowRight } from 'lucide-react';
 
 export default function ItemCard({ item }) {
@@ -11,13 +12,13 @@ export default function ItemCard({ item }) {
     <article className="item-card card">
       <div className="item-card-media">
         <img
-          src={item.imageUrl || 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&w=600&q=80'}
+          src={item.imageUrl || NO_PHOTO}
           alt={`Photo of ${item.title}`}
           loading="lazy"
           className="item-card-img"
           onError={(e) => {
             e.target.onerror = null;
-            e.target.src = 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&w=600&q=80';
+            e.target.src = NO_PHOTO;
           }}
         />
         <div className="card-media-badges">

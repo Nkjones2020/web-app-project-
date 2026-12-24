@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { useItems } from '../context/ItemsContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
-import { findMatchesForItem } from '../services/matching';
+import { useLoad } from '../utils/useLoad';
+import { NO_PHOTO } from '../utils/constants';
 import ClaimModal from '../components/ClaimModal';
 import ItemCard from '../components/ItemCard';
 import {
@@ -23,40 +23,34 @@ import {
 export default function ItemDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { items, getItem } = useItems();
-  const { user, isAuthenticated, isAdmin } = useAuth();
+  const { user, isAuthenticated, isAdmin, loading: checkingLogin } = useAuth();
 
-  const [item, setItem] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [claimModalOpen, setClaimModalOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [itemClaims, setItemClaims] = useState([]);
 
-  useEffect(() => {
-    async function loadItem() {
-      setLoading(true);
-      try {
-        const found = await api.getItemById(id);
-        setItem(found);
+  const { data, loading, error, reload } = useLoad(async () => {
+    if (checkingLogin) return null;
+    const [item, matches, claims] = await Promise.all([
+      api.getItemById(id),
+      api.getMatches(id),
+      user ? api.getClaims({ itemId: id }) : { data: [] }
+    ]);
+    return { item, matches, claims: claims.data };
+  }, [id, user?.id, checkingLogin]);
+  const { item, matches: smartMatches = [], claims: itemClaims = [] } = data || {};
 
-        // If user is admin or poster, also fetch claims on this item
-        if (isAdmin || (user && found.userId === user.id)) {
-          const claims = await api.getClaims({ itemId: id });
-          setItemClaims(claims);
-        }
-      } catch (err) {
-        console.error('Failed to load item:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadItem();
-  }, [id, isAdmin, user]);
-
-  if (loading) {
+  if (checkingLogin || (loading && item?.id !== id)) {
     return (
       <div className="container py-5 text-center">
         <p>Loading item details...</p>
+      </div>
+    );
+  }
+
+  if (error && error.status !== 404) {
+    return (
+      <div className="container py-5 text-center">
+        <div className="alert alert-error">{error.message}</div>
       </div>
     );
   }
@@ -78,9 +72,6 @@ export default function ItemDetail() {
   const isOpen = item.status === 'open';
   // Claim button shows only on found items with status open, and never on your own post
   const canClaim = isFound && isOpen && !isOwner;
-
-  // Potential smart matches from the rest of the database
-  const smartMatches = findMatchesForItem(item, items, 60);
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -105,7 +96,7 @@ export default function ItemDetail() {
         <div className="detail-media-column">
           <div className="detail-image-box card">
             <img
-              src={item.imageUrl || 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&w=800&q=80'}
+              src={item.imageUrl || NO_PHOTO}
               alt={item.title}
               className="detail-large-img"
             />
@@ -194,7 +185,7 @@ export default function ItemDetail() {
                 className="btn btn-primary btn-lg full-width"
                 onClick={() => {
                   if (!isAuthenticated) {
-                    navigate('/login', { state: { from: window.location.pathname } });
+                    navigate('/login', { state: { from: { pathname: window.location.pathname } } });
                   } else {
                     setClaimModalOpen(true);
                   }
@@ -208,7 +199,7 @@ export default function ItemDetail() {
             {isOwner && (
               <div className="owner-status-box alert alert-info">
                 <AlertCircle size={18} />
-                <span>You created this {item.type} item posting. You can track claims in your Activity tab.</span>
+                <span>You created this {item.type} item posting. Campus security reviews claims on it.</span>
               </div>
             )}
 
@@ -227,10 +218,10 @@ export default function ItemDetail() {
             )}
           </div>
 
-          {/* If there are existing claims and user is admin or owner */}
+          {/* Admins see every claim here; students see only their own */}
           {itemClaims.length > 0 && (
             <div className="detail-claims-list mt-4">
-              <h4>Existing Claims ({itemClaims.length})</h4>
+              <h4>{isAdmin ? 'Existing Claims' : 'Your Claims'} ({itemClaims.length})</h4>
               <div className="claims-table-wrap">
                 {itemClaims.map((claim) => (
                   <div key={claim.id} className="claim-snippet-row">
@@ -277,10 +268,7 @@ export default function ItemDetail() {
         item={item}
         isOpen={claimModalOpen}
         onClose={() => setClaimModalOpen(false)}
-        onClaimSubmitted={() => {
-          // Re-fetch item to see updated status
-          api.getItemById(id).then(setItem);
-        }}
+        onClaimSubmitted={reload}
       />
     </div>
   );

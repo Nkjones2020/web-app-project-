@@ -175,6 +175,8 @@ test('claim rules and privacy of the secret proof', async () => {
   assert.equal((await call('GET', `/claims/${id}`, { as: people.kofi })).body.data.claimant, undefined);
   const seen = (await call('GET', `/claims/${id}`, { as: people.admin })).body.data;
   assert.equal(seen.proofText, PROOF);
+  assert.equal((await call('GET', '/claims?mine=true', { as: people.admin })).body.meta.total, 0);
+  assert.ok((await call('GET', '/claims', { as: people.admin })).body.meta.total > 0);
   assert.equal(seen.claimant.email, 'kofi@example.com');
   assert.match(seen.createdAt, /Z$/);
   assert.equal((await call('DELETE', `/items/${item.id}`, { as: people.ama })).body.error.code, 'CLAIM_PENDING');

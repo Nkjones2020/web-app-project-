@@ -75,7 +75,8 @@ module.exports = {
   listClaims: z.strictObject({
     ...page,
     status: z.enum(['pending', 'approved', 'rejected']).optional(),
-    itemId: text(100).optional()
+    itemId: text(100).optional(),
+    mine: z.enum(['true', 'false']).optional()
   }),
   listNotifications: z.strictObject({ ...page, unread: z.enum(['true', 'false']).optional() }),
   resolveClaim: z.strictObject({ notes: text(1000).optional() }),

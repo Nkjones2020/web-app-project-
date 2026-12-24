@@ -7,7 +7,8 @@ export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || '/';
+  const target = location.state?.from;
+  const from = target ? `${target.pathname}${target.search || ''}` : '/';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -96,8 +97,8 @@ export default function Login() {
           </button>
         </form>
 
-        {/* Demo Fast Login Buttons */}
-        <div className="demo-credentials-box">
+        {/* Demo logins exist only in the local demo database, so this is left out of the deployed site */}
+        {import.meta.env.DEV && <div className="demo-credentials-box">
           <div className="demo-box-header">
             <Sparkles size={14} className="text-gold" />
             <span>Quick Demo Accounts (1-Click Fill)</span>
@@ -127,8 +128,11 @@ export default function Login() {
               </div>
             </button>
           </div>
-        </div>
+        </div>}
 
+        <div className="auth-footer-link">
+          <Link to="/forgot-password">Forgot your password?</Link>
+        </div>
         <div className="auth-footer-link">
           Don't have an account yet? <Link to="/signup">Register here</Link>
         </div>

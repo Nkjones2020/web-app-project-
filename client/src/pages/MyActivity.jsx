@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useItems } from '../context/ItemsContext';
 import { api } from '../services/api';
-import { findMatchesForItem } from '../services/matching';
+import { useLoad } from '../utils/useLoad';
 import ItemCard from '../components/ItemCard';
 import {
   FileText,
@@ -13,59 +12,40 @@ import {
   MapPin,
   Clock,
   CheckCircle,
+  Trash2,
   XCircle,
   ExternalLink
 } from 'lucide-react';
 
 export default function MyActivity() {
   const { user } = useAuth();
-  const { items, updateItemStatus } = useItems();
   const [activeTab, setActiveTab] = useState('posts');
-  const [claims, setClaims] = useState([]);
-  const [loadingClaims, setLoadingClaims] = useState(false);
+  const [removeError, setRemoveError] = useState('');
 
-  useEffect(() => {
-    async function loadUserClaims() {
-      if (!user?.id) return;
-      setLoadingClaims(true);
-      try {
-        const userClaims = await api.getClaims({ claimantId: user.id });
-        setClaims(userClaims);
-      } catch (err) {
-        console.error('Failed to load user claims:', err);
-      } finally {
-        setLoadingClaims(false);
-      }
+  const { data, loading, error, reload } = useLoad(async () => {
+    const [items, claims] = await Promise.all([
+      api.getItems({ mine: true, limit: 100 }),
+      api.getClaims({ mine: true, limit: 100 })
+    ]);
+    const open = items.data.filter((i) => i.status === 'open');
+    const matches = await Promise.all(open.map(async (post) =>
+      (await api.getMatches(post.id)).map((m) => ({
+        sourcePost: post, targetItem: m.item, score: m.score, breakdown: m.breakdown
+      }))));
+    return { userItems: items.data, claims: claims.data, smartMatches: matches.flat().sort((a, b) => b.score - a.score) };
+  }, [user.id]);
+  const { userItems = [], claims = [], smartMatches = [] } = data || {};
+
+  const handleRemove = async (item) => {
+    if (!window.confirm(`Remove your post "${item.title}"? This cannot be undone.`)) return;
+    setRemoveError('');
+    try {
+      await api.deleteItem(item.id);
+      reload();
+    } catch (err) {
+      setRemoveError(err.message);
     }
-    loadUserClaims();
-  }, [user?.id]);
-
-  // Items posted by user
-  const userItems = useMemo(() => {
-    if (!user?.id) return [];
-    return items.filter((i) => i.userId === user.id);
-  }, [items, user?.id]);
-
-  // Compute smart matches for all open posts of this user
-  const smartMatches = useMemo(() => {
-    if (!user?.id) return [];
-    const openPosts = userItems.filter((i) => i.status === 'open');
-    const allMatches = [];
-
-    openPosts.forEach((post) => {
-      const matches = findMatchesForItem(post, items, 60);
-      matches.forEach((m) => {
-        allMatches.push({
-          sourcePost: post,
-          targetItem: m.item,
-          score: m.score,
-          breakdown: m.breakdown
-        });
-      });
-    });
-
-    return allMatches.sort((a, b) => b.score - a.score);
-  }, [userItems, items, user?.id]);
+  };
 
   return (
     <div className="container activity-page">
@@ -84,6 +64,8 @@ export default function MyActivity() {
           </div>
         </div>
       </div>
+
+      {(error || removeError) && <div className="alert alert-error">{error?.message || removeError}</div>}
 
       {/* Navigation Tabs */}
       <div className="activity-tabs">
@@ -118,7 +100,9 @@ export default function MyActivity() {
       {/* Tab 1: User's Posts */}
       {activeTab === 'posts' && (
         <div className="tab-content">
-          {userItems.length === 0 ? (
+          {loading && !data ? (
+            <p>Loading your items...</p>
+          ) : userItems.length === 0 ? (
             <div className="empty-card card">
               <h3>No items reported yet</h3>
               <p>Misplaced a calculator or found an ID card? Create a posting to let campus know.</p>
@@ -136,10 +120,10 @@ export default function MyActivity() {
                       <button
                         type="button"
                         className="btn btn-sm btn-secondary"
-                        onClick={() => updateItemStatus(item.id, 'returned')}
+                        onClick={() => handleRemove(item)}
                       >
-                        <CheckCircle size={14} />
-                        <span>Mark as Returned</span>
+                        <Trash2 size={14} />
+                        <span>Remove Post</span>
                       </button>
                     )}
                   </div>
@@ -153,7 +137,7 @@ export default function MyActivity() {
       {/* Tab 2: User's Claims */}
       {activeTab === 'claims' && (
         <div className="tab-content">
-          {loadingClaims ? (
+          {loading ? (
             <p>Loading your claim history...</p>
           ) : claims.length === 0 ? (
             <div className="empty-card card">

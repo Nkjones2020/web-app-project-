@@ -1,3 +1,6 @@
+export const NO_PHOTO =
+  'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&w=600&q=80';
+
 export const CATEGORIES = [
   'Phone',
   'ID card',

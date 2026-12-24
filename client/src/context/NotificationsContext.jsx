@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { api } from '../services/api';
 import { useAuth } from './AuthContext';
 
@@ -6,67 +6,51 @@ const NotificationsContext = createContext(null);
 
 export function NotificationsProvider({ children }) {
   const { user } = useAuth();
+  const userId = user?.id;
+  const currentUser = useRef(userId);
+  currentUser.current = userId;
   const [notifications, setNotifications] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
 
   const fetchNotifications = useCallback(async () => {
-    if (!user?.id) {
-      setNotifications([]);
-      return;
-    }
+    if (!userId) return;
     try {
-      const data = await api.getNotifications(user.id);
-      setNotifications(data || []);
+      const { data, meta } = await api.getNotifications();
+      if (currentUser.current !== userId) return; // logged out or switched meanwhile
+      setNotifications(data);
+      setUnreadCount(meta.unread);
     } catch (err) {
-      console.warn('Failed to load notifications:', err);
+      console.warn('Failed to load notifications:', err.message);
     }
-  }, [user?.id]);
+  }, [userId]);
 
   useEffect(() => {
+    setNotifications([]);
+    setUnreadCount(0);
+    if (!userId) return undefined;
     fetchNotifications();
-
-    // 30s polling cycle as requested in the build plan
-    const interval = setInterval(() => {
-      fetchNotifications();
-    }, 30000);
-
+    const interval = setInterval(fetchNotifications, 30000);
     return () => clearInterval(interval);
-  }, [fetchNotifications]);
+  }, [userId, fetchNotifications]);
 
-  const markAsRead = async (id) => {
+  const update = async (action) => {
     try {
-      await api.markNotificationRead(id);
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-      );
+      await action();
     } catch (err) {
-      console.error('Error marking notification as read:', err);
+      console.warn('Failed to update notifications:', err.message);
     }
+    await fetchNotifications();
   };
-
-  const markAllAsRead = async () => {
-    const unread = notifications.filter((n) => !n.read);
-    for (const item of unread) {
-      await markAsRead(item.id);
-    }
-  };
-
-  const unreadCount = notifications.filter((n) => !n.read).length;
 
   const value = {
     notifications,
     unreadCount,
-    loading,
     fetchNotifications,
-    markAsRead,
-    markAllAsRead
+    markAsRead: (id) => update(() => api.markNotificationRead(id)),
+    markAllAsRead: () => update(() => api.markAllNotificationsRead())
   };
 
-  return (
-    <NotificationsContext.Provider value={value}>
-      {children}
-    </NotificationsContext.Provider>
-  );
+  return <NotificationsContext.Provider value={value}>{children}</NotificationsContext.Provider>;
 }
 
 export function useNotifications() {
@@ -76,4 +60,3 @@ export function useNotifications() {
   }
   return context;
 }
-

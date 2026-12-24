@@ -1,16 +1,17 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { useItems } from '../context/ItemsContext';
+import { api } from '../services/api';
+import { useLoad } from '../utils/useLoad';
+import Pagination from '../components/Pagination';
 import ItemCard from '../components/ItemCard';
 import SearchBar from '../components/SearchBar';
 import FilterPanel from '../components/FilterPanel';
 import { CATEGORIES } from '../utils/constants';
-import { Filter, SlidersHorizontal, PlusCircle } from 'lucide-react';
+import { SlidersHorizontal, PlusCircle } from 'lucide-react';
 
 const ITEMS_PER_PAGE = 12;
 
 export default function Browse() {
-  const { items, loading, error, refreshItems } = useItems();
   const [searchParams, setSearchParams] = useSearchParams();
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
@@ -20,7 +21,7 @@ export default function Browse() {
   const currentCategory = searchParams.get('category') || 'all';
   const currentLocation = searchParams.get('location') || 'all';
   const currentStatus = searchParams.get('status') || 'all';
-  const currentPage = parseInt(searchParams.get('page') || '1', 10);
+  const currentPage = Math.max(1, parseInt(searchParams.get('page'), 10) || 1);
 
   const filters = useMemo(() => ({
     q: currentSearch,
@@ -52,36 +53,12 @@ export default function Browse() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Filter items in memory for instantaneous feedback
-  const filteredItems = useMemo(() => {
-    return items.filter((item) => {
-      // Type
-      if (filters.type !== 'all' && item.type !== filters.type) return false;
-      // Category
-      if (filters.category !== 'all' && item.category !== filters.category) return false;
-      // Location
-      if (filters.location !== 'all' && item.location !== filters.location) return false;
-      // Status
-      if (filters.status !== 'all' && item.status !== filters.status) return false;
-      // Search
-      if (filters.q) {
-        const query = filters.q.toLowerCase();
-        const inTitle = item.title?.toLowerCase().includes(query);
-        const inDesc = item.description?.toLowerCase().includes(query);
-        const inLoc = item.location?.toLowerCase().includes(query);
-        const inCat = item.category?.toLowerCase().includes(query);
-        if (!inTitle && !inDesc && !inLoc && !inCat) return false;
-      }
-      return true;
-    });
-  }, [items, filters]);
-
-  // Pagination calculation
-  const totalPages = Math.ceil(filteredItems.length / ITEMS_PER_PAGE) || 1;
-  const paginatedItems = useMemo(() => {
-    const start = (currentPage - 1) * ITEMS_PER_PAGE;
-    return filteredItems.slice(start, start + ITEMS_PER_PAGE);
-  }, [filteredItems, currentPage]);
+  const { data: result, loading, error } = useLoad(
+    () => api.getItems({ ...filters, page: currentPage, limit: ITEMS_PER_PAGE }),
+    [filters, currentPage]
+  );
+  const items = result?.data || [];
+  const total = result?.meta.total || 0;
 
   return (
     <div className="browse-page container">
@@ -90,7 +67,7 @@ export default function Browse() {
         <div>
           <h1 className="page-heading">Campus Item Directory</h1>
           <p className="page-subheading">
-            Showing {filteredItems.length} {filteredItems.length === 1 ? 'item' : 'items'} matching current filters
+            Showing {total} {total === 1 ? 'item' : 'items'} matching current filters
           </p>
         </div>
 
@@ -150,13 +127,13 @@ export default function Browse() {
         </div>
 
         <main className="browse-results">
-          {error && <div className="alert alert-error">{error}</div>}
+          {error && <div className="alert alert-error">{error.message}</div>}
 
-          {loading ? (
+          {error ? null : loading && !result ? (
             <div className="loading-card card">
               <p>Fetching campus items from database...</p>
             </div>
-          ) : paginatedItems.length === 0 ? (
+          ) : items.length === 0 ? (
             <div className="empty-results card">
               <div className="empty-icon-box">🔍</div>
               <h3>No items match your filters</h3>
@@ -168,35 +145,12 @@ export default function Browse() {
           ) : (
             <>
               <div className="items-grid">
-                {paginatedItems.map((item) => (
+                {items.map((item) => (
                   <ItemCard key={item.id} item={item} />
                 ))}
               </div>
 
-              {/* Pagination bar */}
-              {totalPages > 1 && (
-                <div className="pagination-bar">
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-secondary"
-                    disabled={currentPage <= 1}
-                    onClick={() => handlePageChange(currentPage - 1)}
-                  >
-                    Previous
-                  </button>
-                  <span className="pagination-info">
-                    Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong>
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-secondary"
-                    disabled={currentPage >= totalPages}
-                    onClick={() => handlePageChange(currentPage + 1)}
-                  >
-                    Next
-                  </button>
-                </div>
-              )}
+              <Pagination meta={result.meta} onChange={handlePageChange} />
             </>
           )}
         </main>

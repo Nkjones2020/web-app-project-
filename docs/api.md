@@ -137,7 +137,7 @@ Creating an item:
 | | Endpoint | Notes |
 |---|---|---|
 | 👤 | `POST /claims` | `itemId`, `proofText` (20–2000 characters). Found, open items only, and not your own. |
-| 👤 | `GET /claims` | Students get their own, admins get all. Filters: `status`, `itemId`, `page`, `limit` |
+| 👤 | `GET /claims` | Students get their own, admins get all (or their own with `mine=true`). Filters: `status`, `itemId`, `page`, `limit` |
 | 👤 | `GET /claims/:id` | Claimant or admin |
 
 A claim has `id`, `itemId`, `claimantId`, `proofText`, `status` (`pending`/`approved`/`rejected`), `adminNotes`,
@@ -165,12 +165,11 @@ The server creates all notifications; the frontend never does.
 | 🛡️ | `GET /admin/users` | Filters: `q`, `page`, `limit` |
 | 🛡️ | `PATCH /admin/users/:id/role` | `{ "role": "admin" }` or `"student"`. Not your own. |
 
-## Moving the React app over
+## How the React app uses it
 
-1. Load the React app from `client/index.html` (`<div id="root">` and `/src/main.jsx`), as it currently loads `app.js`.
-2. Replace `request()` in `client/src/services/api.js`, and **remove its offline fallback**, which hides errors and saves to the browser instead.
-3. Remove `services/seedData.js` and the demo account switcher. They contain passwords and skip login.
-4. Read results from `.data`, and use `meta.total` for paging.
-5. Delete the code that creates notifications, computes matches or rejects other claims. The server does it now.
-6. On signup, drop `role` and raise the minimum password length from 6 to 8.
-7. On posting, send the photo as `image` instead of `imageUrl`.
+The React app in `client/src` is connected to this API.
+
+- `services/api.js` is the only file that calls the API. Add new calls there.
+- `utils/useLoad.js` loads data for a page: `const { data, loading, error, reload } = useLoad(() => api.getItems(), [])`.
+- `context/AuthContext.jsx` keeps the logged-in user. Use `useAuth()`.
+- When the website is deployed on a different address from the API, set `VITE_API_URL` before building (see `client/.env.example`).

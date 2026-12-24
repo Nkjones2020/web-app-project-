@@ -28,12 +28,12 @@ function claimRoutes({ db }) {
   const r = Router();
   r.use(requireUser);
 
-  // Students get their own claims; admins get everyone's.
+  // Students get their own claims; admins get everyone's unless they ask for mine=true.
   r.get('/', async (req, res) => {
     const f = parse(schemas.listClaims, req.query);
     const where = ['true'];
     const params = [];
-    if (req.user.role !== 'admin') where.push(`c.claimant_id = $${params.push(req.user.id)}`);
+    if (req.user.role !== 'admin' || f.mine === 'true') where.push(`c.claimant_id = $${params.push(req.user.id)}`);
     if (f.status) where.push(`c.status = $${params.push(f.status)}`);
     if (f.itemId) where.push(`c.item_id = $${params.push(f.itemId)}`);
     const filter = `WHERE ${where.join(' AND ')}`;

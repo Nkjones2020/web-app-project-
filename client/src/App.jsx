@@ -12,6 +12,7 @@ import MyActivity from './pages/MyActivity';
 import Admin from './pages/Admin';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import ForgotPassword from './pages/ForgotPassword';
 
 export default function App() {
   return (
@@ -22,11 +23,19 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/browse" element={<Browse />} />
           <Route path="/items/:id" element={<ItemDetail />} />
-          <Route path="/post" element={<PostItem />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
 
-          {/* Protected student & user route */}
+          {/* Logged-in routes */}
+          <Route
+            path="/post"
+            element={
+              <ProtectedRoute>
+                <PostItem />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/activity"
             element={

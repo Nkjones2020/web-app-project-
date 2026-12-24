@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
+import { NO_PHOTO } from '../utils/constants';
 import { ShieldCheck, AlertCircle, CheckCircle2, X } from 'lucide-react';
 
 export default function ClaimModal({ item, isOpen, onClose, onClaimSubmitted }) {
-  const { user } = useAuth();
   const [proofText, setProofText] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -23,24 +22,7 @@ export default function ClaimModal({ item, isOpen, onClose, onClaimSubmitted }) 
 
     setSubmitting(true);
     try {
-      const newClaim = await api.createClaim({
-        itemId: item.id,
-        claimantId: user.id,
-        proofText: proofText.trim()
-      });
-
-      // Send notification to admin
-      try {
-        await api.createNotification({
-          userId: 'u-admin-1',
-          type: 'claim',
-          title: 'New Ownership Claim Submitted',
-          message: `${user.name} submitted a claim on found item "${item.title}".`,
-          itemId: item.id
-        });
-      } catch (e) {
-        console.warn('Failed to notify admin:', e);
-      }
+      const newClaim = await api.createClaim(item.id, proofText.trim());
 
       setSuccess(true);
       setTimeout(() => {
@@ -71,7 +53,7 @@ export default function ClaimModal({ item, isOpen, onClose, onClaimSubmitted }) 
 
         <div className="modal-body">
           <div className="item-summary-box">
-            <img src={item.imageUrl} alt={item.title} className="summary-thumb" />
+            <img src={item.imageUrl || NO_PHOTO} alt={item.title} className="summary-thumb" />
             <div>
               <h4 className="summary-title">{item.title}</h4>
               <span className="summary-loc">{item.location} • Found on {item.date}</span>

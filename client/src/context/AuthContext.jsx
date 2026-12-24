@@ -1,68 +1,48 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { api } from '../services/api';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { api, token, SESSION_ENDED } from '../services/api';
 
 const AuthContext = createContext(null);
 
-const STORAGE_KEY = 'knust_findit_user';
-
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [user, setUser] = useState(null);
+  // True only while checking a saved login when the site first opens.
+  const [loading, setLoading] = useState(() => !!token.get());
 
   useEffect(() => {
-    if (user) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-    }
-  }, [user]);
+    localStorage.removeItem('knust_findit_user'); // left by older versions
+    localStorage.removeItem('knust_findit_offline_db');
 
-  const login = async (email, password) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const loggedInUser = await api.login(email, password);
-      setUser(loggedInUser);
-      return loggedInUser;
-    } catch (err) {
-      setError(err.message || 'Login failed');
-      throw err;
-    } finally {
-      setLoading(false);
+    const endSession = () => setUser(null);
+    window.addEventListener(SESSION_ENDED, endSession);
+
+    let active = true;
+    if (token.get()) {
+      api.getMe()
+        .then((me) => active && setUser(me))
+        .catch((err) => console.warn('Could not restore login:', err.message))
+        .finally(() => active && setLoading(false));
     }
+    return () => {
+      active = false;
+      window.removeEventListener(SESSION_ENDED, endSession);
+    };
+  }, []);
+
+  const start = (session) => {
+    token.set(session.token);
+    setUser(session.user);
+    return session.user;
   };
 
-  const signup = async (userData) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const newUser = await api.signup(userData);
-      setUser(newUser);
-      return newUser;
-    } catch (err) {
-      setError(err.message || 'Signup failed');
-      throw err;
-    } finally {
-      setLoading(false);
-    }
-  };
+  const login = async (email, password) => start(await api.login(email, password));
+  const signup = async (details) => start(await api.signup(details));
 
-  const logout = () => {
+  const logout = async () => {
+    // Even if the server cannot be reached, this browser forgets the login.
+    const request = api.logout().catch(() => {});
+    token.clear();
     setUser(null);
-    localStorage.removeItem(STORAGE_KEY);
-  };
-
-  // Quick switch between accounts (useful for demos and testing roles)
-  const switchUser = (selectedUser) => {
-    setUser(selectedUser);
+    await request;
   };
 
   const value = {
@@ -70,11 +50,9 @@ export function AuthProvider({ children }) {
     isAuthenticated: !!user,
     isAdmin: user?.role === 'admin',
     loading,
-    error,
     login,
     signup,
-    logout,
-    switchUser
+    logout
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -87,4 +65,3 @@ export function useAuth() {
   }
   return context;
 }
-

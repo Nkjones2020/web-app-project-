@@ -14,8 +14,7 @@ export default function Signup() {
     indexNumber: '',
     department: '',
     hall: '',
-    phone: '',
-    role: 'student'
+    phone: ''
   });
 
   const [error, setError] = useState('');
@@ -29,8 +28,8 @@ export default function Signup() {
     e.preventDefault();
     setError('');
 
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters.');
+    if (formData.password.length < 8) {
+      setError('Password must be at least 8 characters.');
       return;
     }
 
@@ -144,7 +143,7 @@ export default function Signup() {
               id="signup-password"
               type="password"
               className="form-control"
-              placeholder="At least 6 characters"
+              placeholder="At least 8 characters"
               value={formData.password}
               onChange={(e) => handleChange('password', e.target.value)}
               required

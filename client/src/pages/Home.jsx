@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useItems } from '../context/ItemsContext';
+import { api } from '../services/api';
+import { useLoad } from '../utils/useLoad';
 import ItemCard from '../components/ItemCard';
 import { CATEGORIES, LOCATIONS } from '../utils/constants';
 import { calculateMatchScore } from '../services/matching';
@@ -20,7 +21,24 @@ import {
 } from 'lucide-react';
 
 export default function Home() {
-  const { items, loading } = useItems();
+  const { data, loading, error } = useLoad(async () => {
+    const [recent, found, open, claimed, returned] = await Promise.all([
+      api.getItems({ limit: 6 }),
+      api.getItems({ type: 'found', status: 'open', limit: 100 }),
+      ...['open', 'claimed', 'returned'].map((status) => api.getItems({ status, limit: 1 }))
+    ]);
+    return {
+      recentItems: recent.data,
+      foundItems: found.data,
+      total: recent.meta.total,
+      totalOpen: open.meta.total,
+      totalClaimed: claimed.meta.total,
+      totalReturned: returned.meta.total
+    };
+  }, []);
+  const {
+    recentItems = [], foundItems = [], total = 0, totalOpen = 0, totalClaimed = 0, totalReturned = 0
+  } = data || {};
   const [quickSearch, setQuickSearch] = useState('');
   const navigate = useNavigate();
 
@@ -49,7 +67,6 @@ export default function Home() {
       description: `Lost near ${simLocation}. Details: ${simKeyword}`
     };
 
-    const foundItems = items.filter((i) => i.type === 'found' && i.status === 'open');
     let bestMatch = null;
     let highestScore = 0;
     let bestBreakdown = [];
@@ -69,13 +86,7 @@ export default function Home() {
       breakdown: bestBreakdown,
       isMatch: highestScore >= 60
     };
-  }, [simCategory, simLocation, simKeyword, items]);
-
-  // Stats calculation
-  const totalOpen = items.filter((i) => i.status === 'open').length;
-  const totalClaimed = items.filter((i) => i.status === 'claimed').length;
-  const totalReturned = items.filter((i) => i.status === 'returned').length;
-  const recentItems = items.slice(0, 6);
+  }, [simCategory, simLocation, simKeyword, data]);
 
   return (
     <div className="home-page">
@@ -122,7 +133,7 @@ export default function Home() {
                 <span>I Found Something</span>
               </Link>
               <Link to="/browse" className="btn btn-secondary hero-cta-btn">
-                <span>Browse All Directory ({items.length})</span>
+                <span>Browse All Directory ({total})</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -135,7 +146,7 @@ export default function Home() {
         <div className="container">
           <div className="stats-grid">
             <div className="stat-card">
-              <span className="stat-number">{items.length}</span>
+              <span className="stat-number">{total}</span>
               <span className="stat-label">Total Logged Items</span>
             </div>
             <div className="stat-card">
@@ -268,7 +279,9 @@ export default function Home() {
             </Link>
           </div>
 
-          {loading ? (
+          {error ? (
+            <div className="alert alert-error">{error.message}</div>
+          ) : loading ? (
             <div className="loading-state">Loading campus items...</div>
           ) : recentItems.length === 0 ? (
             <div className="empty-state">No items reported yet.</div>
