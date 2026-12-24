@@ -16,6 +16,9 @@ async function main() {
     console.log(`FindIt API: http://localhost:${config.port}/api/v1 (${config.databaseUrl ? 'PostgreSQL' : 'local demo database'})`);
   });
 
+  if (config.production && !config.smtpUrl) console.warn('SMTP_URL is not set, so password reset emails are off.');
+  if (!config.production) console.log(`Try it in your browser: http://localhost:${config.port}/docs`);
+
   let stopping = false;
   const stop = () => {
     if (stopping) return;

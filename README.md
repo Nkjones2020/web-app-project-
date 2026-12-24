@@ -47,7 +47,8 @@ npm run dev
 ```
 This command runs concurrently:
 - **Client (Vite React):** `http://localhost:5173`
-- **Backend API:** `http://localhost:3001/api/v1` (see [docs/api.md](docs/api.md))
+- **Backend API:** `http://localhost:3001/api/v1` (guide: [docs/api.md](docs/api.md))
+- **Test the API in your browser (Swagger):** `http://localhost:3001/docs`
 
 No database setup is needed locally: without a `DATABASE_URL`, the API uses a built-in PostgreSQL demo database in `server/.data/`, which only your computer can reach. Delete that folder to start fresh.
 
@@ -63,8 +64,10 @@ Run the API tests with `npm test`.
 
 1. Create a PostgreSQL database on your host.
 2. Deploy the `server/` folder. Build: `npm ci --omit=dev`. Start: `npm start`. Health check: `/health`.
-3. Set these in the host's settings page (explained in [server/.env.example](server/.env.example)): `NODE_ENV=production`, `DATABASE_URL`, `CORS_ORIGINS`, `PUBLIC_API_URL`, `TRUST_PROXY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+3. Set these in the host's settings page (explained in [server/.env.example](server/.env.example)): `NODE_ENV=production`, `DATABASE_URL`, `CORS_ORIGINS`, `PUBLIC_API_URL`, `TRUST_PROXY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`. For password reset emails, also set `SMTP_URL` and `MAIL_FROM`.
 4. Start it. Tables and the first admin are created automatically. Then remove `ADMIN_PASSWORD` from the settings.
+
+**More admins:** the person signs up normally, then an existing admin finds them with `GET /admin/users` and calls `PATCH /admin/users/:id/role` with `{ "role": "admin" }`. Both can be done from `/docs`.
 
 Demo accounts are never created in a database set through `DATABASE_URL`. Login limits are counted per running server, so run one instance.
 

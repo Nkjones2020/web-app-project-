@@ -60,4 +60,4 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-module.exports = { hashPassword, verifyPassword, createSession, authenticate, requireUser, requireAdmin };
+module.exports = { hashPassword, verifyPassword, createSession, authenticate, requireUser, requireAdmin, hashToken };

@@ -22,16 +22,29 @@ function loadConfig(env = process.env) {
     throw new Error('TRUST_PROXY must be the number of proxies in front of the API (0, 1, ...)');
   }
 
+  const smtpUrl = env.SMTP_URL || '';
+  const mailFrom = env.MAIL_FROM || '';
+  const publicUrl = (env.PUBLIC_API_URL || '').replace(/\/$/, '');
+  const port = Number(env.PORT) || 3001;
+  if (smtpUrl && !mailFrom) throw new Error('MAIL_FROM is required when SMTP_URL is set');
+  // Built from settings, never from the request, so nobody can point a reset email at their own site.
+  if (production && smtpUrl && !publicUrl && !env.RESET_PASSWORD_URL) {
+    throw new Error('Set PUBLIC_API_URL (or RESET_PASSWORD_URL) so reset emails can link to the right place');
+  }
+
   return {
     production,
+    smtpUrl,
+    mailFrom,
+    resetUrl: env.RESET_PASSWORD_URL || `${publicUrl || `http://localhost:${port}`}/reset-password`,
     databaseUrl,
     corsOrigins,
     trustProxy,
-    port: Number(env.PORT) || 3001,
+    port,
     // Without DATABASE_URL we run the embedded demo database, which has publicly
     // known passwords, so it must only ever be reachable from this machine.
     host: databaseUrl ? '0.0.0.0' : '127.0.0.1',
-    publicUrl: (env.PUBLIC_API_URL || '').replace(/\/$/, ''),
+    publicUrl,
     dataDir: path.join(__dirname, '..', '.data'),
     sessionDays: 7,
     rateLimits: true,

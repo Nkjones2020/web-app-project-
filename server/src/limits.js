@@ -22,6 +22,9 @@ module.exports = (enabled) => {
       skipSuccessfulRequests: true,
       keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${email(req)}`
     }),
+    forgotIp: limit(60, 60),
+    forgotAccount: limit(60, 5, { keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${email(req)}` }),
+    resetPassword: limit(15, 60),
     changePassword: limit(15, 10, { keyGenerator: (req) => req.user.id })
   };
 };

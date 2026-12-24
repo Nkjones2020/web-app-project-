@@ -13,6 +13,7 @@ const PNG = `data:image/png;base64,${Buffer.concat([
   Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(50)]).toString('base64')}`;
 const PROOF = 'It has a red sticker under the battery cover.';
 
+const mails = [];
 let db, server, base, dropSchema;
 const people = {};
 
@@ -55,7 +56,7 @@ before(async () => {
   await migrate(db);
   await migrate(db); // running it again must be harmless
   await ensureAdmin(db, { email: 'admin@example.com', password: 'a-long-admin-password', name: 'Admin' });
-  server = await listen(createApp({ db, config: config() }));
+  server = await listen(createApp({ db, config: config(), mailer: async (m) => { mails.push(m); } }));
   base = `http://127.0.0.1:${server.address().port}/api/v1`;
 
   const login = await call('POST', '/auth/login', { body: { email: 'admin@example.com', password: 'a-long-admin-password' } });
@@ -285,4 +286,51 @@ test('only the listed frontend may call from a browser, and login is rate limite
     assert.equal(tries.filter((t) => t.status === 429).length, 1);
     assert.equal((await attempt('kofi@example.com')).status, 401); // other accounts unaffected
   } finally { s.closeAllConnections(); s.close(); }
+});
+
+test('password reset: private, single use, expires and logs out every device', async () => {
+  const email = 'reset@example.com';
+  const { token: old } = (await call('POST', '/auth/signup', { body: { name: 'Reset', email, password: PASSWORD } })).body.data;
+  const forgot = (address) => call('POST', '/auth/forgot-password', { body: { email: address } });
+  const reset = (token) => call('POST', '/auth/reset-password', { body: { token, newPassword: 'brand new pass' } });
+  const mailed = async (n) => {
+    for (let i = 0; i < 100 && mails.length < n; i++) await new Promise((ok) => setTimeout(ok, 20));
+    assert.equal(mails.length, n);
+    return new URL(/http\S+/.exec(mails[n - 1].text)[0]).searchParams.get('token');
+  };
+
+  const unknown = await forgot('nobody@example.com');
+  const known = await forgot(email);
+  assert.equal(known.status, 202);
+  assert.equal(unknown.raw, known.raw);
+  const first = await mailed(1);
+  assert.equal(mails[0].to, email);
+  assert.doesNotMatch(JSON.stringify((await db.query('SELECT * FROM password_resets')).rows), new RegExp(first));
+
+  await db.query("UPDATE password_resets SET expires_at = now() - interval '1 minute', created_at = now() - interval '2 minutes'");
+  assert.equal((await reset(first)).body.error.code, 'BAD_RESET_TOKEN');
+  await forgot(email);
+  const second = await mailed(2);
+  assert.equal((await reset(first)).status, 400);
+  const both = await Promise.all([reset(second), reset(second)]);
+  assert.deepEqual(both.map((r) => r.status).sort(), [204, 400]);
+  assert.equal((await call('GET', '/auth/me', { as: old })).status, 401);
+  assert.equal((await call('POST', '/auth/login', { body: { email, password: PASSWORD } })).status, 401);
+  assert.equal((await call('POST', '/auth/login', { body: { email, password: 'brand new pass' } })).status, 200);
+});
+
+test('the docs list exactly the endpoints that exist', async () => {
+  const root = base.replace('/api/v1', '');
+  assert.equal((await fetch(`${root}/docs/`)).status, 200);
+  assert.equal((await fetch(`${root}/reset-password`)).status, 200);
+  const spec = await (await fetch(`${root}/openapi.json`)).json();
+  const documented = Object.entries(spec.paths).flatMap(([p, ops]) =>
+    Object.keys(ops).filter((m) => m !== 'parameters').map((m) => `${m} ${p.replaceAll('{id}', ':id')}`));
+  const files = { auth: '/auth', items: '/items', claims: '/claims', notifications: '/notifications', admin: '/admin' };
+  const real = ['get /options'];
+  for (const [file, prefix] of Object.entries(files)) {
+    const source = require('node:fs').readFileSync(require.resolve(`../src/routes/${file}`), 'utf8');
+    for (const [, m, p] of source.matchAll(/\br\.(get|post|patch|delete)\('([^']+)'/g)) real.push(`${m} ${prefix}${p === '/' ? '' : p}`);
+  }
+  assert.deepEqual(documented.sort(), real.sort());
 });

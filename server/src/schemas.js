@@ -46,6 +46,8 @@ module.exports = {
   login: z.strictObject({ email, password: z.string().min(1).max(128) }),
   updateMe: z.strictObject(profile).partial().refine(nonEmpty, 'Send at least one field to change'),
   changePassword: z.strictObject({ currentPassword: z.string().min(1).max(128), newPassword: password }),
+  forgotPassword: z.strictObject({ email }),
+  resetPassword: z.strictObject({ token: z.string().min(1).max(200), newPassword: password }),
   createItem: z.strictObject({
     type: z.enum(['lost', 'found']),
     ...itemFields,

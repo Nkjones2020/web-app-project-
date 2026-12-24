@@ -3,6 +3,8 @@
 Base address: `http://localhost:3001/api/v1` locally. When deployed, use your API host's address + `/api/v1`.
 With `npm run dev`, the Vite dev server also forwards `/api/v1/...` to the API, so `fetch('/api/v1/items')` works locally.
 
+**Try every endpoint in your browser at `http://localhost:3001/docs`** (Swagger). Log in there with `POST /auth/login`, copy the `token`, click **Authorize** and paste it. The raw OpenAPI file is at `/openapi.json`.
+
 ## The basics
 
 - Send and receive JSON (`Content-Type: application/json`).
@@ -25,6 +27,7 @@ With `npm run dev`, the Vite dev server also forwards `/api/v1/...` to the API, 
 | 409 | Not possible right now, e.g. `EMAIL_TAKEN`, `ITEM_NOT_OPEN`, `ALREADY_CLAIMED` |
 | 413 | Request too large |
 | 429 | Too many attempts; wait and retry |
+| 503 | `EMAIL_NOT_CONFIGURED`: password reset emails aren't set up on the server |
 
 ## Logging in
 
@@ -75,10 +78,16 @@ Access: 🌍 anyone · 👤 logged in · 🛡️ admin only
 |---|---|---|---|
 | 🌍 | `POST /auth/signup` | `name`, `email`, `password` (8+), optional `indexNumber`, `department`, `hall`, `phone` | `201` `{ user, token, expiresAt }` |
 | 🌍 | `POST /auth/login` | `email`, `password` | `{ user, token, expiresAt }` |
+| 🌍 | `POST /auth/forgot-password` | `email` | `202`, always the same reply. Emails a link that works once, for 30 minutes |
+| 🌍 | `POST /auth/reset-password` | `token`, `newPassword` | `204`; logs out every device |
 | 👤 | `POST /auth/logout` | – | `204` |
 | 👤 | `GET /auth/me` | – | user |
 | 👤 | `PATCH /auth/me` | any of `name`, `indexNumber`, `department`, `hall`, `phone` | user |
 | 👤 | `POST /auth/change-password` | `currentPassword`, `newPassword` | `204`; logs out other devices |
+
+**Password reset:** you only need a "Forgot password?" form that calls `forgot-password`. The emailed link opens a simple page included with the API.
+To use your own page, set `RESET_PASSWORD_URL` on the server; it opens with `?token=...`, which you send to `reset-password`.
+Locally no email is sent: the link is printed in the server's terminal.
 
 Don't send `role` at signup. New accounts are always students.
 
