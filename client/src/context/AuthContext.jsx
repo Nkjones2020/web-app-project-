@@ -37,6 +37,8 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => start(await api.login(email, password));
   const signup = async (details) => start(await api.signup(details));
 
+  const verifyEmail = async (code) => setUser(await api.verifyEmail(code));
+
   const logout = async () => {
     // Even if the server cannot be reached, this browser forgets the login.
     const request = api.logout().catch(() => {});
@@ -52,6 +54,7 @@ export function AuthProvider({ children }) {
     loading,
     login,
     signup,
+    verifyEmail,
     logout
   };
 

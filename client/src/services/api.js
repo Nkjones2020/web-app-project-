@@ -61,6 +61,8 @@ export const api = {
   signup: (user) => data(post('/auth/signup', user)),
   logout: () => post('/auth/logout'),
   getMe: () => data(request('/auth/me')),
+  verifyEmail: (code) => data(post('/auth/verify-email', { code })),
+  resendCode: () => data(post('/auth/resend-code')),
   forgotPassword: (email) => data(post('/auth/forgot-password', { email })),
 
   // Items

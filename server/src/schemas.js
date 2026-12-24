@@ -48,6 +48,7 @@ module.exports = {
   changePassword: z.strictObject({ currentPassword: z.string().min(1).max(128), newPassword: password }),
   forgotPassword: z.strictObject({ email }),
   resetPassword: z.strictObject({ token: z.string().min(1).max(200), newPassword: password }),
+  verifyEmail: z.strictObject({ code: z.string().trim().regex(/^\d{6}$/, 'Enter the 6-digit code') }),
   createItem: z.strictObject({
     type: z.enum(['lost', 'found']),
     ...itemFields,

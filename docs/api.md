@@ -27,7 +27,7 @@ With `npm run dev`, the Vite dev server also forwards `/api/v1/...` to the API, 
 | 409 | Not possible right now, e.g. `EMAIL_TAKEN`, `ITEM_NOT_OPEN`, `ALREADY_CLAIMED` |
 | 413 | Request too large |
 | 429 | Too many attempts; wait and retry |
-| 503 | `EMAIL_NOT_CONFIGURED`: password reset emails aren't set up on the server |
+| 502 | `EMAIL_FAILED`: the email could not be sent |
 
 ## Logging in
 
@@ -80,10 +80,14 @@ Access: 🌍 anyone · 👤 logged in · 🛡️ admin only
 | 🌍 | `POST /auth/login` | `email`, `password` | `{ user, token, expiresAt }` |
 | 🌍 | `POST /auth/forgot-password` | `email` | `202`, always the same reply. Emails a link that works once, for 30 minutes |
 | 🌍 | `POST /auth/reset-password` | `token`, `newPassword` | `204`; logs out every device |
+| 👤 | `POST /auth/verify-email` | `code` | user. The 6-digit code is emailed at signup and lasts 30 minutes |
+| 👤 | `POST /auth/resend-code` | – | `{ message }`, at most once a minute |
 | 👤 | `POST /auth/logout` | – | `204` |
 | 👤 | `GET /auth/me` | – | user |
 | 👤 | `PATCH /auth/me` | any of `name`, `indexNumber`, `department`, `hall`, `phone` | user |
 | 👤 | `POST /auth/change-password` | `currentPassword`, `newPassword` | `204`; logs out other devices |
+
+**Email verification:** users have `emailVerified`. Until it is `true`, posting and claiming return `403 EMAIL_NOT_VERIFIED`. Locally the code is printed in the server's terminal, and demo accounts are already verified.
 
 **Password reset:** you only need a "Forgot password?" form that calls `forgot-password`. The emailed link opens a simple page included with the API.
 To use your own page, set `RESET_PASSWORD_URL` on the server; it opens with `?token=...`, which you send to `reset-password`.
@@ -129,7 +133,7 @@ Creating an item:
 - `description`, `contactPhone` and `image` are optional.
 - `image` is what `compressImage()` already produces: JPEG, PNG or WebP, up to 500 KB. In a `PATCH`, `null` removes it.
 - Responses have `imageUrl` instead, ready for `<img src>`. It is `null` when there is no photo, so show a placeholder.
-- `contactPhone` is `null` for visitors who aren't logged in.
+- `contactPhone` is `null` unless the viewer is logged in with a verified email.
 - Matching and its notifications happen on the server.
 
 ### Claims

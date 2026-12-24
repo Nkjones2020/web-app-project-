@@ -186,6 +186,8 @@ export default function ItemDetail() {
                 onClick={() => {
                   if (!isAuthenticated) {
                     navigate('/login', { state: { from: { pathname: window.location.pathname } } });
+                  } else if (!user.emailVerified) {
+                    navigate('/verify-email', { state: { from: { pathname: window.location.pathname } } });
                   } else {
                     setClaimModalOpen(true);
                   }

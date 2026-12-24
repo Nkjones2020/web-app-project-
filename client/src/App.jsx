@@ -2,7 +2,7 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import { ProtectedRoute, AdminRoute } from './components/ProtectedRoute';
+import { ProtectedRoute, VerifiedRoute, AdminRoute } from './components/ProtectedRoute';
 
 import Home from './pages/Home';
 import Browse from './pages/Browse';
@@ -13,6 +13,7 @@ import Admin from './pages/Admin';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import ForgotPassword from './pages/ForgotPassword';
+import VerifyEmail from './pages/VerifyEmail';
 
 export default function App() {
   return (
@@ -31,8 +32,16 @@ export default function App() {
           <Route
             path="/post"
             element={
-              <ProtectedRoute>
+              <VerifiedRoute>
                 <PostItem />
+              </VerifiedRoute>
+            }
+          />
+          <Route
+            path="/verify-email"
+            element={
+              <ProtectedRoute>
+                <VerifyEmail />
               </ProtectedRoute>
             }
           />

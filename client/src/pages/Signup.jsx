@@ -36,7 +36,7 @@ export default function Signup() {
     setLoading(true);
     try {
       await signup(formData);
-      navigate('/');
+      navigate('/verify-email');
     } catch (err) {
       setError(err.message || 'Signup failed');
     } finally {

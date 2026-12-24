@@ -10,7 +10,7 @@ async function ensureAdmin(db, { email, password, name }) {
   }
   if (password.length < 12) throw new Error('ADMIN_PASSWORD must be at least 12 characters.');
   const created = await db.query(
-    `INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, 'admin')
+    `INSERT INTO users (name, email, password_hash, role, email_verified_at) VALUES ($1, $2, $3, 'admin', now())
      ON CONFLICT (email) DO NOTHING RETURNING id`, [name, email, await hashPassword(password)]);
   // Never promote an existing account: whoever signed up with that email chose its password.
   if (!created.rows[0]) throw new Error('ADMIN_EMAIL already belongs to a student account. Use a different email.');
@@ -26,8 +26,8 @@ async function seedDemo(db) {
   await db.tx(async (t) => {
     for (const [n, u] of demo.users.entries()) {
       await t.query(
-        `INSERT INTO users (id, name, email, password_hash, role, index_number, department, hall, phone, avatar)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+        `INSERT INTO users (id, name, email, password_hash, role, index_number, department, hall, phone, avatar, email_verified_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, now())`,
         [u.id, u.name, u.email, hashes[n], u.role, u.indexNumber, u.department, u.hall, u.phone, u.avatar]);
     }
     for (const i of demo.items) {

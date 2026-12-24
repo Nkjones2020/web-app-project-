@@ -5,7 +5,7 @@ const { loadConfig } = require('../src/config');
 const { ensureAdmin, seedDemo } = require('../src/setup');
 
 test('production refuses unsafe settings; first admin never takes over an account', async () => {
-  assert.throws(() => loadConfig({ NODE_ENV: 'production' }), /DATABASE_URL, CORS_ORIGINS/);
+  assert.throws(() => loadConfig({ NODE_ENV: 'production' }), /DATABASE_URL, CORS_ORIGINS, SMTP_URL/);
   assert.throws(() => loadConfig({ CORS_ORIGINS: '*' }), /exact sites/);
   const live = { NODE_ENV: 'production', DATABASE_URL: 'x', CORS_ORIGINS: 'https://x.example', SMTP_URL: 'smtp://x', MAIL_FROM: 'a@b.co' };
   assert.throws(() => loadConfig(live), /PUBLIC_API_URL/);

@@ -62,8 +62,10 @@ Run the API tests with `npm test`.
 
 1. Create a PostgreSQL database on your host.
 2. Deploy the `server/` folder. Build: `npm ci --omit=dev`. Start: `npm start`. Health check: `/health`.
-3. Set these in the host's settings page (explained in [server/.env.example](server/.env.example)): `NODE_ENV=production`, `DATABASE_URL`, `CORS_ORIGINS`, `PUBLIC_API_URL`, `TRUST_PROXY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`. For password reset emails, also set `SMTP_URL` and `MAIL_FROM`.
+3. Set these in the host's settings page (explained in [server/.env.example](server/.env.example)): `NODE_ENV=production`, `DATABASE_URL`, `CORS_ORIGINS`, `PUBLIC_API_URL`, `TRUST_PROXY`, `SMTP_URL`, `MAIL_FROM`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
 4. Start it. Tables and the first admin are created automatically. Then remove `ADMIN_PASSWORD` from the settings.
+
+**Email:** verification codes and password resets need a real email account. Put `SMTP_URL` and `MAIL_FROM` in `server/.env`, then check them with `npm --prefix server run test-email -- you@example.com`. Some free hosts block email ports, so check this before choosing one.
 
 **More admins:** the person signs up normally, then an existing admin opens **Admin Portal → Users** and clicks **Make admin**.
 

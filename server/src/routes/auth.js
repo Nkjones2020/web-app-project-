@@ -10,6 +10,26 @@ module.exports = ({ db, config, limits, mailer }) => {
   // Checked when the email is unknown, so response time does not reveal who has an account.
   const dummyHash = hashPassword('not-a-real-password');
 
+  const hashCode = (userId, code) => hashToken(`${userId}:${code}`);
+
+  /** Returns false if a code was already sent in the last minute. */
+  async function sendCode(user) {
+    const code = String(crypto.randomInt(1_000_000)).padStart(6, '0');
+    const { rows } = await db.query(
+      `INSERT INTO email_codes (user_id, code_hash, expires_at) VALUES ($1, $2, now() + interval '30 minutes')
+       ON CONFLICT (user_id) DO UPDATE SET code_hash = excluded.code_hash, attempts = 0,
+         expires_at = excluded.expires_at, created_at = now()
+       WHERE email_codes.created_at < now() - interval '1 minute' RETURNING user_id`,
+      [user.id, hashCode(user.id, code)]);
+    if (!rows[0]) return false;
+    await mailer({
+      to: user.email,
+      subject: `${code} is your KNUST FindIt code`,
+      text: `Your verification code is ${code}\n\nType it on the FindIt website within 30 minutes. If you did not create a FindIt account, ignore this email and do not share the code.`
+    });
+    return true;
+  }
+
   r.post('/signup', limits.signup, async (req, res) => {
     const b = parse(schemas.signup, req.body);
     const hash = await hashPassword(b.password);
@@ -18,6 +38,8 @@ module.exports = ({ db, config, limits, mailer }) => {
        VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT (email) DO NOTHING RETURNING *`,
       [b.name, b.email, hash, b.indexNumber ?? null, b.department ?? null, b.hall ?? null, b.phone ?? null]);
     if (!rows[0]) throw conflict('EMAIL_TAKEN', 'An account with this email already exists.');
+    // Not awaited: signup still works if email is slow, and the code can be sent again.
+    sendCode(rows[0]).catch((err) => console.error('Could not send a verification email:', err.message));
     const session = await createSession(db, rows[0].id, config.sessionDays);
     res.status(201).json({ data: { user: out.user(rows[0]), ...session } });
   });
@@ -46,6 +68,33 @@ module.exports = ({ db, config, limits, mailer }) => {
        WHERE id = $1 RETURNING *`,
       [req.user.id, b.name ?? null, b.indexNumber ?? null, b.department ?? null, b.hall ?? null, b.phone ?? null]);
     res.json({ data: out.user(rows[0]) });
+  });
+
+  r.post('/verify-email', requireUser, limits.verifyEmail, async (req, res) => {
+    const { code } = parse(schemas.verifyEmail, req.body);
+    if (req.user.email_verified_at) return res.json({ data: out.user(req.user) });
+    const { rows } = await db.query(
+      `UPDATE email_codes SET attempts = attempts + 1
+       WHERE user_id = $1 AND expires_at > now() AND attempts < 5 RETURNING code_hash`, [req.user.id]);
+    if (!rows[0]) throw new ApiError(400, 'CODE_EXPIRED', 'This code has expired or was tried too many times. Please request a new one.');
+    if (rows[0].code_hash !== hashCode(req.user.id, code)) throw new ApiError(400, 'WRONG_CODE', 'That code is not right. Please check it and try again.');
+    const { rows: users } = await db.query('UPDATE users SET email_verified_at = now() WHERE id = $1 RETURNING *', [req.user.id]);
+    await db.query('DELETE FROM email_codes WHERE user_id = $1', [req.user.id]);
+    res.json({ data: out.user(users[0]) });
+  });
+
+  r.post('/resend-code', requireUser, limits.sendCode, async (req, res) => {
+    if (req.user.email_verified_at) throw conflict('ALREADY_VERIFIED', 'Your email is already verified.');
+    let sent;
+    try {
+      sent = await sendCode(req.user);
+    } catch (err) {
+      console.error('Could not send a verification email:', err.message);
+      await db.query('DELETE FROM email_codes WHERE user_id = $1', [req.user.id]);
+      throw new ApiError(502, 'EMAIL_FAILED', 'The email could not be sent. Please try again soon.');
+    }
+    if (!sent) throw new ApiError(429, 'TOO_MANY_REQUESTS', 'A code was just sent. Please wait a minute before asking for another.');
+    res.json({ data: { message: 'A new code is on its way.' } });
   });
 
   // Also logs out every other device.
@@ -85,7 +134,6 @@ module.exports = ({ db, config, limits, mailer }) => {
 
   r.post('/forgot-password', limits.forgotIp, limits.forgotAccount, async (req, res) => {
     const { email } = parse(schemas.forgotPassword, req.body);
-    if (!mailer) throw new ApiError(503, 'EMAIL_NOT_CONFIGURED', 'Password reset is not available right now.');
     // Not awaited: the reply must be identical whether or not the account exists.
     sendReset(email).catch((err) => console.error('Could not send a password reset email:', err.message));
     res.status(202).json({ data: { message: 'If that email has an account, a reset link is on its way.' } });
@@ -98,7 +146,8 @@ module.exports = ({ db, config, limits, mailer }) => {
       const { rows } = await t.query(
         'DELETE FROM password_resets WHERE token_hash = $1 AND expires_at > now() RETURNING user_id', [hashToken(b.token)]);
       if (!rows[0]) throw new ApiError(400, 'BAD_RESET_TOKEN', 'This reset link is invalid or has expired. Please request a new one.');
-      await t.query('UPDATE users SET password_hash = $2 WHERE id = $1', [rows[0].user_id, hash]);
+      // Opening the emailed link also proves the address is theirs.
+      await t.query('UPDATE users SET password_hash = $2, email_verified_at = coalesce(email_verified_at, now()) WHERE id = $1', [rows[0].user_id, hash]);
       await t.query('DELETE FROM sessions WHERE user_id = $1', [rows[0].user_id]);
     });
     res.status(204).end();

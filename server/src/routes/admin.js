@@ -118,8 +118,14 @@ module.exports = ({ db }) => {
     const { role } = parse(schemas.setRole, req.body);
     // Prevents locking everyone out: the last admin can never demote themselves.
     if (req.params.id === req.user.id) throw conflict('OWN_ROLE', 'You cannot change your own role.');
-    const { rows } = await db.query('UPDATE users SET role = $2 WHERE id = $1 RETURNING *', [req.params.id, role]);
-    if (!rows[0]) throw notFound('User');
+    const { rows } = await db.query(
+      `UPDATE users SET role = $2 WHERE id = $1 AND ($2 = 'student' OR email_verified_at IS NOT NULL) RETURNING *`,
+      [req.params.id, role]);
+    if (!rows[0]) {
+      const { rows: exists } = await db.query('SELECT 1 FROM users WHERE id = $1', [req.params.id]);
+      if (!exists[0]) throw notFound('User');
+      throw conflict('EMAIL_NOT_VERIFIED', 'This person must verify their email before becoming an admin.');
+    }
     res.json({ data: out.user(rows[0]) });
   });
 

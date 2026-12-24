@@ -13,6 +13,7 @@ function loadConfig(env = process.env) {
     const missing = [];
     if (!databaseUrl) missing.push('DATABASE_URL');
     if (!corsOrigins.length) missing.push('CORS_ORIGINS');
+    if (!env.SMTP_URL) missing.push('SMTP_URL'); // students must be able to verify their email
     if (missing.length) throw new Error(`Missing required settings: ${missing.join(', ')}`);
   }
   if (corsOrigins.includes('*')) throw new Error('CORS_ORIGINS must list exact sites, not *');

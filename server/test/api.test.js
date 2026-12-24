@@ -66,6 +66,7 @@ before(async () => {
     assert.equal(r.status, 201, r.raw);
     people[name] = { ...r.body.data.user, token: r.body.data.token };
   }));
+  await db.query('UPDATE users SET email_verified_at = now()');
 });
 
 after(async () => {
@@ -73,6 +74,42 @@ after(async () => {
   server?.close();
   await db?.close();
   await dropSchema?.();
+});
+
+async function mailsTo(to, subject, n) {
+  const find = () => mails.filter((m) => m.to === to && subject.test(m.subject));
+  for (let i = 0; i < 100 && find().length < n; i++) await new Promise((ok) => setTimeout(ok, 20));
+  assert.equal(find().length, n);
+  return find();
+}
+
+test('an unverified email cannot post, claim, see phone numbers or become admin', async () => {
+  const email = 'verify@example.com';
+  const r = (await call('POST', '/auth/signup', { body: { name: 'Verify', email, password: PASSWORD } })).body.data;
+  const as = { ...r.user, token: r.token };
+  assert.equal(as.emailVerified, false);
+  const item = await post(people.ama);
+  assert.equal((await call('POST', '/items', { as, body: itemBody() })).body.error.code, 'EMAIL_NOT_VERIFIED');
+  assert.equal((await claimItem(as, item.id)).body.error.code, 'EMAIL_NOT_VERIFIED');
+  assert.equal((await call('GET', `/items/${item.id}`, { as })).body.data.contactPhone, null);
+  const promote = () => call('PATCH', `/admin/users/${as.id}/role`, { as: people.admin, body: { role: 'admin' } });
+  assert.equal((await promote()).body.error.code, 'EMAIL_NOT_VERIFIED');
+
+  const codeFrom = (m) => /is (\d{6})/.exec(m.text)[1];
+  const verify = (code, who = as) => call('POST', '/auth/verify-email', { as: who, body: { code } });
+  const first = codeFrom((await mailsTo(email, /code$/, 1))[0]);
+  const wrong = first === '000000' ? '111111' : '000000';
+  assert.equal((await call('POST', '/auth/resend-code', { as })).status, 429);
+  const guesses = await Promise.all(Array.from({ length: 6 }, () => verify(wrong)));
+  assert.equal(guesses.filter((g) => g.body.error.code === 'WRONG_CODE').length, 5);
+  assert.equal((await verify(first)).body.error.code, 'CODE_EXPIRED'); // locked, even with the right code
+
+  await db.query("UPDATE email_codes SET created_at = now() - interval '2 minutes'");
+  assert.equal((await call('POST', '/auth/resend-code', { as })).status, 200);
+  const second = codeFrom((await mailsTo(email, /code$/, 2))[1]);
+  assert.equal((await verify(second)).body.data.emailVerified, true);
+  assert.equal((await claimItem(as, item.id)).status, 201);
+  assert.equal((await call('POST', '/auth/resend-code', { as })).body.error.code, 'ALREADY_VERIFIED');
 });
 
 test('passwords are hashed and never returned', async () => {
@@ -306,13 +343,12 @@ test('only the listed frontend may call from a browser, and login is rate limite
 
 test('password reset: private, single use, expires and logs out every device', async () => {
   const email = 'reset@example.com';
-  const { token: old } = (await call('POST', '/auth/signup', { body: { name: 'Reset', email, password: PASSWORD } })).body.data;
+  const { token: old, user } = (await call('POST', '/auth/signup', { body: { name: 'Reset', email, password: PASSWORD } })).body.data;
   const forgot = (address) => call('POST', '/auth/forgot-password', { body: { email: address } });
   const reset = (token) => call('POST', '/auth/reset-password', { body: { token, newPassword: 'brand new pass' } });
   const mailed = async (n) => {
-    for (let i = 0; i < 100 && mails.length < n; i++) await new Promise((ok) => setTimeout(ok, 20));
-    assert.equal(mails.length, n);
-    return new URL(/http\S+/.exec(mails[n - 1].text)[0]).searchParams.get('token');
+    const found = await mailsTo(email, /^Reset/, n);
+    return new URL(/http\S+/.exec(found[n - 1].text)[0]).searchParams.get('token');
   };
 
   const unknown = await forgot('nobody@example.com');
@@ -320,7 +356,6 @@ test('password reset: private, single use, expires and logs out every device', a
   assert.equal(known.status, 202);
   assert.equal(unknown.raw, known.raw);
   const first = await mailed(1);
-  assert.equal(mails[0].to, email);
   assert.doesNotMatch(JSON.stringify((await db.query('SELECT * FROM password_resets')).rows), new RegExp(first));
 
   await db.query("UPDATE password_resets SET expires_at = now() - interval '1 minute', created_at = now() - interval '2 minutes'");
@@ -331,6 +366,7 @@ test('password reset: private, single use, expires and logs out every device', a
   const both = await Promise.all([reset(second), reset(second)]);
   assert.deepEqual(both.map((r) => r.status).sort(), [204, 400]);
   assert.equal((await call('GET', '/auth/me', { as: old })).status, 401);
+  assert.ok((await db.query('SELECT email_verified_at FROM users WHERE id = $1', [user.id])).rows[0].email_verified_at);
   assert.equal((await call('POST', '/auth/login', { body: { email, password: PASSWORD } })).status, 401);
   assert.equal((await call('POST', '/auth/login', { body: { email, password: 'brand new pass' } })).status, 200);
 });

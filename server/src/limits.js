@@ -24,6 +24,8 @@ module.exports = (enabled) => {
     }),
     forgotIp: limit(60, 60),
     forgotAccount: limit(60, 5, { keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${email(req)}` }),
+    verifyEmail: limit(15, 20, { keyGenerator: (req) => req.user.id }),
+    sendCode: limit(60, 5, { keyGenerator: (req) => req.user.id }),
     resetPassword: limit(15, 60),
     changePassword: limit(15, 10, { keyGenerator: (req) => req.user.id })
   };

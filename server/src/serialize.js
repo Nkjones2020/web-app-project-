@@ -6,6 +6,7 @@ const user = (u) => ({
   id: u.id,
   name: u.name,
   email: u.email,
+  emailVerified: !!u.email_verified_at,
   role: u.role,
   indexNumber: u.index_number,
   department: u.department,
@@ -15,7 +16,7 @@ const user = (u) => ({
   createdAt: time(u.created_at)
 });
 
-/** Contact phone numbers are only shown to people who are logged in. */
+/** Contact phone numbers are only shown to people with a verified email. */
 const item = (i, req) => ({
   id: i.id,
   type: i.type,
@@ -29,7 +30,7 @@ const item = (i, req) => ({
     ? `${req.app.locals.config.publicUrl || `${req.protocol}://${req.get('host')}`}/api/v1/items/${encodeURIComponent(i.id)}/image?v=${i.image_version}`
     : i.external_image_url,
   contactName: i.contact_name,
-  contactPhone: req.user ? i.contact_phone : null,
+  contactPhone: req.user?.email_verified_at ? i.contact_phone : null,
   userId: i.user_id,
   createdAt: time(i.created_at),
   updatedAt: time(i.updated_at)

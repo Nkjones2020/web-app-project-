@@ -56,10 +56,18 @@ function requireUser(req, res, next) {
   next();
 }
 
+function requireVerified(req, res, next) {
+  if (!req.user) throw new ApiError(401, 'LOGIN_REQUIRED', 'Please log in first.');
+  if (!req.user.email_verified_at) {
+    throw new ApiError(403, 'EMAIL_NOT_VERIFIED', 'Please verify your email first.');
+  }
+  next();
+}
+
 function requireAdmin(req, res, next) {
   if (!req.user) throw new ApiError(401, 'LOGIN_REQUIRED', 'Please log in first.');
   if (req.user.role !== 'admin') throw forbidden('Only admins can do this.');
   next();
 }
 
-module.exports = { hashPassword, verifyPassword, createSession, authenticate, requireUser, requireAdmin, hashToken };
+module.exports = { hashPassword, verifyPassword, createSession, authenticate, requireUser, requireVerified, requireAdmin, hashToken };

@@ -17,6 +17,17 @@ export function ProtectedRoute({ children }) {
   return children;
 }
 
+/** For actions that need a confirmed email, such as posting. */
+export function VerifiedRoute({ children }) {
+  const { user } = useAuth();
+  const location = useLocation();
+  return (
+    <ProtectedRoute>
+      {user?.emailVerified ? children : <Navigate to="/verify-email" state={{ from: location }} replace />}
+    </ProtectedRoute>
+  );
+}
+
 export function AdminRoute({ children }) {
   const { isAuthenticated, isAdmin, loading } = useAuth();
   const location = useLocation();

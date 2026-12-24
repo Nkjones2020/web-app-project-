@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test test/api.test.js test/setup.test.js"
+    "test": "node --test test/api.test.js test/setup.test.js",
+    "test-email": "node scripts/test-email.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

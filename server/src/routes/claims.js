@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const { notFound, conflict, parse } = require('../errors');
-const { requireUser } = require('../auth');
+const { requireUser, requireVerified } = require('../auth');
 const { lockItem } = require('./items');
 const { notify, notifyAdmins } = require('../notify');
 const schemas = require('../schemas');
@@ -55,7 +55,7 @@ function claimRoutes({ db }) {
     res.json({ data: claimOut(claim, req) });
   });
 
-  r.post('/', async (req, res) => {
+  r.post('/', requireVerified, async (req, res) => {
     const b = parse(schemas.createClaim, req.body);
     const claim = await db.tx(async (t) => {
       const item = await lockItem(t, b.itemId);

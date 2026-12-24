@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const { ApiError, notFound, conflict, forbidden, parse } = require('../errors');
-const { requireUser } = require('../auth');
+const { requireUser, requireVerified } = require('../auth');
 const { decodeImage } = require('../images');
 const { findMatches } = require('../matching');
 const { notifyMatches } = require('../notify');
@@ -72,7 +72,7 @@ function itemRoutes({ db }) {
     });
   });
 
-  r.post('/', requireUser, async (req, res) => {
+  r.post('/', requireVerified, async (req, res) => {
     const b = parse(schemas.createItem, req.body);
     const image = b.image ? decodeImage(b.image) : null;
     const { item, matches } = await db.tx(async (t) => {
