@@ -56,9 +56,12 @@ function requireUser(req, res, next) {
   next();
 }
 
+/** Can this user post and claim? Only needs a verified email when verification is on. */
+const canPost = (user, config) => !config.verifyEmails || !!user.email_verified_at;
+
 function requireVerified(req, res, next) {
   if (!req.user) throw new ApiError(401, 'LOGIN_REQUIRED', 'Please log in first.');
-  if (!req.user.email_verified_at) {
+  if (!canPost(req.user, req.app.locals.config)) {
     throw new ApiError(403, 'EMAIL_NOT_VERIFIED', 'Please verify your email first.');
   }
   next();
@@ -70,4 +73,4 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-module.exports = { hashPassword, verifyPassword, createSession, authenticate, requireUser, requireVerified, requireAdmin, hashToken };
+module.exports = { hashPassword, verifyPassword, createSession, authenticate, requireUser, requireVerified, requireAdmin, canPost, hashToken };

@@ -21,7 +21,7 @@ const paged = (schema, extra = {}) => data(list(schema), { meta: obj({ page: int
 
 const ERRORS = {
   400: 'Invalid input', 401: 'Login required, expired or wrong', 403: 'Not allowed', 404: 'Not found',
-  409: 'Not possible in the current state', 429: 'Too many attempts', 502: 'The email could not be sent'
+  409: 'Not possible in the current state', 429: 'Too many attempts', 502: 'The email could not be sent', 503: 'Email is not set up'
 };
 
 /** access: 'anyone' | 'user' | 'admin' */
@@ -88,16 +88,16 @@ module.exports = {
       body: schemas.changePassword, status: 204, errors: [403, 429], description: 'Logs out all other devices.' }) },
     '/auth/verify-email': { post: op('Accounts', 'user', 'Verify my email with the 6-digit code', {
       body: schemas.verifyEmail, returns: data(ref('User')), errors: [429], example: { code: '123456' },
-      description: 'Signup emails the code. Locally it is printed in the server terminal. Needed before posting or claiming.' }) },
+      description: 'Only used when the API has an email account (`SMTP_URL`). Signup then emails a code, needed before posting or claiming.' }) },
     '/auth/resend-code': { post: op('Accounts', 'user', 'Send me a new code', { returns: data(obj({ message: str })), errors: [409, 429, 502] }) },
     '/auth/forgot-password': { post: op('Accounts', 'anyone', 'Email me a password reset link', {
-      body: schemas.forgotPassword, status: 202, returns: data(obj({ message: str })), errors: [429],
+      body: schemas.forgotPassword, status: 202, returns: data(obj({ message: str })), errors: [429, 503],
       description: 'The reply is the same whether or not the account exists. Locally, the link is printed in the server terminal.' }) },
     '/auth/reset-password': { post: op('Accounts', 'anyone', 'Set a new password with the emailed token', {
       body: schemas.resetPassword, status: 204, errors: [429], description: 'The token works once, for 30 minutes. Logs out all devices.' }) },
 
     '/options': { get: op('Items', 'anyone', 'Categories and locations for dropdowns', {
-      returns: data(obj({ categories: list(str), locations: list(str) })) }) },
+      returns: data(obj({ categories: list(str), locations: list(str), passwordReset: { type: 'boolean' } })) }) },
     '/items': {
       get: op('Items', 'anyone', 'Browse and search items', { query: schemas.listItems, returns: paged(ref('Item')), errors: [401] }),
       post: op('Items', 'user', 'Report a lost or found item', {
@@ -147,14 +147,15 @@ module.exports = {
     schemas: {
       Error: obj({ error: obj({ code: str, message: str, details: list(obj({ field: nullable('string'), message: str })) }) }),
       User: obj({
-        id: str, name: str, email: str, emailVerified: { type: 'boolean' }, role: { enum: ['student', 'admin'] }, indexNumber: nullable('string'),
+        id: str, name: str, email: str, emailVerified: { type: 'boolean' },
+        canPost: { type: 'boolean', description: 'Only on your own account. false means the email must be verified first' }, role: { enum: ['student', 'admin'] }, indexNumber: nullable('string'),
         department: nullable('string'), hall: nullable('string'), phone: nullable('string'), avatar: nullable('string'), createdAt: time
       }),
       Item: obj({
         id: str, type: { enum: ['lost', 'found'] }, title: str, category: { enum: schemas.CATEGORIES }, location: { enum: schemas.LOCATIONS },
         date: { type: 'string', format: 'date' }, description: str, status: { enum: ['open', 'claimed', 'returned'] },
         imageUrl: nullable('string'), contactName: str,
-        contactPhone: nullable('string', { description: 'null unless you are logged in with a verified email' }),
+        contactPhone: nullable('string', { description: 'null unless you are logged in (and verified, when verification is on)' }),
         userId: str, createdAt: time, updatedAt: time
       }),
       Claim: obj({

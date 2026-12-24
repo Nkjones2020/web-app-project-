@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const { Router } = require('express');
 const { ApiError, conflict, parse } = require('../errors');
-const { hashPassword, verifyPassword, createSession, requireUser, hashToken } = require('../auth');
+const { hashPassword, verifyPassword, createSession, requireUser, canPost, hashToken } = require('../auth');
 const schemas = require('../schemas');
 const out = require('../serialize');
 
@@ -10,6 +10,7 @@ module.exports = ({ db, config, limits, mailer }) => {
   // Checked when the email is unknown, so response time does not reveal who has an account.
   const dummyHash = hashPassword('not-a-real-password');
 
+  const me = (u) => ({ ...out.user(u), canPost: canPost(u, config) });
   const hashCode = (userId, code) => hashToken(`${userId}:${code}`);
 
   /** Returns false if a code was already sent in the last minute. */
@@ -39,9 +40,11 @@ module.exports = ({ db, config, limits, mailer }) => {
       [b.name, b.email, hash, b.indexNumber ?? null, b.department ?? null, b.hall ?? null, b.phone ?? null]);
     if (!rows[0]) throw conflict('EMAIL_TAKEN', 'An account with this email already exists.');
     // Not awaited: signup still works if email is slow, and the code can be sent again.
-    sendCode(rows[0]).catch((err) => console.error('Could not send a verification email:', err.message));
+    if (config.verifyEmails) {
+      sendCode(rows[0]).catch((err) => console.error('Could not send a verification email:', err.message));
+    }
     const session = await createSession(db, rows[0].id, config.sessionDays);
-    res.status(201).json({ data: { user: out.user(rows[0]), ...session } });
+    res.status(201).json({ data: { user: me(rows[0]), ...session } });
   });
 
   r.post('/login', limits.loginIp, limits.loginAccount, async (req, res) => {
@@ -50,7 +53,7 @@ module.exports = ({ db, config, limits, mailer }) => {
     const ok = await verifyPassword(b.password, rows[0]?.password_hash ?? await dummyHash);
     if (!ok || !rows[0]) throw new ApiError(401, 'BAD_CREDENTIALS', 'Wrong email or password.');
     const session = await createSession(db, rows[0].id, config.sessionDays);
-    res.json({ data: { user: out.user(rows[0]), ...session } });
+    res.json({ data: { user: me(rows[0]), ...session } });
   });
 
   r.post('/logout', requireUser, async (req, res) => {
@@ -58,7 +61,7 @@ module.exports = ({ db, config, limits, mailer }) => {
     res.status(204).end();
   });
 
-  r.get('/me', requireUser, (req, res) => res.json({ data: out.user(req.user) }));
+  r.get('/me', requireUser, (req, res) => res.json({ data: me(req.user) }));
 
   r.patch('/me', requireUser, async (req, res) => {
     const b = parse(schemas.updateMe, req.body);
@@ -67,12 +70,12 @@ module.exports = ({ db, config, limits, mailer }) => {
          department = coalesce($4, department), hall = coalesce($5, hall), phone = coalesce($6, phone)
        WHERE id = $1 RETURNING *`,
       [req.user.id, b.name ?? null, b.indexNumber ?? null, b.department ?? null, b.hall ?? null, b.phone ?? null]);
-    res.json({ data: out.user(rows[0]) });
+    res.json({ data: me(rows[0]) });
   });
 
   r.post('/verify-email', requireUser, limits.verifyEmail, async (req, res) => {
     const { code } = parse(schemas.verifyEmail, req.body);
-    if (req.user.email_verified_at) return res.json({ data: out.user(req.user) });
+    if (req.user.email_verified_at) return res.json({ data: me(req.user) });
     const { rows } = await db.query(
       `UPDATE email_codes SET attempts = attempts + 1
        WHERE user_id = $1 AND expires_at > now() AND attempts < 5 RETURNING code_hash`, [req.user.id]);
@@ -80,11 +83,11 @@ module.exports = ({ db, config, limits, mailer }) => {
     if (rows[0].code_hash !== hashCode(req.user.id, code)) throw new ApiError(400, 'WRONG_CODE', 'That code is not right. Please check it and try again.');
     const { rows: users } = await db.query('UPDATE users SET email_verified_at = now() WHERE id = $1 RETURNING *', [req.user.id]);
     await db.query('DELETE FROM email_codes WHERE user_id = $1', [req.user.id]);
-    res.json({ data: out.user(users[0]) });
+    res.json({ data: me(users[0]) });
   });
 
   r.post('/resend-code', requireUser, limits.sendCode, async (req, res) => {
-    if (req.user.email_verified_at) throw conflict('ALREADY_VERIFIED', 'Your email is already verified.');
+    if (canPost(req.user, config)) throw conflict('NOT_NEEDED', 'Your account does not need verifying.');
     let sent;
     try {
       sent = await sendCode(req.user);
@@ -134,6 +137,7 @@ module.exports = ({ db, config, limits, mailer }) => {
 
   r.post('/forgot-password', limits.forgotIp, limits.forgotAccount, async (req, res) => {
     const { email } = parse(schemas.forgotPassword, req.body);
+    if (!config.passwordReset) throw new ApiError(503, 'EMAIL_NOT_CONFIGURED', 'Password reset is not available yet. Please contact an admin.');
     // Not awaited: the reply must be identical whether or not the account exists.
     sendReset(email).catch((err) => console.error('Could not send a password reset email:', err.message));
     res.status(202).json({ data: { message: 'If that email has an account, a reset link is on its way.' } });

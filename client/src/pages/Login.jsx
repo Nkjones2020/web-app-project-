@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../services/api';
+import { useLoad } from '../utils/useLoad';
 import { LogIn, Shield, User, KeyRound, Mail, Sparkles } from 'lucide-react';
 
 export default function Login() {
   const { login } = useAuth();
+  const { data: options } = useLoad(() => api.getOptions(), []);
   const navigate = useNavigate();
   const location = useLocation();
   const target = location.state?.from;
@@ -130,9 +133,11 @@ export default function Login() {
           </div>
         </div>}
 
-        <div className="auth-footer-link">
-          <Link to="/forgot-password">Forgot your password?</Link>
-        </div>
+        {options?.passwordReset && (
+          <div className="auth-footer-link">
+            <Link to="/forgot-password">Forgot your password?</Link>
+          </div>
+        )}
         <div className="auth-footer-link">
           Don't have an account yet? <Link to="/signup">Register here</Link>
         </div>

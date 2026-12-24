@@ -32,7 +32,7 @@ async function call(method, path, { as, body, headers = {}, at = base } = {}) {
 }
 
 const listen = (app) => new Promise((ok) => { const s = app.listen(0, '127.0.0.1', () => ok(s)); });
-const config = (extra) => ({ ...loadConfig({}), rateLimits: false, ...extra });
+const config = (extra) => ({ ...loadConfig({}), rateLimits: false, verifyEmails: true, ...extra });
 const today = new Date().toISOString().slice(0, 10);
 const itemBody = (over = {}) => ({
   type: 'found', title: 'Black Casio calculator', category: 'Calculator', location: 'Main Library',
@@ -109,7 +109,25 @@ test('an unverified email cannot post, claim, see phone numbers or become admin'
   const second = codeFrom((await mailsTo(email, /code$/, 2))[1]);
   assert.equal((await verify(second)).body.data.emailVerified, true);
   assert.equal((await claimItem(as, item.id)).status, 201);
-  assert.equal((await call('POST', '/auth/resend-code', { as })).body.error.code, 'ALREADY_VERIFIED');
+  assert.equal((await call('POST', '/auth/resend-code', { as })).body.error.code, 'NOT_NEEDED');
+});
+
+test('without an email account, nobody needs to verify and reset is off in production', async () => {
+  const s = await listen(createApp({ db, config: config({ verifyEmails: false, passwordReset: false }), mailer: async () => assert.fail('sent an email') }));
+  const at = `http://127.0.0.1:${s.address().port}/api/v1`;
+  try {
+    const { user, token } = (await call('POST', '/auth/signup', { at, body: { name: 'No Mail', email: 'nomail@example.com', password: PASSWORD } })).body.data;
+    assert.equal(user.canPost, true);
+    const item = await call('POST', '/items', { at, as: token, body: itemBody() });
+    assert.equal(item.status, 201);
+    assert.equal(item.body.data.contactPhone, '0240000000');
+    assert.equal((await call('PATCH', `/admin/users/${user.id}/role`, { at, as: people.admin, body: { role: 'admin' } })).status, 200);
+    await call('PATCH', `/admin/users/${user.id}/role`, { at, as: people.admin, body: { role: 'student' } });
+    assert.equal((await call('POST', '/auth/forgot-password', { at, body: { email: 'nomail@example.com' } })).status, 503);
+    assert.equal((await call('GET', '/options', { at })).body.data.passwordReset, false);
+    // Turning email on later asks the same person to verify.
+    assert.equal((await call('GET', '/auth/me', { as: token })).body.data.canPost, false);
+  } finally { s.closeAllConnections(); s.close(); }
 });
 
 test('passwords are hashed and never returned', async () => {

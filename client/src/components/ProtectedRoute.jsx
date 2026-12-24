@@ -17,13 +17,13 @@ export function ProtectedRoute({ children }) {
   return children;
 }
 
-/** For actions that need a confirmed email, such as posting. */
+/** For posting. Asks for a verified email only when the API requires one. */
 export function VerifiedRoute({ children }) {
   const { user } = useAuth();
   const location = useLocation();
   return (
     <ProtectedRoute>
-      {user?.emailVerified ? children : <Navigate to="/verify-email" state={{ from: location }} replace />}
+      {user?.canPost ? children : <Navigate to="/verify-email" state={{ from: location }} replace />}
     </ProtectedRoute>
   );
 }

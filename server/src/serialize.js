@@ -1,3 +1,5 @@
+const { canPost } = require('./auth');
+
 // Everything the API returns goes through here, so private columns
 // (password hashes above all) can only leave if they are listed below.
 const time = (t) => (t ? new Date(t).toISOString() : null);
@@ -16,7 +18,7 @@ const user = (u) => ({
   createdAt: time(u.created_at)
 });
 
-/** Contact phone numbers are only shown to people with a verified email. */
+/** Contact phone numbers are only shown to people who are allowed to post. */
 const item = (i, req) => ({
   id: i.id,
   type: i.type,
@@ -30,7 +32,7 @@ const item = (i, req) => ({
     ? `${req.app.locals.config.publicUrl || `${req.protocol}://${req.get('host')}`}/api/v1/items/${encodeURIComponent(i.id)}/image?v=${i.image_version}`
     : i.external_image_url,
   contactName: i.contact_name,
-  contactPhone: req.user?.email_verified_at ? i.contact_phone : null,
+  contactPhone: req.user && canPost(req.user, req.app.locals.config) ? i.contact_phone : null,
   userId: i.user_id,
   createdAt: time(i.created_at),
   updatedAt: time(i.updated_at)

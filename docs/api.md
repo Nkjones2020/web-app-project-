@@ -28,6 +28,7 @@ With `npm run dev`, the Vite dev server also forwards `/api/v1/...` to the API, 
 | 413 | Request too large |
 | 429 | Too many attempts; wait and retry |
 | 502 | `EMAIL_FAILED`: the email could not be sent |
+| 503 | `EMAIL_NOT_CONFIGURED`: no email account, so no password reset. `GET /options` has `passwordReset: false`, so hide the link |
 
 ## Logging in
 
@@ -87,7 +88,7 @@ Access: 🌍 anyone · 👤 logged in · 🛡️ admin only
 | 👤 | `PATCH /auth/me` | any of `name`, `indexNumber`, `department`, `hall`, `phone` | user |
 | 👤 | `POST /auth/change-password` | `currentPassword`, `newPassword` | `204`; logs out other devices |
 
-**Email verification:** users have `emailVerified`. Until it is `true`, posting and claiming return `403 EMAIL_NOT_VERIFIED`. Locally the code is printed in the server's terminal, and demo accounts are already verified.
+**Email verification is off** until the API has an email account (`SMTP_URL`), then it turns on by itself. Check `canPost` on the logged-in user: when it is `false`, send them to the verify page. Posting and claiming would return `403 EMAIL_NOT_VERIFIED`.
 
 **Password reset:** you only need a "Forgot password?" form that calls `forgot-password`. The emailed link opens a simple page included with the API.
 To use your own page, set `RESET_PASSWORD_URL` on the server; it opens with `?token=...`, which you send to `reset-password`.
@@ -133,7 +134,7 @@ Creating an item:
 - `description`, `contactPhone` and `image` are optional.
 - `image` is what `compressImage()` already produces: JPEG, PNG or WebP, up to 500 KB. In a `PATCH`, `null` removes it.
 - Responses have `imageUrl` instead, ready for `<img src>`. It is `null` when there is no photo, so show a placeholder.
-- `contactPhone` is `null` unless the viewer is logged in with a verified email.
+- `contactPhone` is `null` unless the viewer is logged in (and verified, when verification is on).
 - Matching and its notifications happen on the server.
 
 ### Claims

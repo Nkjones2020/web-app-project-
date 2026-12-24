@@ -53,7 +53,9 @@ function createApp({ db, config, mailer = createMailer(config) }) {
   api.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   api.use(express.json({ limit: '1mb' })); // fits a 500 KB photo as base64
   api.use(authenticate(db));
-  api.get('/options', (req, res) => res.json({ data: { categories: CATEGORIES, locations: LOCATIONS } }));
+  api.get('/options', (req, res) => res.json({
+    data: { categories: CATEGORIES, locations: LOCATIONS, passwordReset: config.passwordReset }
+  }));
   api.use('/auth', authRoutes(context));
   api.use('/items', itemRoutes(context));
   api.use('/claims', claimRoutes(context));

@@ -13,7 +13,6 @@ function loadConfig(env = process.env) {
     const missing = [];
     if (!databaseUrl) missing.push('DATABASE_URL');
     if (!corsOrigins.length) missing.push('CORS_ORIGINS');
-    if (!env.SMTP_URL) missing.push('SMTP_URL'); // students must be able to verify their email
     if (missing.length) throw new Error(`Missing required settings: ${missing.join(', ')}`);
   }
   if (corsOrigins.includes('*')) throw new Error('CORS_ORIGINS must list exact sites, not *');
@@ -37,6 +36,10 @@ function loadConfig(env = process.env) {
     production,
     smtpUrl,
     mailFrom,
+    // Both follow the email account: without SMTP_URL nobody could receive a code or a link.
+    // Accounts made while this is off will be asked to verify once it is on.
+    verifyEmails: !!smtpUrl,
+    passwordReset: !!smtpUrl || !production, // locally the link is printed in the terminal
     resetUrl: env.RESET_PASSWORD_URL || `${publicUrl || `http://localhost:${port}`}/reset-password`,
     databaseUrl,
     corsOrigins,

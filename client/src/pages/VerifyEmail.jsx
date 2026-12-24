@@ -11,8 +11,8 @@ export default function VerifyEmail() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // Also runs right after a correct code, returning to the page they came from.
-  if (user.emailVerified) return <Navigate to={from ? `${from.pathname}${from.search || ''}` : '/'} replace />;
+  // Verification not needed, or just finished: carry on to the page they came from.
+  if (user.canPost) return <Navigate to={from ? `${from.pathname}${from.search || ''}` : '/'} replace />;
 
   const run = async (action) => {
     setError('');

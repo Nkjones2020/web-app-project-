@@ -10,7 +10,7 @@ const out = require('../serialize');
 const REJECTED = 'Proof details did not sufficiently match physical item characteristics.';
 const APPROVED = 'Verified. Ready for collection.';
 
-module.exports = ({ db }) => {
+module.exports = ({ db, config }) => {
   const r = Router();
   r.use(requireAdmin);
 
@@ -119,8 +119,8 @@ module.exports = ({ db }) => {
     // Prevents locking everyone out: the last admin can never demote themselves.
     if (req.params.id === req.user.id) throw conflict('OWN_ROLE', 'You cannot change your own role.');
     const { rows } = await db.query(
-      `UPDATE users SET role = $2 WHERE id = $1 AND ($2 = 'student' OR email_verified_at IS NOT NULL) RETURNING *`,
-      [req.params.id, role]);
+      `UPDATE users SET role = $2 WHERE id = $1 AND ($2 = 'student' OR $3 OR email_verified_at IS NOT NULL) RETURNING *`,
+      [req.params.id, role, !config.verifyEmails]);
     if (!rows[0]) {
       const { rows: exists } = await db.query('SELECT 1 FROM users WHERE id = $1', [req.params.id]);
       if (!exists[0]) throw notFound('User');

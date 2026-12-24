@@ -16,6 +16,7 @@ async function main() {
     console.log(`FindIt API: http://localhost:${config.port}/api/v1 (${config.databaseUrl ? 'PostgreSQL' : 'local demo database'})`);
   });
 
+  if (!config.smtpUrl) console.log(`No email account set: email verification is off${config.production ? ', and so is password reset' : ''}.`);
   if (!config.production) console.log(`Try it in your browser: http://localhost:${config.port}/docs`);
 
   let stopping = false;

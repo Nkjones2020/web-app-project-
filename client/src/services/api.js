@@ -65,6 +65,8 @@ export const api = {
   resendCode: () => data(post('/auth/resend-code')),
   forgotPassword: (email) => data(post('/auth/forgot-password', { email })),
 
+  getOptions: () => data(request('/options')),
+
   // Items
   getItems: (filters = {}) => request(`/items${query(filters)}`),
   getItemById: (itemId) => data(request(`/items/${id(itemId)}`)),
