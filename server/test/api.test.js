@@ -121,6 +121,20 @@ test('logout, expiry and password change end sessions', async () => {
   assert.ok(people.esi.token);
 });
 
+test('tokens survive common paste mistakes, and broken ones are explained', async () => {
+  const me = (Authorization) => call('GET', '/auth/me', { headers: { Authorization } });
+  const { token } = people.ama;
+  for (const h of [`Bearer ${token}`, `Bearer Bearer ${token}`, `Bearer "${token}"`, `Bearer "${token}",`]) {
+    assert.equal((await me(h)).status, 200, h);
+  }
+  for (const h of ['Bearer nonsense', `Bearer ${token.slice(1)}`, token]) {
+    const r = await me(h);
+    assert.equal(r.status, 401);
+    assert.match(r.body.error.message, /not a valid token/);
+  }
+  assert.match((await me(`Bearer ${'x'.repeat(43)}`)).body.error.message, /logged out/);
+});
+
 test('guests can browse but not write, and do not see phone numbers', async () => {
   const item = await post(people.ama);
   const guest = await call('GET', `/items/${item.id}`);

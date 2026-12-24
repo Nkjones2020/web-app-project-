@@ -36,13 +36,15 @@ function authenticate(db) {
   return async (req, res, next) => {
     const header = req.get('authorization');
     if (!header) return next();
-    const token = /^Bearer ([\w-]{20,200})$/i.exec(header)?.[1];
-    const { rows } = token
-      ? await db.query(
-        `SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
-         WHERE s.token_hash = $1 AND s.expires_at > now()`, [hashToken(token)])
-      : { rows: [] };
-    if (!rows[0]) throw new ApiError(401, 'INVALID_TOKEN', 'Your login has expired. Please log in again.');
+    // Forgives common paste mistakes: a second "Bearer", or the quotes around the token.
+    const token = /^(?:Bearer\s+)+"?([\w-]{43})"?,?$/i.exec(header.trim())?.[1];
+    if (!token) {
+      throw new ApiError(401, 'INVALID_TOKEN', 'This is not a valid token. Copy only the "token" value from the login response, without quotes.');
+    }
+    const { rows } = await db.query(
+      `SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
+       WHERE s.token_hash = $1 AND s.expires_at > now()`, [hashToken(token)]);
+    if (!rows[0]) throw new ApiError(401, 'INVALID_TOKEN', 'You have been logged out or your login has expired. Please log in again.');
     req.user = rows[0];
     req.tokenHash = hashToken(token);
     next();
