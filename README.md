@@ -20,7 +20,7 @@
 ## 🚀 Quick Start Guide
 
 ### Prerequisites
-- **Node.js** (v18.x or later)
+- **Node.js** (v20.12 or later)
 - **npm** (v9.x or later)
 
 ### Installation
@@ -47,13 +47,30 @@ npm run dev
 ```
 This command runs concurrently:
 - **Client (Vite React):** `http://localhost:5173`
-- **Backend Mock API Server:** `http://localhost:3001`
+- **Backend API:** `http://localhost:3001/api/v1` (see [docs/api.md](docs/api.md))
+
+No database setup is needed locally: without a `DATABASE_URL`, the API uses a built-in PostgreSQL demo database in `server/.data/`, which only your computer can reach. Delete that folder to start fresh.
+
+> **Note:** the page currently loaded by `client/index.html` does not use the API yet; it saves to the browser. The steps for connecting the frontend are at the end of [docs/api.md](docs/api.md).
+
+Run the API tests with `npm test`.
 
 *(Alternatively, you can run each service independently in separate terminal windows: `npm run server` and `npm run client`)*.
 
 ---
 
-## 👥 Seed Accounts for Demonstration
+## ☁️ Deploying the API
+
+1. Create a PostgreSQL database on your host.
+2. Deploy the `server/` folder. Build: `npm ci --omit=dev`. Start: `npm start`. Health check: `/health`.
+3. Set these in the host's settings page (explained in [server/.env.example](server/.env.example)): `NODE_ENV=production`, `DATABASE_URL`, `CORS_ORIGINS`, `PUBLIC_API_URL`, `TRUST_PROXY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+4. Start it. Tables and the first admin are created automatically. Then remove `ADMIN_PASSWORD` from the settings.
+
+Demo accounts are never created in a database set through `DATABASE_URL`. Login limits are counted per running server, so run one instance.
+
+---
+
+## 👥 Demo Accounts (local only)
 
 | Persona | Role | Email | Password | Details |
 |---|---|---|---|---|
@@ -108,12 +125,15 @@ knust-findit/
 │   │       ├── variables.css       # KNUST Green & Gold design tokens
 │   │       ├── global.css          # Reset, base typography & button styles
 │   │       └── components.css      # Component layouts & mobile-first media queries
-├── server/                # Backend Mock REST API
-│   ├── package.json       # Express & CORS dependencies
-│   ├── server.js          # REST API server (filtering, search, pagination, reset)
-│   ├── db.json            # Seed database (6 users, 20 items, 9 claims, 5 notifications)
-│   └── routes.json        # Routing rewrite configuration
+├── server/                # Backend REST API (Express + PostgreSQL)
+│   ├── server.js          # Startup
+│   ├── .env.example       # Settings needed for deployment
+│   ├── migrations/        # Database tables
+│   ├── seed/demo.json     # Local demo data (6 users, 20 items, 9 claims, 5 notifications)
+│   ├── src/               # Routes, login, permissions, matching, validation
+│   └── test/              # Automated API tests
 └── docs/                  # Project Deliverables
+    ├── api.md             # API guide for the frontend team
     ├── proposal.md        # Original one-page project proposal
     ├── design-doc.md      # Comprehensive architecture & design document
     └── test-plan.md       # Full QA matrix and Calculator Story test cases
@@ -139,7 +159,7 @@ knust-findit/
 
 | Phase | Milestone | Status | Deliverables |
 |---|---|---|---|
-| **Phase 0** | Design & Setup | ✅ Completed | `docs/design-doc.md`, `docs/proposal.md`, `server/db.json` seed data |
+| **Phase 0** | Design & Setup | ✅ Completed | `docs/design-doc.md`, `docs/proposal.md`, `server/seed/demo.json` seed data |
 | **Phase 1** | Foundation | ✅ Completed | React Router, `AuthContext`, Protected & Admin Routes, `api.js` |
 | **Phase 2** | Core Items | ✅ Completed | Post Lost/Found form, Canvas compressor (<150KB), 300ms live search, filters |
 | **Phase 3** | Full Workflow | ✅ Completed | Claim modal (min 20 chars proof), Admin review queue, 30s notifications polling |

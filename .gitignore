@@ -27,3 +27,7 @@ Thumbs.db
 *.log
 npm-debug.log*
 
+
+# Local databases (never commit real user data)
+server/.data/
+server/db.json
